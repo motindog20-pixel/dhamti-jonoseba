@@ -324,10 +324,17 @@ async function readWardVillages(): Promise<Record<string, string>> {
 // জরুরি সেবার নম্বর (সবার জন্য খোলা)। জাতীয় নম্বরগুলো ডিফল্ট; থানা/হেলথ ডেস্কের নম্বর অ্যাডমিন বসান।
 // (এই ডিফল্ট src/data/emergencyData.ts-এও আছে; দুই জায়গায় মিলিয়ে রাখুন)
 const EMERGENCY_KEY = 'emergencyContacts';
-const EMERGENCY_FIELDS = ['national', 'fire', 'police', 'health', 'acland'] as const;
+const EMERGENCY_FIELDS = ['national', 'fire', 'police', 'health', 'uno', 'acland'] as const;
 type EmergencyField = (typeof EMERGENCY_FIELDS)[number];
 type EmergencyContacts = Record<EmergencyField, string>;
-const DEFAULT_EMERGENCY: EmergencyContacts = { national: '999', fire: '102', police: '', health: '16263', acland: '01733-354960' };
+const DEFAULT_EMERGENCY: EmergencyContacts = {
+  national: '999',
+  fire: '102',
+  police: '01320-114048', // ওসি, দেবিদ্বার থানা (মালিকের দেওয়া, ২০২৬-১২-২০)
+  health: '16263',
+  uno: '01733-354944', // ইউএনও, দেবিদ্বার
+  acland: '01733-354960', // এসি (ল্যান্ড), দেবিদ্বার
+};
 
 // নম্বরে শুধু অঙ্ক, +, -, ফাঁকা থাকতে পারে (বাংলা অঙ্ক ইংরেজিতে বদলে নিই), সর্বোচ্চ ২০ অক্ষর
 function cleanPhoneNumber(value: unknown): string {

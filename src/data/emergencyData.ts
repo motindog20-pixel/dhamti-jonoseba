@@ -1,15 +1,16 @@
 // জরুরি সেবার নম্বর। জাতীয় নম্বরগুলো ডিফল্ট (সরকারি ঘোষণা অনুযায়ী);
 // থানা ও স্থানীয় হেলথ ডেস্কের নম্বর অ্যাডমিন "পেজের তথ্য" ট্যাব থেকে বসান।
 // (server/app.ts-এ DEFAULT_EMERGENCY আছে; দুই জায়গায় মিলিয়ে রাখুন)
-export type EmergencyId = 'national' | 'fire' | 'police' | 'health' | 'acland';
+export type EmergencyId = 'national' | 'fire' | 'police' | 'health' | 'uno' | 'acland';
 export type EmergencyContacts = Record<EmergencyId, string>;
 
 export const DEFAULT_EMERGENCY: EmergencyContacts = {
   national: '999',
   fire: '102',
-  police: '',
+  police: '01320-114048', // ওসি, দেবিদ্বার থানা (মালিকের দেওয়া, ২০২৬-১২-২০)
   health: '16263',
-  acland: '01733-354960', // এসি (ল্যান্ড), দেবিদ্বার: মালিকের দেওয়া নম্বর, ২০২৬-১২-২০
+  uno: '01733-354944', // ইউএনও, দেবিদ্বার
+  acland: '01733-354960', // এসি (ল্যান্ড), দেবিদ্বার
 };
 
 export const EMERGENCY_ITEMS: {
@@ -37,8 +38,8 @@ export const EMERGENCY_ITEMS: {
     id: 'police',
     bn: 'পুলিশ স্টেশন (দেবিদ্বার থানা)',
     en: 'Police Station (Debidwar)',
-    noteBn: 'স্থানীয় থানা। বিপদে সরাসরি ৯৯৯-এ ফোন করুন',
-    noteEn: 'Local station. In danger, call 999 directly',
+    noteBn: 'ওসি (অফিসার ইনচার্জ)। বিপদে সরাসরি ৯৯৯-এ ফোন করুন',
+    noteEn: 'Officer in Charge (OC). In danger, call 999 directly',
   },
   {
     id: 'health',
@@ -46,6 +47,13 @@ export const EMERGENCY_ITEMS: {
     en: 'Health Desk',
     noteBn: 'স্বাস্থ্য পরামর্শ ও চিকিৎসা-তথ্য',
     noteEn: 'Health advice and medical information',
+  },
+  {
+    id: 'uno',
+    bn: 'ইউএনও, দেবিদ্বার',
+    en: 'UNO, Debidwar',
+    noteBn: 'উপজেলা নির্বাহী অফিসার',
+    noteEn: 'Upazila Nirbahi Officer (UNO)',
   },
   {
     id: 'acland',

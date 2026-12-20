@@ -461,7 +461,8 @@ ok('bad settings payload -> 400', r.status === 400);
 
 // ---- জরুরি সেবার নম্বর ----
 r = await call('GET', '/api/settings');
-ok('emergency defaults: 999 / fire 102 / police empty / health 16263', r.json?.emergencyContacts?.national === '999' && r.json.emergencyContacts.fire === '102' && r.json.emergencyContacts.police === '' && r.json.emergencyContacts.health === '16263', JSON.stringify(r.json));
+ok('emergency defaults: 999 / fire 102 / police OC 01320-114048 / health 16263', r.json?.emergencyContacts?.national === '999' && r.json.emergencyContacts.fire === '102' && r.json.emergencyContacts.police === '01320-114048' && r.json.emergencyContacts.health === '16263', JSON.stringify(r.json));
+ok('emergency default: UNO Debidwar 01733-354944', r.json?.emergencyContacts?.uno === '01733-354944', JSON.stringify(r.json?.emergencyContacts));
 ok('emergency default: AC Land Debidwar 01733-354960', r.json?.emergencyContacts?.acland === '01733-354960', JSON.stringify(r.json?.emergencyContacts));
 r = await call('PUT', '/api/settings', { body: { emergencyContacts: { police: '01711-000000' } } });
 ok('emergency write without login -> 401', r.status === 401);

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Flame, HeartPulse, Landmark, PhoneCall, ShieldAlert, Siren } from 'lucide-react';
+import { Building2, Flame, HeartPulse, Landmark, PhoneCall, ShieldAlert, Siren } from 'lucide-react';
 import { Language } from '../types';
 import { EMERGENCY_ITEMS, EmergencyContacts, EmergencyId } from '../data/emergencyData';
 
@@ -13,6 +13,7 @@ const ICONS: Record<EmergencyId, React.ComponentType<{ className?: string; 'aria
   fire: Flame,
   police: ShieldAlert,
   health: HeartPulse,
+  uno: Building2,
   acland: Landmark,
 };
 
