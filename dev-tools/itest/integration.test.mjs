@@ -462,11 +462,13 @@ ok('bad settings payload -> 400', r.status === 400);
 // ---- জরুরি সেবার নম্বর ----
 r = await call('GET', '/api/settings');
 ok('emergency defaults: 999 / fire 102 / police empty / health 16263', r.json?.emergencyContacts?.national === '999' && r.json.emergencyContacts.fire === '102' && r.json.emergencyContacts.police === '' && r.json.emergencyContacts.health === '16263', JSON.stringify(r.json));
+ok('emergency default: AC Land Debidwar 01733-354960', r.json?.emergencyContacts?.acland === '01733-354960', JSON.stringify(r.json?.emergencyContacts));
 r = await call('PUT', '/api/settings', { body: { emergencyContacts: { police: '01711-000000' } } });
 ok('emergency write without login -> 401', r.status === 401);
 r = await call('PUT', '/api/settings', { body: { emergencyContacts: { police: '০১৭১১-০০০০০০ <b>x</b>', health: '  +880 1999-123456  ', fire: '' } }, cookie });
 ok('admin saves emergency numbers: Bangla digits -> ASCII, letters/html stripped', r.status === 200 && r.json?.emergencyContacts?.police === '01711-000000' && r.json.emergencyContacts.health === '+880 1999-123456', JSON.stringify(r.json));
 ok('cleared field stays empty (not silently default)', r.json?.emergencyContacts?.fire === '' && r.json.emergencyContacts.national === '999');
+ok('saving other numbers keeps AC Land default', r.json?.emergencyContacts?.acland === '01733-354960');
 ok('saving emergency leaves villages untouched', r.json?.wardVillages?.['ward-01'] === 'উত্তর ধামতী');
 r = await call('GET', '/api/settings');
 ok('public settings show emergency numbers', r.json?.emergencyContacts?.police === '01711-000000');

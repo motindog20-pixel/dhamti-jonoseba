@@ -1,7 +1,7 @@
 // জরুরি সেবার নম্বর। জাতীয় নম্বরগুলো ডিফল্ট (সরকারি ঘোষণা অনুযায়ী);
 // থানা ও স্থানীয় হেলথ ডেস্কের নম্বর অ্যাডমিন "পেজের তথ্য" ট্যাব থেকে বসান।
 // (server/app.ts-এ DEFAULT_EMERGENCY আছে; দুই জায়গায় মিলিয়ে রাখুন)
-export type EmergencyId = 'national' | 'fire' | 'police' | 'health';
+export type EmergencyId = 'national' | 'fire' | 'police' | 'health' | 'acland';
 export type EmergencyContacts = Record<EmergencyId, string>;
 
 export const DEFAULT_EMERGENCY: EmergencyContacts = {
@@ -9,6 +9,7 @@ export const DEFAULT_EMERGENCY: EmergencyContacts = {
   fire: '102',
   police: '',
   health: '16263',
+  acland: '01733-354960', // এসি (ল্যান্ড), দেবিদ্বার: মালিকের দেওয়া নম্বর, ২০২৬-১২-২০
 };
 
 export const EMERGENCY_ITEMS: {
@@ -45,5 +46,12 @@ export const EMERGENCY_ITEMS: {
     en: 'Health Desk',
     noteBn: 'স্বাস্থ্য পরামর্শ ও চিকিৎসা-তথ্য',
     noteEn: 'Health advice and medical information',
+  },
+  {
+    id: 'acland',
+    bn: 'এসি (ল্যান্ড), দেবিদ্বার',
+    en: 'AC (Land), Debidwar',
+    noteBn: 'সহকারী কমিশনার (ভূমি); জমি-সংক্রান্ত বিষয়ে',
+    noteEn: 'Assistant Commissioner (Land); for land-related matters',
   },
 ];

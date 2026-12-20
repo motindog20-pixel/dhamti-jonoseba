@@ -1,5 +1,5 @@
 import React from 'react';
-import { Flame, HeartPulse, PhoneCall, ShieldAlert, Siren } from 'lucide-react';
+import { Flame, HeartPulse, Landmark, PhoneCall, ShieldAlert, Siren } from 'lucide-react';
 import { Language } from '../types';
 import { EMERGENCY_ITEMS, EmergencyContacts, EmergencyId } from '../data/emergencyData';
 
@@ -13,6 +13,7 @@ const ICONS: Record<EmergencyId, React.ComponentType<{ className?: string; 'aria
   fire: Flame,
   police: ShieldAlert,
   health: HeartPulse,
+  acland: Landmark,
 };
 
 const BN_DIGITS = '০১২৩৪৫৬৭৮৯';
@@ -37,7 +38,7 @@ export const EmergencySection: React.FC<EmergencySectionProps> = ({ language, co
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
-          {EMERGENCY_ITEMS.map((item) => {
+          {EMERGENCY_ITEMS.map((item, index) => {
             const Icon = ICONS[item.id];
             const number = (contacts[item.id] || '').trim();
             const tel = number.replace(/[^0-9+]/g, '');
@@ -65,7 +66,9 @@ export const EmergencySection: React.FC<EmergencySectionProps> = ({ language, co
                 {number && <PhoneCall className="w-6 h-6 shrink-0 text-red-600" aria-hidden={true} />}
               </>
             );
-            const base = 'flex items-center gap-3 sm:gap-4 rounded-2xl bg-white border p-4 shadow-sm';
+            // কার্ডের সংখ্যা বেজোড় হলে শেষটা দুই কলাম জুড়ে বসে, যাতে একপাশ ফাঁকা না থাকে
+            const wide = EMERGENCY_ITEMS.length % 2 === 1 && index === EMERGENCY_ITEMS.length - 1 ? ' sm:col-span-2' : '';
+            const base = `flex items-center gap-3 sm:gap-4 rounded-2xl bg-white border p-4 shadow-sm${wide}`;
             return number ? (
               <a
                 key={item.id}
