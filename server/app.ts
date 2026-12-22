@@ -241,8 +241,12 @@ function parseManifestoItem(body: any, forcedId?: string): ManifestoItem | null 
       }))
     : [];
 
+  // পরিধি: পুরো ইউনিয়ন অথবা একটি ওয়ার্ড (ward-01..ward-09); অন্য কিছু হলে ইউনিয়ন ধরা হয়
+  const scope = typeof body.scope === 'string' && /^ward-0[1-9]$/.test(body.scope) ? body.scope : 'union';
+
   return {
     id,
+    scope,
     titleBn,
     titleEn: cleanText(body.titleEn, 200),
     category,

@@ -117,6 +117,7 @@ export async function initDatabase() {
   await db.execute(`
     CREATE TABLE IF NOT EXISTS manifesto_items (
       id TEXT PRIMARY KEY,
+      scope TEXT NOT NULL DEFAULT 'union',
       title_bn TEXT NOT NULL,
       title_en TEXT NOT NULL,
       category TEXT NOT NULL,
@@ -539,6 +540,8 @@ async function columnNames(table: string): Promise<Set<string>> {
 }
 
 async function runProblemMigrations() {
+  const mcols = await columnNames('manifesto_items');
+  if (!mcols.has('scope')) await db.execute(`ALTER TABLE manifesto_items ADD COLUMN scope TEXT NOT NULL DEFAULT 'union'`);
   const cols = await columnNames('problems');
   if (!cols.has('phone_hash')) await db.execute(`ALTER TABLE problems ADD COLUMN phone_hash TEXT NOT NULL DEFAULT ''`);
   if (!cols.has('consent_at')) await db.execute(`ALTER TABLE problems ADD COLUMN consent_at TEXT NOT NULL DEFAULT ''`);
@@ -818,6 +821,7 @@ export async function getAllManifestoItems(): Promise<ManifestoItem[]> {
     }
     return {
       id: String(row.id),
+      scope: row.scope ? String(row.scope) : 'union',
       titleBn: String(row.title_bn),
       titleEn: String(row.title_en),
       category: row.category as ManifestoItem['category'],
@@ -839,11 +843,12 @@ export async function insertManifestoItem(item: ManifestoItem): Promise<Manifest
   await db.execute({
     sql: `
       INSERT INTO manifesto_items (
-        id, title_bn, title_en, category, summary_bn, summary_en, description_bn, description_en, progress_percentage, status, target_year, budget_or_scope, milestones, last_updated
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        id, scope, title_bn, title_en, category, summary_bn, summary_en, description_bn, description_en, progress_percentage, status, target_year, budget_or_scope, milestones, last_updated
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `,
     args: [
       item.id,
+      item.scope || 'union',
       item.titleBn,
       item.titleEn,
       item.category,
@@ -866,10 +871,11 @@ export async function updateManifestoItem(item: ManifestoItem): Promise<Manifest
   await db.execute({
     sql: `
       UPDATE manifesto_items
-      SET title_bn = ?, title_en = ?, category = ?, summary_bn = ?, summary_en = ?, description_bn = ?, description_en = ?, progress_percentage = ?, status = ?, target_year = ?, budget_or_scope = ?, milestones = ?, last_updated = ?
+      SET scope = ?, title_bn = ?, title_en = ?, category = ?, summary_bn = ?, summary_en = ?, description_bn = ?, description_en = ?, progress_percentage = ?, status = ?, target_year = ?, budget_or_scope = ?, milestones = ?, last_updated = ?
       WHERE id = ?
     `,
     args: [
+      item.scope || 'union',
       item.titleBn,
       item.titleEn,
       item.category,

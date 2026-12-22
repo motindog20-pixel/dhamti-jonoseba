@@ -109,8 +109,12 @@ export interface ManifestoMilestone {
   isDone: boolean;
 }
 
+// অঙ্গীকারের পরিধি: 'union' = পুরো ধামতী ইউনিয়ন (একাধিক ওয়ার্ডের বিষয়ও এখানে), নইলে একটি ওয়ার্ড ('ward-01'..'ward-09')
+export type ManifestoScope = string;
+
 export interface ManifestoItem {
   id: string;
+  scope: ManifestoScope;
   titleBn: string;
   titleEn: string;
   category: ManifestoCategory;

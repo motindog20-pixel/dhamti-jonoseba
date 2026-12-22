@@ -215,55 +215,20 @@ export default function App() {
     return created;
   };
 
-  // Manifesto Admin handlers with Turso DB sync
+  // অঙ্গীকার (অ্যাডমিন): ব্যর্থ হলে ত্রুটি ছুঁড়ি, ফর্ম নিজেই কারণ দেখায় (ফর্মের লেখা হারায় না)
   const handleUpdateManifestoItem = async (updated: ManifestoItem) => {
-    try {
-      const saved = await api.updateManifestoItem(updated);
-      setManifestoItems((prev) => prev.map((m) => (m.id === saved.id ? saved : m)));
-    } catch (err) {
-      console.error('Failed to update manifesto item in Turso DB:', err);
-      setNotice(failMessage(err, 'সংরক্ষণ করা যায়নি। আবার লগইন করে চেষ্টা করুন।'));
-    }
+    const saved = await api.updateManifestoItem(updated);
+    setManifestoItems((prev) => prev.map((m) => (m.id === saved.id ? saved : m)));
   };
 
   const handleAddManifestoItem = async (newItem: ManifestoItem) => {
-    try {
-      const saved = await api.createManifestoItem(newItem);
-      setManifestoItems((prev) => [saved, ...prev]);
-    } catch (err) {
-      console.error('Failed to create manifesto item in Turso DB:', err);
-      setNotice(failMessage(err, 'সংরক্ষণ করা যায়নি। আবার লগইন করে চেষ্টা করুন।'));
-    }
+    const saved = await api.createManifestoItem(newItem);
+    setManifestoItems((prev) => [saved, ...prev]);
   };
 
   const handleDeleteManifestoItem = async (itemId: string) => {
-    try {
-      await api.deleteManifestoItem(itemId);
-      setManifestoItems((prev) => prev.filter((m) => m.id !== itemId));
-    } catch (err) {
-      console.error('Failed to delete manifesto item in Turso DB:', err);
-      setNotice(failMessage(err, 'মোছা যায়নি। আবার লগইন করে চেষ্টা করুন।'));
-    }
-  };
-
-  const handleDeleteCompletedManifestos = async () => {
-    try {
-      await api.deleteCompletedManifestos();
-      setManifestoItems((prev) => prev.filter((m) => m.status !== 'completed'));
-    } catch (err) {
-      console.error('Failed to delete completed manifestos in Turso DB:', err);
-      setNotice(failMessage(err, 'মোছা যায়নি। আবার লগইন করে চেষ্টা করুন।'));
-    }
-  };
-
-  const handleResetManifesto = async () => {
-    try {
-      const items = await api.resetManifesto();
-      setManifestoItems(items);
-    } catch (err) {
-      console.error('Failed to reset manifesto in Turso DB:', err);
-      setNotice(failMessage(err, 'রিসেট করা যায়নি। আবার লগইন করে চেষ্টা করুন।'));
-    }
+    await api.deleteManifestoItem(itemId);
+    setManifestoItems((prev) => prev.filter((m) => m.id !== itemId));
   };
 
   // অ্যাডমিন ফর্মের জন্য: ব্যর্থ হলে ত্রুটি ছুঁড়ি, ফর্ম নিজেই কারণ দেখায়
@@ -317,7 +282,7 @@ export default function App() {
         <ManifestoSection
           language={language}
           manifestoItems={manifestoItems}
-          onOpenAdmin={() => setIsAdminModalOpen(true)}
+          wardVillages={wardVillages}
           onOpenReportModal={() => setIsReportModalOpen(true)}
         />
 
@@ -365,8 +330,6 @@ export default function App() {
             onUpdateManifestoItem={handleUpdateManifestoItem}
             onAddManifestoItem={handleAddManifestoItem}
             onDeleteManifestoItem={handleDeleteManifestoItem}
-            onDeleteCompletedManifestos={handleDeleteCompletedManifestos}
-            onResetManifesto={handleResetManifesto}
           />
         </Suspense>
       )}

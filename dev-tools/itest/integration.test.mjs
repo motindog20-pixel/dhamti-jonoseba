@@ -482,6 +482,29 @@ ok('bad emergency payload -> 400', r.status === 400);
 r = await call('PUT', '/api/settings', { body: {}, cookie });
 ok('empty settings payload -> 400', r.status === 400);
 
+// ---- অঙ্গীকার: পুরো ইউনিয়ন বনাম ওয়ার্ড ----
+const pledge = (id, extra = {}) => ({ id, titleBn: 'পরীক্ষামূলক শিরোনাম', descriptionBn: 'বিস্তারিত লেখা', ...extra });
+r = await call('POST', '/api/manifesto', { body: pledge('pledge-t1', { scope: 'ward-03' }) });
+ok('pledge write without login -> 401', r.status === 401);
+r = await call('POST', '/api/manifesto', { body: pledge('pledge-t1', { scope: 'ward-03' }), cookie });
+ok('admin adds a ward-3 pledge', r.status === 201 && r.json?.scope === 'ward-03', JSON.stringify(r.json));
+r = await call('POST', '/api/manifesto', { body: pledge('pledge-t2'), cookie });
+ok('pledge without scope -> union', r.status === 201 && r.json?.scope === 'union', JSON.stringify(r.json));
+r = await call('POST', '/api/manifesto', { body: pledge('pledge-t3', { scope: 'ward-12' }), cookie });
+ok('invalid ward scope -> union (never a made-up ward)', r.status === 201 && r.json?.scope === 'union');
+r = await call('POST', '/api/manifesto', { body: pledge('pledge-t4', { scope: 'ward-09' }), cookie });
+ok('ward-09 accepted', r.status === 201 && r.json?.scope === 'ward-09');
+r = await call('GET', '/api/manifesto');
+const pl = Object.fromEntries((r.json || []).filter((m) => m.id.startsWith('pledge-t')).map((m) => [m.id, m.scope]));
+ok('public list shows scope of each pledge', pl['pledge-t1'] === 'ward-03' && pl['pledge-t2'] === 'union' && pl['pledge-t3'] === 'union' && pl['pledge-t4'] === 'ward-09', JSON.stringify(pl));
+r = await call('PUT', '/api/manifesto/pledge-t1', { body: pledge('pledge-t1', { scope: 'union', titleBn: 'বদলানো শিরোনাম' }), cookie });
+ok('admin moves a pledge from ward to union', r.status === 200 && r.json?.scope === 'union' && r.json?.titleBn === 'বদলানো শিরোনাম');
+r = await call('GET', '/api/manifesto');
+ok('move persisted', (r.json || []).find((m) => m.id === 'pledge-t1')?.scope === 'union');
+for (const id of ['pledge-t1', 'pledge-t2', 'pledge-t3', 'pledge-t4']) await call('DELETE', `/api/manifesto/${id}`, { cookie });
+r = await call('GET', '/api/manifesto');
+ok('test pledges cleaned up', !(r.json || []).some((m) => m.id.startsWith('pledge-t')));
+
 // ---- migrations on a pre-existing (old) database ----
 await db.execute({ sql: `UPDATE leader_profile SET designation=?, office_address=? WHERE id='current'`, args: ['ধামতী ইউনিয়ন সেবক', 'ধামতী ইউনিয়ন জনসেবা কার্যালয়, দেবিদ্বার, কুমিল্লা'] });
 const ins = (id, date) => db.execute({ sql: `INSERT INTO manifesto_items (id,title_bn,title_en,category,summary_bn,summary_en,description_bn,description_en,progress_percentage,status,target_year,budget_or_scope,milestones,last_updated) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)`, args: [id, 'ডেমো', 'demo', 'roads_infrastructure', '', '', '', '', 65, 'in_progress', '২০২৬', '', '[]', date] });
