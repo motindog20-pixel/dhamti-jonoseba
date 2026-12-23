@@ -1,6 +1,8 @@
 import React from 'react';
 import { Language, LeaderProfile } from '../types';
 import { Phone, Mail, MapPin, ShieldCheck, Heart, Lock, FileSpreadsheet, ArrowRight } from 'lucide-react';
+import { SocialButtons } from './SocialButtons';
+import type { SocialLinks } from '../data/socialData';
 
 interface FooterProps {
   language: Language;
@@ -9,6 +11,7 @@ interface FooterProps {
   onOpenAdmin: () => void;
   onOpenPrivacy: () => void;
   leaderProfile: LeaderProfile;
+  socialLinks: SocialLinks;
 }
 
 export const Footer: React.FC<FooterProps> = ({
@@ -18,6 +21,7 @@ export const Footer: React.FC<FooterProps> = ({
   onOpenAdmin,
   onOpenPrivacy,
   leaderProfile,
+  socialLinks,
 }) => {
   return (
     <footer className="bg-neutral-950 text-neutral-400 text-xs border-t border-neutral-800">
@@ -38,6 +42,7 @@ export const Footer: React.FC<FooterProps> = ({
               <ShieldCheck className="w-4 h-4" />
               <span>{language === 'bn' ? 'সততা, স্বচ্ছতা ও সরাসরি জবাবদিহিতা' : 'Integrity, Transparency & Accountability'}</span>
             </div>
+            <SocialButtons language={language} links={socialLinks} className="mt-4 max-w-sm" />
           </div>
 
           {/* Column 2: Quick Links */}

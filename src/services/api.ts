@@ -1,4 +1,5 @@
 import { ProblemReport, ManifestoItem, LeaderProfile, ProblemStatus, PublicStats } from '../types';
+import type { SocialLinks } from '../data/socialData';
 import type { EmergencyContacts } from '../data/emergencyData';
 
 export interface DbStatusInfo {
@@ -60,6 +61,7 @@ const jsonHeaders = { 'Content-Type': 'application/json' };
 export interface SiteSettings {
   wardVillages: Record<string, string>;
   emergencyContacts?: EmergencyContacts;
+  socialLinks?: SocialLinks;
 }
 
 export const api = {

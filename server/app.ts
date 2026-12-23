@@ -325,6 +325,61 @@ async function readWardVillages(): Promise<Record<string, string>> {
   }
 }
 
+// ফেসবুক/টিকটক লিংক (সবার জন্য খোলা)। (ডিফল্ট src/data/socialData.ts-এও আছে)
+const SOCIAL_KEY = 'socialLinks';
+const SOCIAL_HOSTS = {
+  facebook: ['facebook.com', 'www.facebook.com', 'm.facebook.com', 'fb.com', 'fb.me'],
+  tiktok: ['tiktok.com', 'www.tiktok.com', 'vt.tiktok.com', 'vm.tiktok.com'],
+};
+type SocialLinks = Record<keyof typeof SOCIAL_HOSTS, string>;
+const DEFAULT_SOCIAL: SocialLinks = {
+  facebook: 'https://www.facebook.com/share/1EUFdYH3Ho/',
+  tiktok: 'https://www.tiktok.com/@.anwar.bhuiyan',
+};
+
+// ফাঁকা = বাটন লুকানো; null = গ্রহণযোগ্য লিংক নয় (শুধু https ও ঠিক সাইটের ঠিকানা)
+function cleanSocialLink(value: unknown, hosts: string[]): string | null {
+  if (typeof value !== 'string') return null;
+  const text = value.trim();
+  if (!text) return '';
+  if (text.length > 300) return null;
+  try {
+    const url = new URL(text);
+    if (url.protocol !== 'https:' || url.username || url.password || url.port) return null;
+    return hosts.includes(url.hostname) ? url.href : null;
+  } catch {
+    return null;
+  }
+}
+
+function parseSocial(body: any, current: SocialLinks): SocialLinks | null {
+  const raw = body?.socialLinks;
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+  const out = { ...current };
+  for (const f of Object.keys(SOCIAL_HOSTS) as (keyof SocialLinks)[]) {
+    if (!(f in raw)) continue;
+    const link = cleanSocialLink((raw as Record<string, unknown>)[f], SOCIAL_HOSTS[f]);
+    if (link === null) return null;
+    out[f] = link;
+  }
+  return out;
+}
+
+async function readSocial(): Promise<SocialLinks> {
+  const out = { ...DEFAULT_SOCIAL };
+  try {
+    const raw = await getSetting(SOCIAL_KEY);
+    const parsed = raw ? JSON.parse(raw) : {};
+    for (const f of Object.keys(SOCIAL_HOSTS) as (keyof SocialLinks)[]) {
+      const link = cleanSocialLink(parsed?.[f], SOCIAL_HOSTS[f]);
+      if (link !== null) out[f] = link;
+    }
+  } catch {
+    // ডিফল্টই থাকুক
+  }
+  return out;
+}
+
 // জরুরি সেবার নম্বর (সবার জন্য খোলা)। জাতীয় নম্বরগুলো ডিফল্ট; থানা/হেলথ ডেস্কের নম্বর অ্যাডমিন বসান।
 // (এই ডিফল্ট src/data/emergencyData.ts-এও আছে; দুই জায়গায় মিলিয়ে রাখুন)
 const EMERGENCY_KEY = 'emergencyContacts';
@@ -669,7 +724,7 @@ export function createApp() {
   // সাইটের পাবলিক সেটিংস (ওয়ার্ডের গ্রামের নাম + জরুরি সেবার নম্বর)
   app.get('/api/settings', async (_req: Request, res: Response) => {
     try {
-      res.json({ wardVillages: await readWardVillages(), emergencyContacts: await readEmergency() });
+      res.json({ wardVillages: await readWardVillages(), emergencyContacts: await readEmergency(), socialLinks: await readSocial() });
     } catch (err) {
       console.error('Failed to get settings:', err);
       res.status(500).json({ error: 'সেটিংস আনা যায়নি।' });
@@ -931,15 +986,21 @@ export function createApp() {
     try {
       const hasVillages = req.body && typeof req.body === 'object' && 'wardVillages' in req.body;
       const hasEmergency = req.body && typeof req.body === 'object' && 'emergencyContacts' in req.body;
-      if (!hasVillages && !hasEmergency) return res.status(400).json({ error: 'সেটিংসের তথ্য সঠিক নয়।' });
+      const hasSocial = req.body && typeof req.body === 'object' && 'socialLinks' in req.body;
+      if (!hasVillages && !hasEmergency && !hasSocial) return res.status(400).json({ error: 'সেটিংসের তথ্য সঠিক নয়।' });
       const villages = hasVillages ? parseWardVillages(req.body) : null;
       const emergency = hasEmergency ? parseEmergency(req.body) : null;
       if ((hasVillages && !villages) || (hasEmergency && !emergency)) {
         return res.status(400).json({ error: 'সেটিংসের তথ্য সঠিক নয়।' });
       }
+      const social = hasSocial ? parseSocial(req.body, await readSocial()) : null;
+      if (hasSocial && !social) {
+        return res.status(400).json({ error: 'লিংক সঠিক নয়। ফেসবুক/টিকটক থেকে "Copy link" করে পুরো লিংকটি দিন।' });
+      }
+      if (social) await setSetting(SOCIAL_KEY, JSON.stringify(social));
       if (villages) await setSetting(WARD_VILLAGES_KEY, JSON.stringify(villages));
       if (emergency) await setSetting(EMERGENCY_KEY, JSON.stringify(emergency));
-      res.json({ wardVillages: await readWardVillages(), emergencyContacts: await readEmergency() });
+      res.json({ wardVillages: await readWardVillages(), emergencyContacts: await readEmergency(), socialLinks: await readSocial() });
     } catch (err) {
       console.error('Failed to save settings:', err);
       res.status(500).json({ error: 'সংরক্ষণ করা যায়নি।' });

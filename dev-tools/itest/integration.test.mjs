@@ -479,6 +479,18 @@ r = await call('PUT', '/api/settings', { body: { emergencyContacts: { police: '1
 ok('emergency number capped at 20 chars', r.status === 200 && r.json?.emergencyContacts?.police.length === 20);
 r = await call('PUT', '/api/settings', { body: { emergencyContacts: 'x' }, cookie });
 ok('bad emergency payload -> 400', r.status === 400);
+r = await call('GET', '/api/settings');
+ok('social default links are the owner\'s pages', r.json?.socialLinks?.facebook === 'https://www.facebook.com/share/1EUFdYH3Ho/' && r.json.socialLinks.tiktok === 'https://www.tiktok.com/@.anwar.bhuiyan', JSON.stringify(r.json?.socialLinks));
+r = await call('PUT', '/api/settings', { body: { socialLinks: { facebook: '' } } });
+ok('social links: anonymous cannot change', r.status === 401);
+for (const bad of ['javascript:alert(1)', 'http://facebook.com/x', 'https://evil.com/facebook.com', 'https://facebook.com.evil.com/x', 'https://user@facebook.com/x', 'abc']) {
+  r = await call('PUT', '/api/settings', { body: { socialLinks: { facebook: bad } }, cookie });
+  ok(`social link rejected: ${bad}`, r.status === 400);
+}
+r = await call('PUT', '/api/settings', { body: { socialLinks: { facebook: ' https://facebook.com/newpage ', tiktok: '' } }, cookie });
+ok('admin saves social links; empty hides', r.status === 200 && r.json?.socialLinks?.facebook === 'https://facebook.com/newpage' && r.json.socialLinks.tiktok === '', JSON.stringify(r.json?.socialLinks));
+r = await call('PUT', '/api/settings', { body: { wardVillages: { 'ward-01': 'উত্তর ধামতী' } }, cookie });
+ok('saving villages leaves social links untouched', r.json?.socialLinks?.facebook === 'https://facebook.com/newpage' && r.json.socialLinks.tiktok === '');
 r = await call('PUT', '/api/settings', { body: {}, cookie });
 ok('empty settings payload -> 400', r.status === 400);
 

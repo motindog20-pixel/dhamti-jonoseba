@@ -15,6 +15,8 @@ import {
   Sparkles,
   Users
 } from 'lucide-react';
+import { SocialButtons } from './SocialButtons';
+import type { SocialLinks } from '../data/socialData';
 
 interface HeroSectionProps {
   language: Language;
@@ -23,6 +25,7 @@ interface HeroSectionProps {
   totalProblemsCount: number;
   resolvedProblemsCount: number | null;
   leaderProfile: LeaderProfile;
+  socialLinks: SocialLinks;
 }
 
 export const HeroSection: React.FC<HeroSectionProps> = ({
@@ -32,6 +35,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   totalProblemsCount,
   resolvedProblemsCount,
   leaderProfile,
+  socialLinks,
 }) => {
   const strings = UI_STRINGS[language];
   const [isImageExpanded, setIsImageExpanded] = useState(false);
@@ -320,6 +324,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     </p>
                   </div>
                 </div>
+
+                <SocialButtons language={language} links={socialLinks} className="mt-3" />
 
               </div>
 

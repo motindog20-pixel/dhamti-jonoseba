@@ -11,6 +11,7 @@ import {
 import { AdminPledgesPanel } from './AdminPledgesPanel';
 import { LEADER_PERMANENT_PHOTO_URL, INITIAL_AREAS } from '../data/mockData';
 import { EMERGENCY_ITEMS, EmergencyContacts } from '../data/emergencyData';
+import { SOCIAL_ITEMS, SocialLinks } from '../data/socialData';
 import { 
   X, 
   CheckCircle2, 
@@ -63,6 +64,8 @@ interface AdminSectionModalProps {
   onSaveWardVillages: (villages: Record<string, string>) => Promise<void>;
   emergencyContacts: EmergencyContacts;
   onSaveEmergency: (contacts: EmergencyContacts) => Promise<void>;
+  socialLinks: SocialLinks;
+  onSaveSocial: (links: SocialLinks) => Promise<void>;
   onStatsChanged?: () => void;
   onUpdateManifestoItem: (updatedItem: ManifestoItem) => Promise<void>;
   onAddManifestoItem: (newItem: ManifestoItem) => Promise<void>;
@@ -83,6 +86,8 @@ export const AdminSectionModal: React.FC<AdminSectionModalProps> = ({
   onSaveWardVillages,
   emergencyContacts,
   onSaveEmergency,
+  socialLinks,
+  onSaveSocial,
   onStatsChanged,
   onUpdateManifestoItem,
   onAddManifestoItem,
@@ -155,6 +160,10 @@ export const AdminSectionModal: React.FC<AdminSectionModalProps> = ({
   const [isSavingEmergency, setIsSavingEmergency] = useState(false);
   const [emergencyMsg, setEmergencyMsg] = useState<{ ok: boolean; text: string } | null>(null);
 
+  const [editSocial, setEditSocial] = useState<SocialLinks>(socialLinks);
+  const [isSavingSocial, setIsSavingSocial] = useState(false);
+  const [socialMsg, setSocialMsg] = useState<{ ok: boolean; text: string } | null>(null);
+
   // Turso Database State
   const [dbStatus, setDbStatus] = useState<DbStatusInfo | null>(null);
 
@@ -212,6 +221,10 @@ export const AdminSectionModal: React.FC<AdminSectionModalProps> = ({
   useEffect(() => {
     setEditEmergency(emergencyContacts);
   }, [emergencyContacts]);
+
+  useEffect(() => {
+    setEditSocial(socialLinks);
+  }, [socialLinks]);
 
   if (!isOpen) return null;
 
@@ -362,6 +375,20 @@ export const AdminSectionModal: React.FC<AdminSectionModalProps> = ({
       setEmergencyMsg({ ok: false, text: errText(err) });
     } finally {
       setIsSavingEmergency(false);
+    }
+  };
+
+  const handleSaveSocial = async () => {
+    if (isSavingSocial) return;
+    setSocialMsg(null);
+    setIsSavingSocial(true);
+    try {
+      await onSaveSocial(editSocial);
+      setSocialMsg({ ok: true, text: 'লিংক সংরক্ষিত হয়েছে।' });
+    } catch (err) {
+      setSocialMsg({ ok: false, text: errText(err) });
+    } finally {
+      setIsSavingSocial(false);
     }
   };
 
@@ -1357,6 +1384,46 @@ export const AdminSectionModal: React.FC<AdminSectionModalProps> = ({
                       {isSavingVillages ? 'সংরক্ষণ হচ্ছে…' : language === 'bn' ? 'গ্রামের নাম সংরক্ষণ করুন' : 'Save villages'}
                     </button>
                   </div>
+                </div>
+
+                {/* ফেসবুক ও টিকটক লিংক */}
+                <div className="bg-white p-5 rounded-2xl border border-neutral-200 shadow-sm space-y-3 max-w-3xl">
+                  <h4 className="text-sm font-bold text-neutral-900">
+                    {language === 'bn' ? 'ফেসবুক ও টিকটক লিংক' : 'Social links'}
+                  </h4>
+                  <p className="text-xs text-neutral-600">
+                    {language === 'bn'
+                      ? 'অ্যাপ থেকে "Copy link" করে এখানে পেস্ট করুন। ঘর ফাঁকা রাখলে সেই বাটন দেখাবে না।'
+                      : 'Paste the copied link. Leave blank to hide the button.'}
+                  </p>
+                  {SOCIAL_ITEMS.map((item) => (
+                    <div key={item.id}>
+                      <label className="block text-xs font-bold text-neutral-700 mb-1" htmlFor={`social-${item.id}`}>
+                        {language === 'bn' ? item.bn : item.en}
+                      </label>
+                      <input
+                        id={`social-${item.id}`}
+                        type="url"
+                        maxLength={300}
+                        value={editSocial[item.id]}
+                        onChange={(e) => setEditSocial((prev) => ({ ...prev, [item.id]: e.target.value }))}
+                        className="w-full px-3 py-2.5 border border-neutral-300 rounded-xl text-sm"
+                      />
+                    </div>
+                  ))}
+                  {socialMsg && (
+                    <p role="status" className={`text-sm font-semibold ${socialMsg.ok ? 'text-emerald-700' : 'text-red-700'}`}>
+                      {socialMsg.text}
+                    </p>
+                  )}
+                  <button
+                    type="button"
+                    onClick={handleSaveSocial}
+                    disabled={isSavingSocial}
+                    className="px-6 py-3 bg-emerald-700 hover:bg-emerald-800 disabled:bg-neutral-400 text-white rounded-xl text-sm font-bold shadow-sm transition-all cursor-pointer"
+                  >
+                    {isSavingSocial ? 'সংরক্ষণ হচ্ছে…' : language === 'bn' ? 'লিংক সংরক্ষণ করুন' : 'Save links'}
+                  </button>
                 </div>
 
                 {/* জরুরি সেবার নম্বর */}

@@ -3,6 +3,7 @@ import { Language, ProblemReport, AreaStat, CategoryStat, LeaderProfile, Manifes
 import { INITIAL_AREAS, CATEGORIES, DEFAULT_PROFILE } from './data/mockData';
 import { INITIAL_MANIFESTO_ITEMS } from './data/manifestoData';
 import { DEFAULT_EMERGENCY, EmergencyContacts } from './data/emergencyData';
+import { DEFAULT_SOCIAL, SocialLinks } from './data/socialData';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
 import { ManifestoSection } from './components/ManifestoSection';
@@ -65,6 +66,7 @@ export default function App() {
   });
 
   // জরুরি সেবার নম্বর (সবার জন্য খোলা তথ্য; ব্রাউজারে ক্যাশ রাখা নিরাপদ)
+  const [social, setSocial] = useState<SocialLinks>(DEFAULT_SOCIAL);
   const [emergency, setEmergency] = useState<EmergencyContacts>(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY_EMERGENCY);
@@ -134,6 +136,9 @@ export default function App() {
         }
         if (dbSettings && dbSettings.emergencyContacts && typeof dbSettings.emergencyContacts === 'object') {
           setEmergency({ ...DEFAULT_EMERGENCY, ...dbSettings.emergencyContacts });
+        }
+        if (dbSettings && dbSettings.socialLinks && typeof dbSettings.socialLinks === 'object') {
+          setSocial({ ...DEFAULT_SOCIAL, ...dbSettings.socialLinks });
         }
         if (dbProfile && dbProfile.name) {
           setLeaderProfile((prev) => ({
@@ -253,6 +258,11 @@ export default function App() {
     setEmergency({ ...DEFAULT_EMERGENCY, ...(saved.emergencyContacts || {}) });
   };
 
+  const handleSaveSocial = async (links: SocialLinks) => {
+    const saved = await api.updateSettings({ socialLinks: links });
+    setSocial({ ...DEFAULT_SOCIAL, ...(saved.socialLinks || {}) });
+  };
+
   return (
     <div className="min-h-screen flex flex-col bg-neutral-50 text-neutral-900 pb-24 md:pb-0">
       {/* Top Bar Header (Clean Citizen View) */}
@@ -273,6 +283,7 @@ export default function App() {
           totalProblemsCount={stats?.total ?? 0}
           resolvedProblemsCount={stats ? stats.reviewDone : null}
           leaderProfile={leaderProfile}
+          socialLinks={social}
         />
 
         {/* জরুরি সেবা (ফায়ার সার্ভিস, পুলিশ, জাতীয় জরুরি সেবা, হেলথ ডেস্ক) */}
@@ -326,6 +337,8 @@ export default function App() {
             onSaveWardVillages={handleSaveWardVillages}
             emergencyContacts={emergency}
             onSaveEmergency={handleSaveEmergency}
+            socialLinks={social}
+            onSaveSocial={handleSaveSocial}
             onStatsChanged={loadStats}
             onUpdateManifestoItem={handleUpdateManifestoItem}
             onAddManifestoItem={handleAddManifestoItem}
@@ -361,6 +374,7 @@ export default function App() {
         onOpenAdmin={() => setIsAdminModalOpen(true)}
         onOpenPrivacy={() => setIsPrivacyOpen(true)}
         leaderProfile={leaderProfile}
+        socialLinks={social}
       />
     </div>
   );
