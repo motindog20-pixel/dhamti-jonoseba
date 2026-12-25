@@ -79,6 +79,7 @@ Six-month plan toward the public release on **1 April 2027** is in `ROADMAP-bn.m
 
 ## 10. Log (newest first)
 - 2026-12-24: added Facebook page + TikTok buttons (top and footer) with admin editing and server-side link check. Owner still has to confirm on his phone that both open the right pages.
+- 2026-12-25: owner sent a new portrait (832x1247); `public/leader.jpg` replaced with it (same filename, hero uses `object-cover object-top`, crop checked). If the live hero still shows the old photo, an admin-uploaded photo in the DB is overriding it → admin "পেজের তথ্য" → remove photo (resets to `/leader.jpg`). `og-image-v3.jpg` still has the OLD photo: remake as v4 together with the custom-domain switch. Domain/QR advice given (see chat); owner has not bought a domain yet.
 - 2026-12-22: pledges redesigned (union vs per-ward, bold headline + details, no progress); old 850-line admin manifesto UI replaced by `AdminPledgesPanel`; DB migration adds `scope`; 194 checks. Owner has some pledges ready but has not sent them yet.
 - 2026-12-20 (b): OC number set as police-station default and new "ইউএনও, দেবিদ্বার" card added (6 cards now); 185 checks.
 - 2026-12-20: added 5th emergency card "এসি (ল্যান্ড), দেবিদ্বার" (01733-354960) at owner's request; 184 checks; pushed to `main`.
