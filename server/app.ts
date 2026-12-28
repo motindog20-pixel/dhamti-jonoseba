@@ -128,9 +128,11 @@ function parseNewProblem(body: any): { ok: true; value: NewProblemInput } | { ok
   if (body.consent !== true) return { ok: false, error: 'গোপনীয়তা নীতি দেখে সম্মতি দিন।' };
   const submissionType: SubmissionType =
     body.submissionType === 'advice' || body.submissionType === 'opinion' ? body.submissionType : 'complaint';
-  const title = cleanText(body.title, 120);
+  // পরামর্শ ও মতামত: শুধু একটা লেখা; শিরোনাম লেখার শুরু থেকে, বিষয় "অন্যান্য", স্থান ফাঁকা
+  const isShort = submissionType !== 'complaint';
   const description = cleanText(body.description, 1000);
-  const specificLocation = cleanText(body.specificLocation, 150);
+  const title = isShort ? description.slice(0, 60) : cleanText(body.title, 120);
+  const specificLocation = isShort ? '' : cleanText(body.specificLocation, 150);
   // নাম, মোবাইল নম্বর ও ওয়ার্ড সবসময় বাধ্যতামূলক (বেনামী জমা নেই)
   const citizenName = cleanText(body.citizenName, 60);
   if (citizenName.length < 2) return { ok: false, error: 'আপনার নাম লিখুন।' };
@@ -140,12 +142,13 @@ function parseNewProblem(body: any): { ok: true; value: NewProblemInput } | { ok
     return { ok: false, error: 'মোবাইল নম্বরটি সঠিক নয়। ১১ অঙ্কের নম্বর দিন (যেমন ০১৭XXXXXXXX)।' };
   }
 
+  if (!description) return { ok: false, error: 'আপনার কথাটি লিখুন।' };
   if (!title) return { ok: false, error: 'শিরোনাম লিখুন।' };
   if (!description) return { ok: false, error: 'বিবরণ লিখুন।' };
-  if (!specificLocation) return { ok: false, error: 'নির্দিষ্ট স্থান বা এলাকার বিবরণ লিখুন।' };
-  if (!CATEGORY_IDS.has(body.category)) return { ok: false, error: 'সমস্যার ধরন নির্বাচন করুন।' };
+  if (!isShort && !specificLocation) return { ok: false, error: 'নির্দিষ্ট স্থান বা এলাকার বিবরণ লিখুন।' };
+  if (!isShort && !CATEGORY_IDS.has(body.category)) return { ok: false, error: 'সমস্যার ধরন নির্বাচন করুন।' };
 
-  const urgency: UrgencyLevel = URGENCY.includes(body.urgency) ? body.urgency : 'normal';
+  const urgency: UrgencyLevel = !isShort && URGENCY.includes(body.urgency) ? body.urgency : 'normal';
 
   return {
     ok: true,
@@ -153,7 +156,7 @@ function parseNewProblem(body: any): { ok: true; value: NewProblemInput } | { ok
       submissionType,
       title,
       description,
-      category: body.category,
+      category: isShort ? 'other' : body.category,
       ward: body.ward,
       specificLocation,
       citizenName,

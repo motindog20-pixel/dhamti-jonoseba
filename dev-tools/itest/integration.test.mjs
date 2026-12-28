@@ -496,6 +496,14 @@ const opn = r.json?.trackingCode || '';
 ok('opinion accepted with OPN code', r.status < 300 && /^OPN-\d{4}-\d{6}$/.test(opn), JSON.stringify(r.json));
 r = await call('POST', '/api/track', { body: { phone: '01912000111', code: opn } });
 ok('opinion can be tracked and keeps its type', r.status === 200 && JSON.stringify(r.json).includes('"opinion"'), JSON.stringify(r.json));
+for (const t of ['advice', 'opinion']) {
+  r = await call('POST', '/api/problems', { body: { submissionType: t, description: 'শুধু একটা লেখা', ward: 'ward-01', citizenName: 'পরীক্ষক', phone: '01912000222', consent: true } });
+  ok(`${t}: one text box is enough (no title/topic/location)`, r.status < 300 && !!r.json?.trackingCode, JSON.stringify(r.json));
+}
+r = await call('POST', '/api/problems', { body: { submissionType: 'advice', description: '', ward: 'ward-01', citizenName: 'পরীক্ষক', phone: '01912000222', consent: true } });
+ok('advice with empty text rejected', r.status === 400);
+r = await call('POST', '/api/problems', { body: { submissionType: 'complaint', description: 'x', ward: 'ward-01', citizenName: 'পরীক্ষক', phone: '01912000222', consent: true } });
+ok('complaint still needs title/location/topic', r.status === 400);
 r = await call('PUT', '/api/settings', { body: {}, cookie });
 ok('empty settings payload -> 400', r.status === 400);
 

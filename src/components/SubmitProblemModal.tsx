@@ -60,6 +60,8 @@ export const SubmitProblemModal: React.FC<SubmitProblemModalProps> = ({
   const isAdvice = submissionType === 'advice';
   const isOpinion = submissionType === 'opinion';
   const bn = language === 'bn';
+  // পরামর্শ ও মতামতে বিষয়, শিরোনাম, স্থান ও গুরুত্ব লাগে না: শুধু একটা লেখার বাক্স
+  const isShort = isAdvice || isOpinion;
   // পরামর্শ ও মতামতের আলাদা লেখা (অভিযোগের লেখা নিচে আগের মতোই)
   const pick = <T,>(complaint: T, advice: T, opinion: T): T => (isOpinion ? opinion : isAdvice ? advice : complaint);
 
@@ -68,7 +70,7 @@ export const SubmitProblemModal: React.FC<SubmitProblemModalProps> = ({
     if (isSubmitting) return;
     setErrorMsg('');
 
-    if (!category) {
+    if (!isShort && !category) {
       setErrorMsg(language === 'bn' ? 'আগে সমস্যার বিষয় বেছে নিন।' : 'Please choose the topic first.');
       return;
     }
@@ -78,9 +80,9 @@ export const SubmitProblemModal: React.FC<SubmitProblemModalProps> = ({
       return;
     }
 
-    const cleanTitle = sanitizeString(title, 120);
     const cleanDesc = sanitizeString(description, 1000);
-    const cleanLocation = sanitizeString(specificLocation, 150);
+    const cleanTitle = isShort ? cleanDesc.slice(0, 60) : sanitizeString(title, 120);
+    const cleanLocation = isShort ? '' : sanitizeString(specificLocation, 150);
     const cleanName = sanitizeString(citizenName, 60);
     const normalizedPhone = normalizeBdMobile(phone) || '';
     const cleanPhone = normalizedPhone;
@@ -102,7 +104,7 @@ export const SubmitProblemModal: React.FC<SubmitProblemModalProps> = ({
       return;
     }
 
-    if (!cleanTitle) {
+    if (!isShort && !cleanTitle) {
       setErrorMsg(
         pick(
           bn ? 'অনুগ্রহ করে সমস্যার শিরোনাম দিন।' : 'Please provide an issue title.',
@@ -124,7 +126,7 @@ export const SubmitProblemModal: React.FC<SubmitProblemModalProps> = ({
       return;
     }
 
-    if (!cleanLocation) {
+    if (!isShort && !cleanLocation) {
       setErrorMsg(
         pick(
           bn ? 'নির্দিষ্ট সড়ক বা এলাকার বিবরণ দিন।' : 'Please provide specific location/landmark.',
@@ -147,13 +149,13 @@ export const SubmitProblemModal: React.FC<SubmitProblemModalProps> = ({
       submissionType,
       title: cleanTitle,
       description: cleanDesc,
-      category,
+      category: isShort ? 'other' : category,
       ward,
       specificLocation: cleanLocation,
       citizenName: cleanName,
       phone: cleanPhone,
       isAnonymous,
-      urgency: isOpinion ? 'normal' : urgency,
+      urgency: isShort ? 'normal' : urgency,
       status: 'submitted',
       createdAt: nowIso,
       upvotes: 0,
@@ -391,6 +393,8 @@ export const SubmitProblemModal: React.FC<SubmitProblemModalProps> = ({
               </div>
             )}
 
+            {!isShort && (
+              <>
             {/* ১. আগে বিষয় বাছাই (ড্রপডাউন): এরপর বাকি ঘর */}
             <div className="p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-200">
               <label htmlFor="report-topic" className="block text-base font-bold text-emerald-950 mb-2">
@@ -418,6 +422,9 @@ export const SubmitProblemModal: React.FC<SubmitProblemModalProps> = ({
               </select>
             </div>
 
+              </>
+            )}
+
             {/* ওয়ার্ড */}
             <div className="grid grid-cols-1 gap-4">
               <div>
@@ -444,6 +451,8 @@ export const SubmitProblemModal: React.FC<SubmitProblemModalProps> = ({
 
             </div>
 
+            {!isShort && (
+              <>
             {/* Title */}
             <div>
               <label className="block text-xs font-bold text-neutral-700 uppercase tracking-wider mb-1.5">
@@ -484,15 +493,19 @@ export const SubmitProblemModal: React.FC<SubmitProblemModalProps> = ({
               />
             </div>
 
+              </>
+            )}
+
             {/* Detailed Description */}
             <div>
               <label className="block text-xs font-bold text-neutral-700 uppercase tracking-wider mb-1.5">
-                {pick(strings.formDesc, bn ? 'আপনার পরামর্শ বিস্তারিত' : 'Your advice in detail', bn ? 'আপনার মতামত বিস্তারিত' : 'Your opinion in detail')}{' '}
+                {pick(strings.formDesc, bn ? 'আপনার পরামর্শ লিখুন' : 'Write your advice', bn ? 'আপনার মতামত লিখুন' : 'Write your opinion')}{' '}
                 <span className="text-red-500">*</span>
               </label>
               <textarea
                 required
-                rows={3}
+                rows={isShort ? 8 : 3}
+                maxLength={1000}
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder={pick(
@@ -504,6 +517,8 @@ export const SubmitProblemModal: React.FC<SubmitProblemModalProps> = ({
               />
             </div>
 
+            {!isShort && (
+              <>
             {/* Urgency / Priority Selector (মতামতে লাগে না) */}
             <div className={isOpinion ? 'hidden' : ''}>
               <label className="block text-xs font-bold text-neutral-700 uppercase tracking-wider mb-1.5">
@@ -550,6 +565,9 @@ export const SubmitProblemModal: React.FC<SubmitProblemModalProps> = ({
                 ))}
               </div>
             </div>
+
+              </>
+            )}
 
             {/* যোগাযোগ: নম্বর + জমার পর পাওয়া রেফারেন্স কোড (লগইন/SMS কোড নেই) */}
             <div className="pt-3 border-t border-neutral-200/80 space-y-3">

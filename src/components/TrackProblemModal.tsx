@@ -203,7 +203,7 @@ export const TrackProblemModal: React.FC<TrackProblemModalProps> = ({ isOpen, on
                   >
                     <span className="min-w-0">
                       <span className="block text-base font-semibold text-neutral-900 truncate">
-                        {categoryName(p.category)} · {new Date(p.createdAt).toLocaleDateString(bn ? 'bn-BD' : 'en-US')}
+                        {p.submissionType && p.submissionType !== 'complaint' ? SUBMISSION_LABELS[p.submissionType][language] : categoryName(p.category)} · {new Date(p.createdAt).toLocaleDateString(bn ? 'bn-BD' : 'en-US')}
                       </span>
                       <span className="block text-xs font-mono text-neutral-500">{p.trackingCode}</span>
                     </span>
@@ -228,7 +228,7 @@ export const TrackProblemModal: React.FC<TrackProblemModalProps> = ({ isOpen, on
                     </span>
                     <span className="text-xs font-mono font-bold text-emerald-800">{result.trackingCode}</span>
                   </div>
-                  <h4 className="text-base font-bold text-neutral-900 mt-0.5">{categoryName(result.category)}</h4>
+                  <h4 className="text-base font-bold text-neutral-900 mt-0.5">{result.submissionType === 'complaint' ? categoryName(result.category) : SUBMISSION_LABELS[result.submissionType]?.[language]}</h4>
                 </div>
                 <div>{badge(result.status)}</div>
               </div>

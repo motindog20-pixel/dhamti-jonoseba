@@ -873,7 +873,7 @@ export const AdminSectionModal: React.FC<AdminSectionModalProps> = ({
                             </div>
 
                             <div className="text-[11px] text-neutral-500 line-clamp-1">
-                              {getWardName(p.ward)} · {p.specificLocation}
+                              {[getWardName(p.ward), p.specificLocation].filter(Boolean).join(' · ')}
                             </div>
                           </button>
                         );
