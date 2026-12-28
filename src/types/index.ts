@@ -1,6 +1,6 @@
 export type Language = 'bn' | 'en';
 
-export type SubmissionType = 'complaint' | 'advice';
+export type SubmissionType = 'complaint' | 'advice' | 'opinion';
 
 export type ProblemStatus =
   | 'submitted' // জমা হয়েছে
@@ -39,7 +39,7 @@ export interface TimelineEvent {
 
 export interface ProblemReport {
   id: string;
-  trackingCode: string; // e.g. JNS-2026-1042 or ADV-2026-1042
+  trackingCode: string; // e.g. JNS-2026-1042 or ADV-2026-1042 or OPN-2026-1042
   submissionType: SubmissionType; // 'complaint' = অভিযোগ, 'advice' = উপদেশ / পরামর্শ
   title: string;
   description: string;

@@ -12,6 +12,7 @@ import { AdminPledgesPanel } from './AdminPledgesPanel';
 import { LEADER_PERMANENT_PHOTO_URL, INITIAL_AREAS } from '../data/mockData';
 import { EMERGENCY_ITEMS, EmergencyContacts } from '../data/emergencyData';
 import { SOCIAL_ITEMS, SocialLinks } from '../data/socialData';
+import { SUBMISSION_LABELS } from '../data/submissionTypes';
 import { 
   X, 
   CheckCircle2, 
@@ -126,7 +127,7 @@ export const AdminSectionModal: React.FC<AdminSectionModalProps> = ({
   const [mobileComplaintView, setMobileComplaintView] = useState<'list' | 'details'>('list');
 
   // Complaints / Advice Management State
-  const [submissionTypeFilter, setSubmissionTypeFilter] = useState<'all' | 'complaint' | 'advice'>('all');
+  const [submissionTypeFilter, setSubmissionTypeFilter] = useState<'all' | 'complaint' | 'advice' | 'opinion'>('all');
   const [selectedProblemId, setSelectedProblemId] = useState<string>('');
   const [targetStatus, setTargetStatus] = useState<ProblemStatus>('under_review');
   const [actionNote, setActionNote] = useState('');
@@ -394,8 +395,7 @@ export const AdminSectionModal: React.FC<AdminSectionModalProps> = ({
 
   // Filter complaints & advice
   const filteredProblems = problems.filter((p) => {
-    if (submissionTypeFilter === 'complaint' && p.submissionType === 'advice') return false;
-    if (submissionTypeFilter === 'advice' && p.submissionType !== 'advice') return false;
+    if (submissionTypeFilter !== 'all' && p.submissionType !== submissionTypeFilter) return false;
     if (complaintFilter !== 'all' && p.status !== complaintFilter) return false;
     if (searchTerm.trim()) {
       const q = searchTerm.toLowerCase();
@@ -445,7 +445,7 @@ export const AdminSectionModal: React.FC<AdminSectionModalProps> = ({
     void api.logExport();
     const headers = ['Type', 'Tracking Code', 'Title', 'Ward', 'Category', 'Urgency', 'Status', 'Location', 'Citizen Name', 'Mobile Number', 'Date'];
     const rows = problems.map((p) => [
-      p.submissionType === 'advice' ? 'Advice' : 'Complaint',
+      SUBMISSION_LABELS[p.submissionType]?.en || 'Complaint',
       sanitizeForCsv(p.trackingCode),
       `"${sanitizeForCsv(p.title).replace(/"/g, '""')}"`,
       sanitizeForCsv(p.ward),
@@ -504,7 +504,7 @@ export const AdminSectionModal: React.FC<AdminSectionModalProps> = ({
                 {language === 'bn' ? 'ধামতী ইউনিয়ন অ্যাডমিন পোর্টাল' : 'Dhamti Central Admin Portal'}
               </h3>
               <p className="text-[11px] sm:text-xs text-emerald-200 truncate hidden xs:block">
-                {language === 'bn' ? 'অভিযোগ, উপদেশ, আমাদের অঙ্গীকার ও সুশাসন নিয়ন্ত্রণ' : 'Governance & Our Pledge Control'}
+                {language === 'bn' ? 'অভিযোগ, পরামর্শ, মতামত, আমাদের অঙ্গীকার ও সুশাসন নিয়ন্ত্রণ' : 'Governance & Our Pledge Control'}
               </p>
             </div>
           </div>
@@ -635,7 +635,7 @@ export const AdminSectionModal: React.FC<AdminSectionModalProps> = ({
                   }`}
                 >
                   <ListFilter className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
-                  <span>{language === 'bn' ? 'অভিযোগ ও উপদেশ' : 'Complaints & Advice'}</span>
+                  <span>{language === 'bn' ? 'অভিযোগ, পরামর্শ ও মতামত' : 'Complaints, Advice & Opinions'}</span>
                   <span className="ml-0.5 px-1.5 py-0.2 bg-emerald-100 text-emerald-800 rounded-full font-mono text-[10px]">
                     {problems.length}
                   </span>
@@ -780,7 +780,16 @@ export const AdminSectionModal: React.FC<AdminSectionModalProps> = ({
                           submissionTypeFilter === 'advice' ? 'bg-indigo-700 text-white shadow-2xs' : 'text-neutral-500'
                         }`}
                       >
-                        {language === 'bn' ? 'উপদেশ' : 'Advice'}
+                        {language === 'bn' ? 'পরামর্শ' : 'Advice'}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setSubmissionTypeFilter('opinion')}
+                        className={`flex-1 py-1 rounded text-center transition-all cursor-pointer ${
+                          submissionTypeFilter === 'opinion' ? 'bg-amber-700 text-white shadow-2xs' : 'text-neutral-500'
+                        }`}
+                      >
+                        {language === 'bn' ? 'মতামত' : 'Opinions'}
                       </button>
                     </div>
 
@@ -840,9 +849,9 @@ export const AdminSectionModal: React.FC<AdminSectionModalProps> = ({
                             <div className="flex items-center justify-between text-[11px]">
                               <div className="flex items-center gap-1.5">
                                 <span className={`px-1.5 py-0.2 rounded font-bold text-[10px] ${
-                                  isAdv ? 'bg-indigo-100 text-indigo-800' : 'bg-emerald-100 text-emerald-900'
+                                  p.submissionType === 'opinion' ? 'bg-amber-100 text-amber-900' : isAdv ? 'bg-indigo-100 text-indigo-800' : 'bg-emerald-100 text-emerald-900'
                                 }`}>
-                                  {isAdv ? 'উপদেশ' : 'অভিযোগ'}
+                                  {SUBMISSION_LABELS[p.submissionType]?.bn}
                                 </span>
                                 <span className="font-mono font-bold text-neutral-800">{p.trackingCode}</span>
                               </div>
@@ -902,9 +911,9 @@ export const AdminSectionModal: React.FC<AdminSectionModalProps> = ({
                         <div>
                           <div className="flex items-center gap-2 mb-1">
                             <span className={`px-2 py-0.5 rounded text-xs font-bold ${
-                              currentProblem.submissionType === 'advice' ? 'bg-indigo-100 text-indigo-900' : 'bg-emerald-100 text-emerald-900'
+                              currentProblem.submissionType === 'opinion' ? 'bg-amber-100 text-amber-900' : currentProblem.submissionType === 'advice' ? 'bg-indigo-100 text-indigo-900' : 'bg-emerald-100 text-emerald-900'
                             }`}>
-                              {currentProblem.submissionType === 'advice' ? '💡 উপদেশ ও নাগরিক পরামর্শ' : '🚨 নাগরিক অভিযোগ'}
+                              {currentProblem.submissionType === 'opinion' ? '💬 নাগরিক মতামত' : currentProblem.submissionType === 'advice' ? '💡 নাগরিক পরামর্শ' : '🚨 নাগরিক অভিযোগ'}
                             </span>
                             <span className="font-mono font-bold text-neutral-900 text-xs">
                               {currentProblem.trackingCode}
@@ -979,7 +988,7 @@ export const AdminSectionModal: React.FC<AdminSectionModalProps> = ({
                       {/* Full description */}
                       <div>
                         <span className="text-xs font-bold text-neutral-700 block mb-1">
-                          {currentProblem.submissionType === 'advice' ? (language === 'bn' ? 'পরামর্শের বিস্তারিত বিবরণ:' : 'Advice Details:') : (language === 'bn' ? 'সমস্যার বিস্তারিত বিবরণ:' : 'Problem Details:')}
+                          {currentProblem.submissionType === 'opinion' ? (language === 'bn' ? 'মতামতের বিস্তারিত বিবরণ:' : 'Opinion Details:') : currentProblem.submissionType === 'advice' ? (language === 'bn' ? 'পরামর্শের বিস্তারিত বিবরণ:' : 'Advice Details:') : (language === 'bn' ? 'সমস্যার বিস্তারিত বিবরণ:' : 'Problem Details:')}
                         </span>
                         <div className="p-3.5 bg-neutral-50 rounded-xl text-xs sm:text-sm text-neutral-800 leading-relaxed border border-neutral-200">
                           {currentProblem.description}
@@ -1074,7 +1083,7 @@ export const AdminSectionModal: React.FC<AdminSectionModalProps> = ({
                     </div>
                   ) : (
                     <div className="flex-1 flex items-center justify-center text-xs text-neutral-400">
-                      {language === 'bn' ? 'বামপাশ থেকে যেকোনো অভিযোগ বা উপদেশ নির্বাচন করুন' : 'Select an item from the list'}
+                      {language === 'bn' ? 'বামপাশ থেকে যেকোনো অভিযোগ, পরামর্শ বা মতামত নির্বাচন করুন' : 'Select an item from the list'}
                     </div>
                   )}
                 </div>

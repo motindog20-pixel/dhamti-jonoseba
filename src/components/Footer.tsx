@@ -57,7 +57,7 @@ export const Footer: React.FC<FooterProps> = ({
                   onClick={onOpenReportModal}
                   className="hover:text-emerald-400 transition-colors cursor-pointer text-left"
                 >
-                  {language === 'bn' ? 'অভিযোগ বা উপদেশ দিন' : 'Report Problem or Give Advice'}
+                  {language === 'bn' ? 'অভিযোগ, পরামর্শ বা মতামত দিন' : 'Complaint, Advice or Opinion'}
                 </button>
               </li>
               <li>

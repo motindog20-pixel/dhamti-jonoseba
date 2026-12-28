@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { SUBMISSION_LABELS } from '../data/submissionTypes';
 import { Language, ProblemReport, ProblemStatus } from '../types';
 import { UI_STRINGS, CATEGORIES, INITIAL_AREAS } from '../data/mockData';
 import { STATUS_LABEL_BN, STATUS_LABEL_EN } from '../data/statuses';
@@ -220,10 +221,10 @@ export const TrackProblemModal: React.FC<TrackProblemModalProps> = ({ isOpen, on
                   <div className="flex items-center gap-2 mb-1">
                     <span
                       className={`text-xs font-bold px-2 py-0.5 rounded ${
-                        result.submissionType === 'advice' ? 'bg-indigo-600 text-white' : 'bg-emerald-700 text-white'
+                        result.submissionType === 'opinion' ? 'bg-amber-700 text-white' : result.submissionType === 'advice' ? 'bg-indigo-600 text-white' : 'bg-emerald-700 text-white'
                       }`}
                     >
-                      {result.submissionType === 'advice' ? (bn ? 'উপদেশ ও পরামর্শ' : 'Advice') : bn ? 'অভিযোগ' : 'Complaint'}
+                      {SUBMISSION_LABELS[result.submissionType]?.[language]}
                     </span>
                     <span className="text-xs font-mono font-bold text-emerald-800">{result.trackingCode}</span>
                   </div>

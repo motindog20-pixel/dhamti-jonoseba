@@ -491,6 +491,11 @@ r = await call('PUT', '/api/settings', { body: { socialLinks: { facebook: ' http
 ok('admin saves social links; empty hides', r.status === 200 && r.json?.socialLinks?.facebook === 'https://facebook.com/newpage' && r.json.socialLinks.tiktok === '', JSON.stringify(r.json?.socialLinks));
 r = await call('PUT', '/api/settings', { body: { wardVillages: { 'ward-01': 'উত্তর ধামতী' } }, cookie });
 ok('saving villages leaves social links untouched', r.json?.socialLinks?.facebook === 'https://facebook.com/newpage' && r.json.socialLinks.tiktok === '');
+r = await call('POST', '/api/problems', { body: { ...good, submissionType: 'opinion', phone: '01912000111' } });
+const opn = r.json?.trackingCode || '';
+ok('opinion accepted with OPN code', r.status < 300 && /^OPN-\d{4}-\d{6}$/.test(opn), JSON.stringify(r.json));
+r = await call('POST', '/api/track', { body: { phone: '01912000111', code: opn } });
+ok('opinion can be tracked and keeps its type', r.status === 200 && JSON.stringify(r.json).includes('"opinion"'), JSON.stringify(r.json));
 r = await call('PUT', '/api/settings', { body: {}, cookie });
 ok('empty settings payload -> 400', r.status === 400);
 

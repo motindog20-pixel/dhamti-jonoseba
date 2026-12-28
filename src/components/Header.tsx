@@ -105,7 +105,7 @@ export const Header: React.FC<HeaderProps> = ({
             className="flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-semibold text-white bg-emerald-700 hover:bg-emerald-800 active:scale-98 rounded-lg shadow-sm transition-all whitespace-nowrap shrink-0 cursor-pointer"
           >
             <PlusCircle className="w-4 h-4 shrink-0" />
-            <span className="hidden min-[480px]:inline">{language === 'bn' ? 'অভিযোগ / উপদেশ দিন' : 'Report / Advise'}</span>
+            <span className="hidden min-[480px]:inline">{language === 'bn' ? 'অভিযোগ / পরামর্শ / মতামত' : 'Report / Advise'}</span>
             <span className="min-[480px]:hidden">{language === 'bn' ? 'অভিযোগ' : 'Report'}</span>
           </button>
         </div>

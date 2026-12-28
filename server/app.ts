@@ -126,7 +126,8 @@ function parseNewProblem(body: any): { ok: true; value: NewProblemInput } | { ok
   if (!body || typeof body !== 'object') return { ok: false, error: 'তথ্য সঠিক নয়।' };
 
   if (body.consent !== true) return { ok: false, error: 'গোপনীয়তা নীতি দেখে সম্মতি দিন।' };
-  const submissionType: SubmissionType = body.submissionType === 'advice' ? 'advice' : 'complaint';
+  const submissionType: SubmissionType =
+    body.submissionType === 'advice' || body.submissionType === 'opinion' ? body.submissionType : 'complaint';
   const title = cleanText(body.title, 120);
   const description = cleanText(body.description, 1000);
   const specificLocation = cleanText(body.specificLocation, 150);
@@ -164,9 +165,15 @@ function parseNewProblem(body: any): { ok: true; value: NewProblemInput } | { ok
   };
 }
 
+const TYPE_INFO: Record<SubmissionType, { prefix: string; idPrefix: string; noteBn: string; noteEn: string }> = {
+  complaint: { prefix: 'JNS', idPrefix: 'prob', noteBn: 'নাগরিকের অভিযোগটি গৃহীত হয়েছে। প্রাথমিক পর্যালোচনার অপেক্ষায়।', noteEn: 'Grievance received. Awaiting initial inspection.' },
+  advice: { prefix: 'ADV', idPrefix: 'adv', noteBn: 'নাগরিকের মূল্যবান পরামর্শ গৃহীত হয়েছে। পর্যালোচনার অপেক্ষায়।', noteEn: 'Citizen advice registered. Awaiting review.' },
+  opinion: { prefix: 'OPN', idPrefix: 'opn', noteBn: 'নাগরিকের মতামত গৃহীত হয়েছে। পর্যালোচনার অপেক্ষায়।', noteEn: 'Citizen opinion registered. Awaiting review.' },
+};
+
 async function createProblemRecord(input: NewProblemInput): Promise<ProblemReport> {
-  const isAdvice = input.submissionType === 'advice';
-  const prefix = isAdvice ? 'ADV' : 'JNS';
+  const kind = TYPE_INFO[input.submissionType];
+  const prefix = kind.prefix;
   const year = new Date().getFullYear();
   const nowIso = new Date().toISOString();
 
@@ -174,7 +181,7 @@ async function createProblemRecord(input: NewProblemInput): Promise<ProblemRepor
     // ৬ অঙ্কের এলোমেলো সংখ্যা: এটিই অবস্থা দেখার দ্বিতীয় চাবি, তাই অনুমান করা কঠিন রাখা হয়েছে
     const num = crypto.randomInt(100000, 1000000);
     const trackingCode = `${prefix}-${year}-${num}`;
-    const id = `${isAdvice ? 'adv' : 'prob'}-${Date.now()}-${crypto.randomBytes(3).toString('hex')}`;
+    const id = `${kind.idPrefix}-${Date.now()}-${crypto.randomBytes(3).toString('hex')}`;
 
     const problem: ProblemReport = {
       id,
@@ -197,12 +204,8 @@ async function createProblemRecord(input: NewProblemInput): Promise<ProblemRepor
           id: `t-${Date.now()}-1`,
           timestamp: nowIso,
           status: 'submitted',
-          noteBn: isAdvice
-            ? 'নাগরিকের মূল্যবান উপদেশ ও পরামর্শ গৃহীত হয়েছে। পর্যালোচনার অপেক্ষায়।'
-            : 'নাগরিকের অভিযোগটি গৃহীত হয়েছে। প্রাথমিক পর্যালোচনার অপেক্ষায়।',
-          noteEn: isAdvice
-            ? 'Citizen advice registered. Awaiting review.'
-            : 'Grievance received. Awaiting initial inspection.',
+          noteBn: kind.noteBn,
+          noteEn: kind.noteEn,
           author: 'জনসেবা সিস্টেম',
         },
       ],

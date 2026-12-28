@@ -91,7 +91,7 @@ export const StatisticsSection: React.FC<StatisticsSectionProps> = ({ language, 
             {bn ? 'স্বচ্ছ নাগরিক তথ্য' : 'Citizen Transparency'}
           </span>
           <h2 className="text-2xl sm:text-3xl font-bold text-neutral-900 mt-1 font-serif-bangla leading-[1.3]">
-            {bn ? 'ধামতী ইউনিয়নের অভিযোগ ও পরামর্শের পরিসংখ্যান' : 'Complaints & Suggestions Statistics, Dhamti Union'}
+            {bn ? 'ধামতী ইউনিয়নের অভিযোগ, পরামর্শ ও মতামতের পরিসংখ্যান' : 'Complaints & Suggestions Statistics, Dhamti Union'}
           </h2>
           <p className="text-sm sm:text-base text-neutral-600 mt-2 leading-relaxed">
             {bn
