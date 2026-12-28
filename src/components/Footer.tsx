@@ -1,6 +1,6 @@
 import React from 'react';
 import { Language, LeaderProfile } from '../types';
-import { Phone, Mail, MapPin, ShieldCheck, Heart, Lock, FileSpreadsheet, ArrowRight } from 'lucide-react';
+import { Phone, Mail, MapPin, ShieldCheck, Heart, Lock } from 'lucide-react';
 import { SocialButtons } from './SocialButtons';
 import type { SocialLinks } from '../data/socialData';
 
@@ -120,46 +120,15 @@ export const Footer: React.FC<FooterProps> = ({
 
         </div>
 
-        {/* DEDICATED ADMIN SECTION IN FOOTER PANEL */}
-        <div className="mb-8 p-4 sm:p-5 bg-neutral-900/90 rounded-2xl border border-neutral-800 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-start sm:items-center gap-3 text-left w-full sm:w-auto">
-            <div className="w-9 h-9 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center shrink-0">
-              <Lock className="w-4 h-4" />
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="text-white font-bold text-xs sm:text-sm">
-                  {language === 'bn' ? 'প্রশাসনিক ও সেবা দল প্যানেল' : 'Administrative & Service Cell Portal'}
-                </span>
-                <span className="px-2 py-0.5 bg-neutral-800/90 text-emerald-400 border border-emerald-900/60 text-xs font-medium rounded flex items-center gap-1">
-                  <ShieldCheck className="w-3 h-3 text-emerald-400" />
-                  {language === 'bn' ? 'সুরক্ষিত প্রবেশ' : 'Encrypted Access'}
-                </span>
-              </div>
-              <p className="text-xs text-neutral-400 mt-0.5 leading-relaxed">
-                {language === 'bn'
-                  ? 'শুধুমাত্র অনুমোদিত অ্যাডমিন ও দায়িত্বপ্রাপ্ত সেবা দলের জন্য সংরক্ষিত প্যানেল।'
-                  : 'Restricted to authorized administrators and designated field service personnel.'}
-              </p>
-            </div>
-          </div>
-
-          <button
-            type="button"
-            onClick={onOpenAdmin}
-            className="w-full sm:w-auto flex items-center justify-center gap-2 px-4 py-2 bg-amber-500 hover:bg-amber-400 active:scale-95 text-neutral-950 font-bold text-xs rounded-xl transition-all cursor-pointer shadow-sm shrink-0"
-          >
-            <Lock className="w-3.5 h-3.5" />
-            <span>{language === 'bn' ? 'অ্যাডমিন প্যানেল প্রবেশ করুন' : 'Unlock Admin Panel'}</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </button>
-        </div>
-
         {/* Bottom copyright row */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-neutral-500 pt-2">
           <p>
             © {new Date().getFullYear()} {leaderProfile.name} জনসেবা ফোরাম। All rights reserved.
           </p>
+          <button type="button" onClick={onOpenAdmin} className="flex items-center gap-1 py-2 px-2 hover:text-neutral-300 cursor-pointer">
+            <Lock className="w-3 h-3" />
+            <span>{language === 'bn' ? 'অ্যাডমিন' : 'Admin'}</span>
+          </button>
           <p className="flex items-center gap-1">
             <span>{language === 'bn' ? 'জনগণের সেবায় নিবেদিত' : 'Dedicated to public service with'}</span>
             <Heart className="w-3.5 h-3.5 text-red-500 fill-red-500" />

@@ -397,7 +397,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 </div>
                 <div className="flex flex-col items-center">
                   <ShieldCheck className="w-4 h-4 text-emerald-600 mb-1" />
-                  <span>{language === 'bn' ? '১০০% গোপনীয়' : 'Anonymous Option'}</span>
+                  <span>{language === 'bn' ? '১০০% গোপনীয়' : '100% Confidential'}</span>
                 </div>
               </div>
             </div>
