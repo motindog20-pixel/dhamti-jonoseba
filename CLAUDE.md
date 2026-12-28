@@ -17,7 +17,7 @@ React 19 + Vite + Tailwind 4 SPA · Express API (`server/app.ts`, `createApp()`)
 - `server/crypto.ts` AES-256-GCM sealing + HMAC blind index for phone lookup (`DATA_ENCRYPTION_KEY`).
 - `server/db.ts` schema, migrations, CRUD, `getPublicStats()` (exact counts, all topics incl. zeros), append-only `audit_log` (SQLite triggers), backup/restore. Tables: `problems`, `manifesto_items`, `leader_profile` (id='current'), `site_settings`, `admin_sessions`, `audit_log`.
 - `src/data/statuses.ts` the 6 statuses + labels; `src/App.tsx` state; `src/components/*` (`EmergencySection`, `ManifestoSection` (public pledges), `AdminPledgesPanel`, `StatisticsSection`, `TrackProblemModal`, `SubmitProblemModal`, `PrivacyPolicyModal`, `AdminSectionModal`, `AdminSecurityPanel`); `src/services/api.ts` client API; `phone.ts` BD-phone normaliser; `myReports.ts` remembers name/phone on the device only; `photo.ts` image resize.
-- `public/`: keep tiny (leader.jpg, favicons, `og-image-v4.jpg`). `dev-tools/`: local test runner.
+- `public/`: keep tiny (leader.jpg, favicons, `og-image-v5.jpg`). `dev-tools/`: local test runner.
 
 ## 3. Environment (Vercel → Settings → Environment Variables)
 `ADMIN_PASSWORD` (owner login), `DATA_ENCRYPTION_KEY` (32+ chars; **never change/lose, keep an offline copy** — sealed data becomes unreadable), `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN`. Optional emergency: `RESET_ADMIN_2FA=true` (lets owner in with password only; remove after). `SESSION_SECRET` is no longer used. **Changing any needs a Redeploy.**
@@ -41,7 +41,7 @@ Without Turso on Vercel all writes return 503 (`isDbPersistent`). Without `DATA_
 - Designation: "চেয়ারম্যান পদপ্রার্থী, ১৩ নং ধামতী ইউনিয়ন পরিষদ". Wards `ward-01..09` named "ওয়ার্ড নং ০১..০৯"; villages are entered by admin (site_settings `wardVillages`).
 - **Manifesto not released yet** → "coming soon" state (`ManifestoSection`). Admin adds pledges later; the full layout then appears automatically. Never invent demo numbers/progress.
 - Admin can edit from the "পেজের তথ্য" tab: photo (client-resized JPEG ≤~300KB stored as data URL in DB, served at `/api/profile/photo?v=…`), name, designation, promise, slogans, homepage headline (`heroAnnouncement`), phone, email, address, ward villages.
-- Link-preview image: `public/og-image-v4.jpg` (white background, photo + slogan + name + designation + URL). **Change the filename (v5…) whenever it changes** so Facebook/WhatsApp refetch; update `index.html` (3 refs).
+- Link-preview image: `public/og-image-v5.jpg` (white background, photo + slogan + name + designation + URL). **Change the filename (v6…) whenever it changes** so Facebook/WhatsApp refetch; update `index.html` (3 refs).
 - Election-law compliance (campaign identity, data collection) is the owner's job with his legal adviser. Don't give legal advice.
 
 ## 5. Capacity notes (Turso free: 5GB, 500M row-reads/mo, 10M row-writes/mo)
@@ -79,6 +79,7 @@ Storage/writes are effectively unlimited. **Row reads are the bottleneck**: the 
 Six-month plan toward the public release on **1 April 2027** is in `ROADMAP-bn.md` (phases Dec–Mar, launch checklist, risks). Election day per owner: **27 May 2027** (an Oct-2026 news item listed 27 May as UP phase 7, not final) — owner must confirm the official schedule with the district election officer. Freeze code 22 Mar; no code changes in the vote week (16–26 May) except critical fixes. When a phase item ships, tick it off there.
 
 ## 10. Log (newest first)
+- 2026-12-29: link-preview image v5: portrait in the centre so WhatsApp's small square thumbnail shows his face.
 - 2026-12-29: footer admin box replaced by a small "অ্যাডমিন" link; English "Anonymous Option" → "100% Confidential"; link-preview image v4 with the new portrait (old one composited: left photo area replaced, text kept).
 - 2026-12-29: পরামর্শ/মতামত form simplified to one text box (owner); 210 checks.
 - 2026-12-28: added third type মতামত (chooser screen, admin filter, tracking, OPN code); public wording now পরামর্শ (not উপদেশ); 206 checks. Owner to verify on phone.
