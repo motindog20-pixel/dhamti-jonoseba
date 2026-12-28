@@ -9,7 +9,7 @@ Citizens file complaints/suggestions, track their status, see work and (later) t
 Live: https://dhamti-jonoseba.vercel.app/ · Repo: `motindog20-pixel/dhamti-jonoseba` (fork), deploys from `main` on Vercel (team `dhamti-jonosheba`).
 
 **The owner is not a developer.** Reply in simple Bangla (he also writes Banglish). Mobile-first, rural-user-friendly.
-Give step-by-step instructions; ask him for screenshots instead of assuming. Never ask him to paste passwords/tokens in chat.
+Give step-by-step instructions; ask him for screenshots instead of assuming. **After every change, give him the live link (https://dhamti-jonoseba.vercel.app) so he can check it (owner, 2026-12-28).** Never ask him to paste passwords/tokens in chat.
 
 ## 2. Stack & layout
 React 19 + Vite + Tailwind 4 SPA · Express API (`server/app.ts`, `createApp()`) · libSQL/Turso · Vercel serverless (`api/index.ts`, `vercel.json` rewrites `/api/*`) · bun.lock · TypeScript.
