@@ -394,6 +394,17 @@ ok('T18 timeline (status notes) is encrypted at rest', (await db.execute(`SELECT
 bk = JSON.parse(String((await call('GET', '/api/admin/backup', { cookie })).body));
 ok('backup is readable plaintext for the owner (decrypted)', bk.problems.some((p) => p.phone === '01712345678'));
 
+// ---- প্রবাসী: বিদেশি নম্বর (দেশের কোডসহ) ----
+r = await call('POST', '/api/problems', { body: { ...good, phone: '+966 50 123 4567' }, ip: '66.0.0.1' });
+ok('foreign number with + accepted (201)', r.status === 201, JSON.stringify(r.json));
+const abroad = r.json;
+r = await call('POST', '/api/track', { body: { phone: '00966501234567', code: abroad.trackingCode }, ip: '66.0.0.2' });
+ok('foreign number tracked with 00 prefix form', r.status === 200 && r.json.length === 1, JSON.stringify(r.json));
+for (const bad of ['966501234567', '+12', '+8801712', '+1234567890123456']) {
+  r = await call('POST', '/api/problems', { body: { ...good, phone: bad }, ip: '66.0.0.3' });
+  ok('rejected without country code / wrong length: ' + bad, r.status === 400, String(r.status));
+}
+
 // =============== 12. গতি-সীমা (rate limits) ===============
 let lim;
 for (let i = 0; i < 16; i++) lim = await call('POST', '/api/problems', { body: { ...good, phone: `0174000${String(1000 + i)}` }, ip: '88.8.8.8' });

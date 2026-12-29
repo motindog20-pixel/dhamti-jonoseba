@@ -122,7 +122,7 @@ export const TrackProblemModal: React.FC<TrackProblemModalProps> = ({ isOpen, on
           <form onSubmit={handleSearch} className="space-y-3">
             <input
               type="tel"
-              inputMode="numeric"
+              inputMode="tel"
               autoComplete="tel"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}

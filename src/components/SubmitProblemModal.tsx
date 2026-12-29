@@ -3,7 +3,7 @@ import { AreaStat, CategoryStat, Language, ProblemReport, SubmissionType, Urgenc
 import { UI_STRINGS } from '../data/mockData';
 import { X, Check, Copy, MessageSquareText, ShieldCheck, CheckCircle2, Lightbulb, AlertTriangle, Lock, Smartphone, MessageCircle } from 'lucide-react';
 import { sanitizeString } from '../services/security';
-import { normalizeBdMobile, formatBdMobile } from '../services/phone';
+import { normalizeMobile, formatBdMobile } from '../services/phone';
 import { readContact, rememberContact } from '../services/myReports';
 import { SUBMISSION_LABELS, SUBMISSION_TYPES } from '../data/submissionTypes';
 import { SITE_URL } from './ShareButtons';
@@ -85,7 +85,7 @@ export const SubmitProblemModal: React.FC<SubmitProblemModalProps> = ({
     const cleanTitle = isShort ? cleanDesc.slice(0, 60) : sanitizeString(title, 120);
     const cleanLocation = isShort ? '' : sanitizeString(specificLocation, 150);
     const cleanName = sanitizeString(citizenName, 60);
-    const normalizedPhone = normalizeBdMobile(phone) || '';
+    const normalizedPhone = normalizeMobile(phone) || '';
     const cleanPhone = normalizedPhone;
 
     if (cleanName.length < 2) {
@@ -99,8 +99,8 @@ export const SubmitProblemModal: React.FC<SubmitProblemModalProps> = ({
     if (!normalizedPhone) {
       setErrorMsg(
         language === 'bn'
-          ? 'মোবাইল নম্বরটি সঠিক নয়। ১১ অঙ্কের নম্বর দিন (যেমন ০১৭XXXXXXXX)।'
-          : 'Please enter a valid 11-digit mobile number (e.g. 017XXXXXXXX).'
+          ? 'মোবাইল নম্বরটি সঠিক নয়। দেশি হলে ১১ অঙ্ক (০১৭XXXXXXXX), বিদেশি হলে দেশের কোডসহ (যেমন +966...) লিখুন।'
+          : 'Enter a valid mobile number: 11 digits in Bangladesh, or with country code abroad (e.g. +966...).'
       );
       return;
     }
@@ -606,7 +606,7 @@ export const SubmitProblemModal: React.FC<SubmitProblemModalProps> = ({
                     <input
                       id="report-phone"
                       type="tel"
-                      inputMode="numeric"
+                      inputMode="tel"
                       autoComplete="tel"
                       required
                       value={phone}
@@ -616,8 +616,8 @@ export const SubmitProblemModal: React.FC<SubmitProblemModalProps> = ({
                     />
                     <p className="text-xs text-neutral-500 mt-1">
                       {language === 'bn'
-                        ? 'প্রয়োজনে আমরা এই নম্বরে ফোন করে সমস্যাটি জেনে নেব।'
-                        : 'We may call this number to understand the issue.'}
+                        ? 'প্রয়োজনে আমরা এই নম্বরে ফোন করে সমস্যাটি জেনে নেব। প্রবাসী হলে দেশের কোডসহ লিখুন (যেমন +966...)।'
+                        : 'We may call this number to understand the issue. Abroad? Include the country code (e.g. +966...).'}
                     </p>
                   </div>
                   <div>

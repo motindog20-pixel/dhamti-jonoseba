@@ -65,7 +65,7 @@ import {
 import { seal, unseal, isEncryptionEnabled } from './crypto.js';
 import { STATUS_ORDER, NOTE_REQUIRED_STATUSES } from '../src/data/statuses.js';
 import { INITIAL_MANIFESTO_ITEMS, MANIFESTO_CATEGORIES_CONFIG } from '../src/data/manifestoData.js';
-import { normalizeBdMobile } from '../src/services/phone.js';
+import { normalizeMobile } from '../src/services/phone.js';
 import { INITIAL_AREAS, CATEGORIES } from '../src/data/mockData.js';
 import type {
   ProblemReport,
@@ -137,9 +137,9 @@ function parseNewProblem(body: any): { ok: true; value: NewProblemInput } | { ok
   const citizenName = cleanText(body.citizenName, 60);
   if (citizenName.length < 2) return { ok: false, error: 'আপনার নাম লিখুন।' };
   if (!WARD_IDS.has(body.ward)) return { ok: false, error: 'আপনার ওয়ার্ড বেছে নিন।' };
-  const phone = normalizeBdMobile(typeof body.phone === 'string' ? body.phone : '');
+  const phone = normalizeMobile(typeof body.phone === 'string' ? body.phone : '');
   if (!phone) {
-    return { ok: false, error: 'মোবাইল নম্বরটি সঠিক নয়। ১১ অঙ্কের নম্বর দিন (যেমন ০১৭XXXXXXXX)।' };
+    return { ok: false, error: 'মোবাইল নম্বরটি সঠিক নয়। দেশি হলে ১১ অঙ্ক (০১৭XXXXXXXX), বিদেশি হলে দেশের কোডসহ (যেমন +966...) লিখুন।' };
   }
 
   if (!description) return { ok: false, error: 'আপনার কথাটি লিখুন।' };
@@ -662,8 +662,8 @@ export function createApp() {
           res.setHeader('Retry-After', String(wait));
           return res.status(429).json({ error: 'অনেকবার চেষ্টা হয়েছে। ১৫ মিনিট পরে আবার চেষ্টা করুন।' });
         }
-        const phone = normalizeBdMobile(typeof req.body?.phone === 'string' ? req.body.phone : '');
-        if (!phone) return res.status(400).json({ error: 'সঠিক মোবাইল নম্বর লিখুন (যেমন ০১৭XXXXXXXX)।' });
+        const phone = normalizeMobile(typeof req.body?.phone === 'string' ? req.body.phone : '');
+        if (!phone) return res.status(400).json({ error: 'সঠিক মোবাইল নম্বর লিখুন (দেশি: ০১৭XXXXXXXX, বিদেশি: দেশের কোডসহ +966...)।' });
         const code = cleanTrackCode(req.body?.code);
         if (!isValidTrackCode(code)) return res.status(400).json({ error: 'আপনার রেফারেন্স কোড লিখুন (যেমন JNS-2026-483627)।' });
 

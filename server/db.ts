@@ -5,7 +5,7 @@ import dotenv from 'dotenv';
 import type { ProblemReport, ManifestoItem, LeaderProfile } from '../src/types/index.js';
 import { DEFAULT_PROFILE } from '../src/data/mockData.js';
 import { INITIAL_MANIFESTO_ITEMS, LEGACY_DEMO_MANIFESTO } from '../src/data/manifestoData.js';
-import { normalizeBdMobile } from '../src/services/phone.js';
+import { normalizeMobile } from '../src/services/phone.js';
 import { seal, unseal, isSealed, isEncryptionEnabled, phoneBlindIndex, phoneIndexScheme } from './crypto.js';
 import { LEGACY_STATUS_MAP } from '../src/data/statuses.js';
 import { trackCodeMatches } from './security.js';
@@ -393,7 +393,7 @@ export async function insertProblem(problem: ProblemReport, consentAt = ''): Pro
       writeTimeline(problem.timeline || []),
       problem.assignedOfficer || '',
       seal(problem.resolutionNote || ''),
-      phoneBlindIndex(normalizeBdMobile(problem.phone) || ''),
+      phoneBlindIndex(normalizeMobile(problem.phone) || ''),
       consentAt,
     ],
   });
@@ -624,7 +624,7 @@ export async function rebuildProtectedColumns() {
         seal(plain.phone),
         seal(res),
         seal(tlPlain),
-        phoneBlindIndex(normalizeBdMobile(plain.phone) || ''),
+        phoneBlindIndex(normalizeMobile(plain.phone) || ''),
         String(rec.id),
       ],
     });
@@ -776,7 +776,7 @@ export async function restoreBackup(data: any): Promise<{ problems: number; mani
         writeTimeline(p.timeline || []),
         p.assignedOfficer || '',
         seal(p.resolutionNote || ''),
-        phoneBlindIndex(normalizeBdMobile(p.phone) || ''),
+        phoneBlindIndex(normalizeMobile(p.phone) || ''),
         '',
       ],
     });
