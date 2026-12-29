@@ -39,7 +39,7 @@ Without Turso on Vercel all writes return 503 (`isDbPersistent`). Without `DATA_
 - **Public wording (owner, 2026-11-23): say "আমাদের অঙ্গীকার" instead of "নির্বাচনী ইশতেহার"** on the site (header, manifesto section, footer, JSON-LD). Code names (`ManifestoSection`, `manifesto_items`) stay as they are.
 - **Social links (owner, 2026-12-24):** Facebook page + TikTok buttons only (no Instagram for now, no embeds). `SocialButtons` in hero slogan card and footer; `site_settings` key `socialLinks` (https facebook/tiktok hosts only; empty = hidden); edited in "পেজের তথ্য" tab; defaults in `server/app.ts` and `src/data/socialData.ts`.
 - **Public name (owner, 2026-12-29):** "হাজী মোঃ আনোয়ার হোসেন ভূঁইয়া" (English "Haji Md. ..."). A name saved in admin (DB) overrides the default.
-- **"একনজরে" box** (`AboutHighlights`, `#about`, under জরুরি সেবা): owner's own three lines (পরিচিতি, সামাজিক অবদান, লক্ষ্য), English is Claude's translation. His 4th line ("২০১৫ সালে ধানের শীষ প্রতীকের প্রার্থী") is HELD: party-symbol UP polls began in 2016, and a 2026-12-22 bdnews24 report says the EC warns against party symbols in campaigns. Publish only after he confirms year/election and checks with his legal adviser.
+- **"একনজরে" box** (`AboutHighlights`, `#about`, under জরুরি সেবা): owner's own three lines (পরিচিতি, সামাজিক অবদান, লক্ষ্য), English is Claude's translation. 4th line (রাজনৈতিক সম্পৃক্ততা, ২০১৬, ধানের শীষ) added 2026-12-29 at the owner's request, year corrected by him from 2015; he was told about the EC party-symbol warning.
 - Designation: "চেয়ারম্যান পদপ্রার্থী, ১৩ নং ধামতী ইউনিয়ন পরিষদ". Wards `ward-01..09` named "ওয়ার্ড নং ০১..০৯"; villages are entered by admin (site_settings `wardVillages`).
 - **Manifesto not released yet** → "coming soon" state (`ManifestoSection`). Admin adds pledges later; the full layout then appears automatically. Never invent demo numbers/progress.
 - Admin can edit from the "পেজের তথ্য" tab: photo (client-resized JPEG ≤~300KB stored as data URL in DB, served at `/api/profile/photo?v=…`), name, designation, promise, slogans, homepage headline (`heroAnnouncement`), phone, email, address, ward villages.
@@ -81,6 +81,7 @@ Storage/writes are effectively unlimited. **Row reads are the bottleneck**: the 
 Six-month plan toward the public release on **1 April 2027** is in `ROADMAP-bn.md` (phases Dec–Mar, launch checklist, risks). Election day per owner: **27 May 2027** (an Oct-2026 news item listed 27 May as UP phase 7, not final) — owner must confirm the official schedule with the district election officer. Freeze code 22 Mar; no code changes in the vote week (16–26 May) except critical fixes. When a phase item ships, tick it off there.
 
 ## 10. Log (newest first)
+- 2026-12-29: added the political line (2016) to the "একনজরে" box.
 - 2026-12-29: name now "হাজী ..." (site, meta, link image v6 in Hind Siliguri via npm @fontsource); "একনজরে" box added; political line held.
 - 2026-12-29: success screen "হোয়াটসঅ্যাপে কোড রাখুন"; site share button (hero + footer); public stats count complaints only; 212 checks.
 - 2026-12-29: link-preview image v5: portrait in the centre so WhatsApp's small square thumbnail shows his face.

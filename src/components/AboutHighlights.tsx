@@ -1,5 +1,5 @@
 import React from 'react';
-import { Briefcase, HeartHandshake, Target } from 'lucide-react';
+import { Briefcase, Flag, HeartHandshake, Target } from 'lucide-react';
 import { Language } from '../types';
 
 // লেখাগুলো প্রার্থীর নিজের দেওয়া (২০২৬-১২-২৯)। নিজে থেকে কিছু যোগ বা বদল করা যাবে না।
@@ -8,6 +8,11 @@ const ITEMS = [
     icon: Briefcase,
     bn: ['পরিচিতি', 'প্রতিষ্ঠিত ব্যবসায়ী, সমাজসেবক ও এলাকার বিশিষ্ট ব্যক্তিত্ব'],
     en: ['Profile', 'Established businessman, social worker and a well-known person of the area'],
+  },
+  {
+    icon: Flag,
+    bn: ['রাজনৈতিক সম্পৃক্ততা', '২০১৬ সালে ধানের শীষ প্রতীকের প্রার্থী'],
+    en: ['Political involvement', 'Candidate with the Sheaf of Paddy symbol in 2016'],
   },
   {
     icon: HeartHandshake,
