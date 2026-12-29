@@ -145,7 +145,7 @@ export const api = {
     return await res.json();
   },
 
-  async createProblem(problem: ProblemReport & { consent: boolean }): Promise<ProblemReport> {
+  async createProblem(problem: ProblemReport & { consent: boolean; hp_field?: string }): Promise<ProblemReport> {
     const res = await fetch('/api/problems', {
       method: 'POST',
       credentials: 'same-origin',

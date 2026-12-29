@@ -20,7 +20,7 @@ interface SubmitProblemModalProps {
   language: Language;
   areas: AreaStat[];
   categories: CategoryStat[];
-  onSubmit: (problem: ProblemReport & { consent: boolean }) => Promise<ProblemReport>;
+  onSubmit: (problem: ProblemReport & { consent: boolean; hp_field?: string }) => Promise<ProblemReport>;
   onOpenPrivacy: () => void;
 }
 
@@ -55,6 +55,7 @@ export const SubmitProblemModal: React.FC<SubmitProblemModalProps> = ({
   const [copied, setCopied] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [hpField, setHpField] = useState(''); // বট ধরার ফাঁদ-ঘর
 
   if (!isOpen) return null;
 
@@ -175,7 +176,7 @@ export const SubmitProblemModal: React.FC<SubmitProblemModalProps> = ({
     setIsSubmitting(true);
     try {
       // সার্ভার আসল ট্র্যাকিং কোড তৈরি করে; সেটাই নাগরিককে দেখানো হয়
-      const created = await onSubmit({ ...newProblem, consent: true });
+      const created = await onSubmit({ ...newProblem, consent: true, hp_field: hpField });
       if (!isAnonymous) rememberContact(cleanName, formatBdMobile(normalizedPhone));
       setSubmittedCode(created.trackingCode);
     } catch (err) {
@@ -380,6 +381,16 @@ export const SubmitProblemModal: React.FC<SubmitProblemModalProps> = ({
         ) : (
           /* The Form */
           <form onSubmit={handleSubmit} className="p-4 sm:p-6 md:p-8 space-y-4 sm:space-y-5 flex-1 overflow-y-auto">
+            <input
+              type="text"
+              name="hp_field"
+              value={hpField}
+              onChange={(e) => setHpField(e.target.value)}
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              className="absolute -left-[9999px] w-px h-px opacity-0"
+            />
             
             {/* ধরন বদলানো: অভিযোগ / পরামর্শ / মতামত */}
             <div className="p-1 bg-neutral-100 rounded-xl border border-neutral-200 grid grid-cols-3 gap-1">

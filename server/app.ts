@@ -487,6 +487,11 @@ export function createApp() {
   // সব API-তে মোটা সীমা (অতিরিক্ত অনুরোধ আটকাতে; গ্রামের শেয়ার-করা নেটওয়ার্কের কথা ভেবে উদার)
   app.use('/api', rateLimit('api', 600, 10 * 60 * 1000, 'অনেক বেশি অনুরোধ হয়েছে। কিছুক্ষণ পরে আবার চেষ্টা করুন।'));
 
+  // সবার জন্য একই তথ্য: Vercel-এর CDN ৩০ সেকেন্ড ধরে রাখে, তাই বেশি ভিজিটরেও ডাটাবেসে চাপ কম।
+  // (অ্যাডমিন বদলালে সবার পর্দায় আসতে ১-২ মিনিট লাগতে পারে।) শুধু সফল উত্তরে বসাতে হবে।
+  const publicCache = (res: Response) =>
+    res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=30, stale-while-revalidate=60');
+
   // ==========================================
   // লগইন ও সেশন
   // ==========================================
@@ -618,8 +623,9 @@ export function createApp() {
   // শুধু সমষ্টিগত পরিসংখ্যান (ব্যক্তিগত রেকর্ড নয়)
   app.get('/api/stats', async (_req: Request, res: Response) => {
     try {
-      res.setHeader('Cache-Control', 'public, max-age=30');
-      res.json(await getPublicStats());
+      const stats = await getPublicStats();
+      publicCache(res);
+      res.json(stats);
     } catch (err) {
       console.error('Failed to get stats:', err);
       res.status(500).json({ error: 'পরিসংখ্যান আনা যায়নি।' });
@@ -632,6 +638,8 @@ export function createApp() {
     needsPersistentDb,
     async (req: Request, res: Response) => {
       try {
+        // ফাঁদ-ঘর: মানুষ এটা দেখতে পায় না, সাধারণ বট সব ঘর ভরে
+        if (req.body?.hp_field) return res.status(400).json({ error: 'জমা নেওয়া যায়নি।' });
         const parsed = parseNewProblem(req.body);
         if (!parsed.ok) return res.status(400).json({ error: parsed.error });
         // একই নম্বর থেকে ২৪ ঘণ্টায় ৮টির বেশি নয় (ভুলবশত বা অপব্যবহারে বারবার জমা ঠেকাতে)
@@ -690,7 +698,9 @@ export function createApp() {
 
   app.get('/api/manifesto', async (_req: Request, res: Response) => {
     try {
-      res.json(await getAllManifestoItems());
+      const items = await getAllManifestoItems();
+      publicCache(res);
+      res.json(items);
     } catch (err) {
       console.error('Failed to get manifesto items:', err);
       res.status(500).json({ error: 'ইশতেহার আনা যায়নি।' });
@@ -699,7 +709,9 @@ export function createApp() {
 
   app.get('/api/profile', async (_req: Request, res: Response) => {
     try {
-      res.json(await getLeaderProfile());
+      const profile = await getLeaderProfile();
+      publicCache(res);
+      res.json(profile);
     } catch (err) {
       console.error('Failed to get leader profile:', err);
       res.status(500).json({ error: 'প্রোফাইল আনা যায়নি।' });
@@ -730,7 +742,9 @@ export function createApp() {
   // সাইটের পাবলিক সেটিংস (ওয়ার্ডের গ্রামের নাম + জরুরি সেবার নম্বর)
   app.get('/api/settings', async (_req: Request, res: Response) => {
     try {
-      res.json({ wardVillages: await readWardVillages(), emergencyContacts: await readEmergency(), socialLinks: await readSocial() });
+      const settings = { wardVillages: await readWardVillages(), emergencyContacts: await readEmergency(), socialLinks: await readSocial() };
+      publicCache(res);
+      res.json(settings);
     } catch (err) {
       console.error('Failed to get settings:', err);
       res.status(500).json({ error: 'সেটিংস আনা যায়নি।' });

@@ -405,6 +405,17 @@ for (const bad of ['966501234567', '+12', '+8801712', '+1234567890123456']) {
   ok('rejected without country code / wrong length: ' + bad, r.status === 400, String(r.status));
 }
 
+// ---- বট ফাঁদ ও পাবলিক ক্যাশ ----
+r = await call('POST', '/api/problems', { body: { ...good, phone: '01799999999', hp_field: 'spam' }, ip: '66.0.0.9' });
+ok('filled honeypot field is rejected (400)', r.status === 400, String(r.status));
+
+for (const path of ['/api/stats', '/api/settings', '/api/profile', '/api/manifesto']) {
+  r = await call('GET', path);
+  ok('public CDN cache on ' + path, /s-maxage=30/.test(r.headers['Cache-Control'] || ''), r.headers['Cache-Control']);
+}
+r = await call('GET', '/api/admin/problems', { cookie });
+ok('admin data is never CDN cached', !/s-maxage/.test(r.headers['Cache-Control'] || ''));
+
 // =============== 12. গতি-সীমা (rate limits) ===============
 let lim;
 for (let i = 0; i < 16; i++) lim = await call('POST', '/api/problems', { body: { ...good, phone: `0174000${String(1000 + i)}` }, ip: '88.8.8.8' });
