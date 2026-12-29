@@ -91,7 +91,7 @@ export const StatisticsSection: React.FC<StatisticsSectionProps> = ({ language, 
             {bn ? 'স্বচ্ছ নাগরিক তথ্য' : 'Citizen Transparency'}
           </span>
           <h2 className="text-2xl sm:text-3xl font-bold text-neutral-900 mt-1 font-serif-bangla leading-[1.3]">
-            {bn ? 'ধামতী ইউনিয়নের অভিযোগ, পরামর্শ ও মতামতের পরিসংখ্যান' : 'Complaints & Suggestions Statistics, Dhamti Union'}
+            {bn ? 'ধামতী ইউনিয়নের অভিযোগের পরিসংখ্যান' : 'Complaints & Suggestions Statistics, Dhamti Union'}
           </h2>
           <p className="text-sm sm:text-base text-neutral-600 mt-2 leading-relaxed">
             {bn
@@ -106,7 +106,7 @@ export const StatisticsSection: React.FC<StatisticsSectionProps> = ({ language, 
           <>
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 mb-10">
               {[
-                { icon: Users, label: bn ? 'মোট জমা' : 'Total received', value: fmt(stats.total, bn), tone: 'text-neutral-900' },
+                { icon: Users, label: bn ? 'মোট অভিযোগ' : 'Total complaints', value: fmt(stats.total, bn), tone: 'text-neutral-900' },
                 { icon: Layers, label: bn ? 'জমা হয়েছে (নতুন)' : 'New', value: fmt(stats.submitted, bn), tone: 'text-neutral-900' },
                 { icon: Clock, label: bn ? 'পর্যালোচনাধীন' : 'Under review', value: fmt(stats.underReview, bn), tone: 'text-blue-800' },
                 { icon: CheckCircle, label: bn ? 'পর্যালোচনা সম্পন্ন' : 'Review done', value: fmt(stats.reviewDone, bn), tone: 'text-emerald-800' },

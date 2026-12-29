@@ -16,6 +16,7 @@ import {
   Users
 } from 'lucide-react';
 import { SocialButtons } from './SocialButtons';
+import { ShareButton } from './ShareButtons';
 import type { SocialLinks } from '../data/socialData';
 
 interface HeroSectionProps {
@@ -326,6 +327,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 </div>
 
                 <SocialButtons language={language} links={socialLinks} className="mt-3" />
+                <ShareButton language={language} className="mt-2" />
 
               </div>
 
@@ -407,7 +409,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <div className="bg-white/90 backdrop-blur-md border border-emerald-200/80 rounded-2xl p-4 flex items-center justify-between shadow-xs">
                 <div>
                   <span className="text-xs font-semibold text-emerald-800 uppercase tracking-wider block">
-                    {language === 'bn' ? 'মোট নাগরিক আবেদন' : 'Total Submissions'}
+                    {language === 'bn' ? 'মোট অভিযোগ' : 'Total Complaints'}
                   </span>
                   <span className="text-2xl sm:text-3xl font-extrabold text-emerald-950 font-mono-num mt-1 block">
                     {totalProblemsCount.toLocaleString(language === 'bn' ? 'bn-BD' : 'en-US')}

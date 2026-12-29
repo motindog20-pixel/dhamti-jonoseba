@@ -483,8 +483,8 @@ const STATS_TTL_MS = 30_000;
 export async function getPublicStats(): Promise<PublicStats> {
   if (statsCache && Date.now() - statsCache.at < STATS_TTL_MS) return statsCache.value;
 
-  const grouped = await db.execute(`SELECT ward, category, status, COUNT(*) AS c FROM problems GROUP BY ward, category, status`);
-  const months = await db.execute(`SELECT SUBSTR(created_at, 1, 7) AS m, COUNT(*) AS c FROM problems GROUP BY SUBSTR(created_at, 1, 7) ORDER BY m DESC LIMIT 12`);
+  const grouped = await db.execute(`SELECT ward, category, status, COUNT(*) AS c FROM problems WHERE submission_type = 'complaint' GROUP BY ward, category, status`);
+  const months = await db.execute(`SELECT SUBSTR(created_at, 1, 7) AS m, COUNT(*) AS c FROM problems WHERE submission_type = 'complaint' GROUP BY SUBSTR(created_at, 1, 7) ORDER BY m DESC LIMIT 12`);
 
   const categoryIds = new Set<string>(CATEGORIES.map((c) => c.id));
   let total = 0;

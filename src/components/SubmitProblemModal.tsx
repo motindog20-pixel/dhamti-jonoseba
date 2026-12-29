@@ -6,6 +6,7 @@ import { sanitizeString } from '../services/security';
 import { normalizeBdMobile, formatBdMobile } from '../services/phone';
 import { readContact, rememberContact } from '../services/myReports';
 import { SUBMISSION_LABELS, SUBMISSION_TYPES } from '../data/submissionTypes';
+import { SITE_URL } from './ShareButtons';
 
 const TYPE_STYLE = {
   complaint: { icon: AlertTriangle, card: 'border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-950', tab: 'bg-emerald-700 text-white', bn: 'কোনো সমস্যা বা ভোগান্তির কথা জানান', en: 'Report a problem' },
@@ -315,6 +316,20 @@ export const SubmitProblemModal: React.FC<SubmitProblemModalProps> = ({
                   {strings.copied}
                 </span>
               )}
+              <a
+                href={`https://wa.me/?text=${encodeURIComponent(
+                  `${bn ? 'ধামতী জনসেবা। আমার রেফারেন্স কোড' : 'Dhamti Jonoseba. My reference code'}: ${submittedCode}\n${SITE_URL}`
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-3 w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold"
+              >
+                <MessageCircle className="w-4 h-4" />
+                <span>{bn ? 'হোয়াটসঅ্যাপে কোড রাখুন' : 'Keep code in WhatsApp'}</span>
+              </a>
+              <p className="text-xs text-neutral-600 mt-1.5">
+                {bn ? 'হোয়াটসঅ্যাপ খুললে নিজের নম্বরটি বেছে নিয়ে পাঠান।' : 'In WhatsApp, choose your own number and send.'}
+              </p>
             </div>
 
             <div className="mt-4 p-4 bg-amber-50 rounded-2xl border border-amber-300 max-w-sm mx-auto text-left">

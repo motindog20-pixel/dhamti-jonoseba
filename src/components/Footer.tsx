@@ -2,6 +2,7 @@ import React from 'react';
 import { Language, LeaderProfile } from '../types';
 import { Phone, Mail, MapPin, ShieldCheck, Heart, Lock } from 'lucide-react';
 import { SocialButtons } from './SocialButtons';
+import { ShareButton } from './ShareButtons';
 import type { SocialLinks } from '../data/socialData';
 
 interface FooterProps {
@@ -43,6 +44,7 @@ export const Footer: React.FC<FooterProps> = ({
               <span>{language === 'bn' ? 'সততা, স্বচ্ছতা ও সরাসরি জবাবদিহিতা' : 'Integrity, Transparency & Accountability'}</span>
             </div>
             <SocialButtons language={language} links={socialLinks} className="mt-4 max-w-sm" />
+            <ShareButton language={language} className="mt-2 max-w-sm" />
           </div>
 
           {/* Column 2: Quick Links */}

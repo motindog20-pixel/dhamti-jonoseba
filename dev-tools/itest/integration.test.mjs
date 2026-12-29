@@ -504,6 +504,12 @@ r = await call('POST', '/api/problems', { body: { submissionType: 'advice', desc
 ok('advice with empty text rejected', r.status === 400);
 r = await call('POST', '/api/problems', { body: { submissionType: 'complaint', description: 'x', ward: 'ward-01', citizenName: 'পরীক্ষক', phone: '01912000222', consent: true } });
 ok('complaint still needs title/location/topic', r.status === 400);
+const before = (await call('GET', '/api/stats')).json.total;
+await call('POST', '/api/problems', { body: { submissionType: 'opinion', description: 'গণনায় আসবে না', ward: 'ward-02', citizenName: 'পরীক্ষক', phone: '01912000333', consent: true } });
+await call('POST', '/api/problems', { body: { submissionType: 'advice', description: 'গণনায় আসবে না', ward: 'ward-02', citizenName: 'পরীক্ষক', phone: '01912000333', consent: true } });
+ok('advice/opinion are not counted in public stats', (await call('GET', '/api/stats')).json.total === before);
+await call('POST', '/api/problems', { body: { ...good, phone: '01912000333' } });
+ok('complaints are still counted', (await call('GET', '/api/stats')).json.total === before + 1);
 r = await call('PUT', '/api/settings', { body: {}, cookie });
 ok('empty settings payload -> 400', r.status === 400);
 
