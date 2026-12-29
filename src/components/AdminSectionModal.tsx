@@ -1242,7 +1242,7 @@ export const AdminSectionModal: React.FC<AdminSectionModalProps> = ({
                           required
                           value={editName}
                           onChange={(e) => setEditName(e.target.value)}
-                          placeholder="মোঃ আনোয়ার হোসেন ভূঁইয়া"
+                          placeholder="হাজী মোঃ আনোয়ার হোসেন ভূঁইয়া"
                           className="w-full px-3.5 py-2 text-xs bg-white border border-neutral-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600"
                         />
                       </div>

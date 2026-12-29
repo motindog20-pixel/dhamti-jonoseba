@@ -3,7 +3,7 @@ import type { ProblemReport, AreaStat, CategoryStat, LeaderProfile } from '../ty
 export const LEADER_PERMANENT_PHOTO_URL = '/leader.jpg';
 
 export const DEFAULT_PROFILE: LeaderProfile = {
-  name: 'মোঃ আনোয়ার হোসেন ভূঁইয়া',
+  name: 'হাজী মোঃ আনোয়ার হোসেন ভূঁইয়া',
   designation: 'চেয়ারম্যান পদপ্রার্থী, ১৩ নং ধামতী ইউনিয়ন পরিষদ',
   promise: 'কাজ করতে চাই আপনাদের জন্যে',
   mainSlogan: 'আমাদের ধামতী আমরাই গড়ব',
@@ -175,7 +175,7 @@ export const UI_STRINGS = {
   bn: {
     portalName: 'ধামতী জনসেবা মঞ্চ',
     portalSubtitle: 'নাগরিক সেবা ও সমস্যা নিরসন পোর্টাল',
-    leaderGreeting: 'আমি মোঃ আনোয়ার হোসেন ভূঁইয়া',
+    leaderGreeting: 'আমি হাজী মোঃ আনোয়ার হোসেন ভূঁইয়া',
     leaderPromise: 'কাজ করতে চাই আপনাদের জন্যে',
     mainSlogan: 'আমাদের ধামতী আমরাই গড়ব',
     subSlogan: 'একসাথে গড়ব আগামীর ধামতী',
@@ -206,7 +206,7 @@ export const UI_STRINGS = {
     upvote: 'আমিও একমত / সমর্থন',
     viewDetails: 'বিস্তারিত দেখুন',
     submitTitle: 'ধামতীর যেকোনো সমস্যা সরাসরি জানান',
-    submitDescription: 'আপনার দেওয়া তথ্য সরাসরি মোঃ আনোয়ার হোসেন ভূঁইয়া ও তাঁর সেবাদলের কাছে পৌঁছাবে।',
+    submitDescription: 'আপনার দেওয়া তথ্য সরাসরি হাজী মোঃ আনোয়ার হোসেন ভূঁইয়া ও তাঁর সেবাদলের কাছে পৌঁছাবে।',
     formFullName: 'আপনার নাম',
     formPhone: 'মোবাইল নম্বর',
     formWard: 'ওয়ার্ড / এলাকা নির্বাচন করুন',
@@ -234,7 +234,7 @@ export const UI_STRINGS = {
   en: {
     portalName: 'Dhamti Jonoseba Portal',
     portalSubtitle: 'Citizen Voice & Community Action Platform',
-    leaderGreeting: 'I am Md. Anwar Hossain Bhuiyan',
+    leaderGreeting: 'I am Haji Md. Anwar Hossain Bhuiyan',
     leaderPromise: 'I want to work for you & our community',
     mainSlogan: 'We Will Build Our Dhamti Ourselves',
     subSlogan: 'Together We Build the Future Dhamti',
@@ -265,7 +265,7 @@ export const UI_STRINGS = {
     upvote: 'Me too / Support',
     viewDetails: 'View Details',
     submitTitle: 'Submit a Community Problem Directly',
-    submitDescription: 'Your report directly reaches Md. Anwar Hossain Bhuiyan and his dedicated civic action team.',
+    submitDescription: 'Your report directly reaches Haji Md. Anwar Hossain Bhuiyan and his dedicated civic action team.',
     formFullName: 'Your Name',
     formPhone: 'Phone Number',
     formWard: 'Select Ward / Area',

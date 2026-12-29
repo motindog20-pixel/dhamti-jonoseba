@@ -256,7 +256,7 @@ export const SubmitProblemModal: React.FC<SubmitProblemModalProps> = ({
                     )}
               </h3>
               <p className="text-xs sm:text-xs text-white/80">
-                {language === 'bn' ? 'মোঃ আনোয়ার হোসেন ভূঁইয়ার সেবাদল' : 'Direct Action Team of Md. Anwar Hossain Bhuiyan'}
+                {language === 'bn' ? 'হাজী মোঃ আনোয়ার হোসেন ভূঁইয়ার সেবাদল' : 'Direct Action Team of Haji Md. Anwar Hossain Bhuiyan'}
               </p>
             </div>
           </div>
@@ -288,9 +288,9 @@ export const SubmitProblemModal: React.FC<SubmitProblemModalProps> = ({
             </h4>
             <p className="text-sm text-neutral-600 mt-2 max-w-md mx-auto">
               {pick(
-                bn ? 'মোঃ আনোয়ার হোসেন ভূঁইয়ার টিম দ্রুত আপনার দেওয়া তথ্য যাচাই করে কার্যকরী পদক্ষেপ গ্রহণ করবে।' : 'Our civic response squad will inspect this site and begin necessary community work.',
-                bn ? 'আপনার সুচিন্তিত পরামর্শের জন্য আন্তরিক ধন্যবাদ। মোঃ আনোয়ার হোসেন ভূঁইয়া ও তাঁর দল এটি গুরুত্বসহকারে বিবেচনা করবেন।' : 'Thank you for your valuable advice. We will review it carefully.',
-                bn ? 'আপনার মতামতের জন্য আন্তরিক ধন্যবাদ। মোঃ আনোয়ার হোসেন ভূঁইয়া ও তাঁর দল এটি গুরুত্বসহকারে পড়বেন।' : 'Thank you for your opinion. We will read it carefully.'
+                bn ? 'হাজী মোঃ আনোয়ার হোসেন ভূঁইয়ার টিম দ্রুত আপনার দেওয়া তথ্য যাচাই করে কার্যকরী পদক্ষেপ গ্রহণ করবে।' : 'Our civic response squad will inspect this site and begin necessary community work.',
+                bn ? 'আপনার সুচিন্তিত পরামর্শের জন্য আন্তরিক ধন্যবাদ। হাজী মোঃ আনোয়ার হোসেন ভূঁইয়া ও তাঁর দল এটি গুরুত্বসহকারে বিবেচনা করবেন।' : 'Thank you for your valuable advice. We will review it carefully.',
+                bn ? 'আপনার মতামতের জন্য আন্তরিক ধন্যবাদ। হাজী মোঃ আনোয়ার হোসেন ভূঁইয়া ও তাঁর দল এটি গুরুত্বসহকারে পড়বেন।' : 'Thank you for your opinion. We will read it carefully.'
               )}
             </p>
 

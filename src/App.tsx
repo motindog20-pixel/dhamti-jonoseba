@@ -8,6 +8,7 @@ import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
 import { ManifestoSection } from './components/ManifestoSection';
 import { EmergencySection } from './components/EmergencySection';
+import { AboutHighlights } from './components/AboutHighlights';
 import { StatisticsSection } from './components/StatisticsSection';
 import { SubmitProblemModal } from './components/SubmitProblemModal';
 import { TrackProblemModal } from './components/TrackProblemModal';
@@ -288,6 +289,9 @@ export default function App() {
 
         {/* জরুরি সেবা (ফায়ার সার্ভিস, পুলিশ, জাতীয় জরুরি সেবা, হেলথ ডেস্ক) */}
         <EmergencySection language={language} contacts={emergency} />
+
+        {/* প্রার্থীর পরিচিতি, একনজরে */}
+        <AboutHighlights language={language} name={leaderProfile.name} />
 
         {/* Dedicated Electoral Manifesto Section (Updated live by Admin) */}
         <ManifestoSection
