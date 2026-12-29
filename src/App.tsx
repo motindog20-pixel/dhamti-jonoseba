@@ -29,8 +29,25 @@ const STORAGE_KEY_VILLAGES = 'dhamti_ward_villages_v1';
 const STORAGE_KEY_MANIFESTO = 'dhamti_electoral_manifesto_v2';
 const STORAGE_KEY_EMERGENCY = 'dhamti_emergency_v1';
 
+// প্রতিটি মেনু আলাদা পাতা: ঠিকানার #অংশ দেখে ঠিক হয় কোনটা দেখাবে (ফোনের ব্যাক বাটনও কাজ করে)
+export type Page = 'home' | 'emergency' | 'manifesto' | 'statistics';
+const pageFromHash = (): Page => {
+  const h = window.location.hash.slice(1);
+  return h === 'emergency' || h === 'manifesto' || h === 'statistics' ? h : 'home';
+};
+
 export default function App() {
   const [language, setLanguage] = useState<Language>('bn');
+
+  const [page, setPage] = useState<Page>(pageFromHash);
+  useEffect(() => {
+    const onHash = () => setPage(pageFromHash());
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [page]);
 
   // সবার জন্য শুধু সমষ্টিগত পরিসংখ্যান (কোনো ব্যক্তিগত অভিযোগ ব্রাউজারে আসে না)
   const [stats, setStats] = useState<PublicStats | null>(null);
@@ -268,6 +285,7 @@ export default function App() {
     <div className="min-h-screen flex flex-col bg-neutral-50 text-neutral-900 pb-24 md:pb-0">
       {/* Top Bar Header (Clean Citizen View) */}
       <Header
+        page={page}
         language={language}
         onLanguageChange={setLanguage}
         onOpenReportModal={() => setIsReportModalOpen(true)}
@@ -276,33 +294,35 @@ export default function App() {
 
       {/* Main Content Area */}
       <main className="flex-1">
-        {/* Hero Section matching sketch with Leader Representation & Slogan Pedestal */}
-        <HeroSection
-          language={language}
-          onOpenReportModal={() => setIsReportModalOpen(true)}
-          onOpenTrackModal={() => setIsTrackModalOpen(true)}
-          totalProblemsCount={stats?.total ?? 0}
-          resolvedProblemsCount={stats ? stats.reviewDone : null}
-          leaderProfile={leaderProfile}
-          socialLinks={social}
-        />
+        {page === 'home' && (
+          <>
+            <HeroSection
+              language={language}
+              onOpenReportModal={() => setIsReportModalOpen(true)}
+              onOpenTrackModal={() => setIsTrackModalOpen(true)}
+              totalProblemsCount={stats?.total ?? 0}
+              resolvedProblemsCount={stats ? stats.reviewDone : null}
+              leaderProfile={leaderProfile}
+              socialLinks={social}
+            />
+            {/* প্রার্থীর পরিচিতি, একনজরে (মূলবার্তার অংশ) */}
+            <AboutHighlights language={language} name={leaderProfile.name} />
+          </>
+        )}
 
-        {/* জরুরি সেবা (ফায়ার সার্ভিস, পুলিশ, জাতীয় জরুরি সেবা, হেলথ ডেস্ক) */}
-        <EmergencySection language={language} contacts={emergency} />
+        {page === 'emergency' && <EmergencySection language={language} contacts={emergency} />}
 
-        {/* প্রার্থীর পরিচিতি, একনজরে */}
-        <AboutHighlights language={language} name={leaderProfile.name} />
-
-        {/* Dedicated Electoral Manifesto Section (Updated live by Admin) */}
-        <ManifestoSection
-          language={language}
-          manifestoItems={manifestoItems}
-          wardVillages={wardVillages}
-          onOpenReportModal={() => setIsReportModalOpen(true)}
-        />
+        {page === 'manifesto' && (
+          <ManifestoSection
+            language={language}
+            manifestoItems={manifestoItems}
+            wardVillages={wardVillages}
+            onOpenReportModal={() => setIsReportModalOpen(true)}
+          />
+        )}
 
         {/* সমষ্টিগত পরিসংখ্যান (সংখ্যা ও শতাংশ, ব্যক্তিগত তথ্য নয়) */}
-        <StatisticsSection language={language} stats={stats} wardVillages={wardVillages} />
+        {page === 'statistics' && <StatisticsSection language={language} stats={stats} wardVillages={wardVillages} />}
       </main>
 
       {/* Modals & Overlays */}
