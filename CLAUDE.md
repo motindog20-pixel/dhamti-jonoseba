@@ -39,6 +39,7 @@ Without Turso on Vercel all writes return 503 (`isDbPersistent`). Without `DATA_
 - **Public wording (owner, 2026-11-23): say "আমাদের অঙ্গীকার" instead of "নির্বাচনী ইশতেহার"** on the site (header, manifesto section, footer, JSON-LD). Code names (`ManifestoSection`, `manifesto_items`) stay as they are.
 - **Social links (owner, 2026-12-24):** Facebook page + TikTok buttons only (no Instagram for now, no embeds). `SocialButtons` in hero slogan card and footer; `site_settings` key `socialLinks` (https facebook/tiktok hosts only; empty = hidden); edited in "পেজের তথ্য" tab; defaults in `server/app.ts` and `src/data/socialData.ts`.
 - **Separate pages per menu (owner, 2026-12-29):** মূলবার্তা (hero + একনজরে), জরুরি সেবা, অঙ্গীকার, পরিসংখ্যান are NOT stacked; only the chosen one renders (`page` from the URL hash in `App.tsx`). This replaces "emergency sits under the hero" below.
+- **"কেন এই ওয়েবসাইট?"** (`WhySection`, `#why`, মূলবার্তা, after একনজরে): from the owner's draft, reworded so nothing claims he is already chairman or that the site does what it does not. Phone accepts BD mobiles only, so expatriates with foreign numbers cannot submit yet (asked the owner 2026-12-29).
 - **Public name (owner, 2026-12-29):** "হাজী মোঃ আনোয়ার হোসেন ভূঁইয়া" (English "Haji Md. ..."). A name saved in admin (DB) overrides the default.
 - **"একনজরে" box** (`AboutHighlights`, part of মূলবার্তা, under the hero): owner's own three lines (পরিচিতি, সামাজিক অবদান, লক্ষ্য), English is Claude's translation. 4th line (রাজনৈতিক সম্পৃক্ততা, ২০১৬, ধানের শীষ) added 2026-12-29 at the owner's request, year corrected by him from 2015; he was told about the EC party-symbol warning.
 - Designation: "চেয়ারম্যান পদপ্রার্থী, ১৩ নং ধামতী ইউনিয়ন পরিষদ". Wards `ward-01..09` named "ওয়ার্ড নং ০১..০৯"; villages are entered by admin (site_settings `wardVillages`).
@@ -82,6 +83,7 @@ Storage/writes are effectively unlimited. **Row reads are the bottleneck**: the 
 Six-month plan toward the public release on **1 April 2027** is in `ROADMAP-bn.md` (phases Dec–Mar, launch checklist, risks). Election day per owner: **27 May 2027** (an Oct-2026 news item listed 27 May as UP phase 7, not final) — owner must confirm the official schedule with the district election officer. Freeze code 22 Mar; no code changes in the vote week (16–26 May) except critical fixes. When a phase item ships, tick it off there.
 
 ## 10. Log (newest first)
+- 2026-12-29: added "কেন এই ওয়েবসাইট?" to মূলবার্তা.
 - 2026-12-29: menu items open as separate pages; একনজরে moved into মূলবার্তা.
 - 2026-12-29: added the political line (2016) to the "একনজরে" box.
 - 2026-12-29: name now "হাজী ..." (site, meta, link image v6 in Hind Siliguri via npm @fontsource); "একনজরে" box added; political line held.

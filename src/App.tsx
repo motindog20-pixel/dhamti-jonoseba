@@ -9,6 +9,7 @@ import { HeroSection } from './components/HeroSection';
 import { ManifestoSection } from './components/ManifestoSection';
 import { EmergencySection } from './components/EmergencySection';
 import { AboutHighlights } from './components/AboutHighlights';
+import { WhySection } from './components/WhySection';
 import { StatisticsSection } from './components/StatisticsSection';
 import { SubmitProblemModal } from './components/SubmitProblemModal';
 import { TrackProblemModal } from './components/TrackProblemModal';
@@ -307,6 +308,7 @@ export default function App() {
             />
             {/* প্রার্থীর পরিচিতি, একনজরে (মূলবার্তার অংশ) */}
             <AboutHighlights language={language} name={leaderProfile.name} />
+            <WhySection language={language} />
           </>
         )}
 
