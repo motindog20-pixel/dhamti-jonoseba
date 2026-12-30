@@ -1,4 +1,22 @@
 {
   "framework": "vite",
-  "rewrites": [{ "source": "/api/(.*)", "destination": "/api" }]
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "/api"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "dhamti-jonoseba.vercel.app"
+        }
+      ],
+      "destination": "https://www.anwarfordhampti.com/:path*",
+      "permanent": true
+    }
+  ]
 }
