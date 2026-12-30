@@ -6,10 +6,10 @@ when a decision changes or a feature ships, update the relevant section in the s
 ## 1. What this is
 Political service portal for **মোঃ আনোয়ার হোসেন ভূঁইয়া**, chairman candidate, **১৩ নং ধামতী ইউনিয়ন পরিষদ, দেবিদ্বার, কুমিল্লা**.
 Citizens file complaints/suggestions, track their status, see work and (later) the manifesto.
-Live: https://dhamti-jonoseba.vercel.app/ · Repo: `motindog20-pixel/dhamti-jonoseba` (fork), deploys from `main` on Vercel (team `dhamti-jonosheba`).
+Live: https://www.anwarfordhampti.com/ (custom domain since 2026-12-30, spelled "dhampti"; asked the owner to confirm; old https://dhamti-jonoseba.vercel.app/ still works) · Repo: `motindog20-pixel/dhamti-jonoseba` (fork), deploys from `main` on Vercel (team `dhamti-jonosheba`).
 
 **The owner is not a developer.** Reply in simple Bangla (he also writes Banglish). Mobile-first, rural-user-friendly.
-Give step-by-step instructions; ask him for screenshots instead of assuming. **After every change, give him the live link (https://dhamti-jonoseba.vercel.app) so he can check it (owner, 2026-12-28).** Never ask him to paste passwords/tokens in chat.
+Give step-by-step instructions; ask him for screenshots instead of assuming. **After every change, give him the live link (https://www.anwarfordhampti.com) so he can check it (owner, 2026-12-28).** Never ask him to paste passwords/tokens in chat.
 
 ## 2. Stack & layout
 React 19 + Vite + Tailwind 4 SPA · Express API (`server/app.ts`, `createApp()`) · libSQL/Turso · Vercel serverless (`api/index.ts`, `vercel.json` rewrites `/api/*`) · bun.lock · TypeScript.
@@ -17,7 +17,7 @@ React 19 + Vite + Tailwind 4 SPA · Express API (`server/app.ts`, `createApp()`)
 - `server/crypto.ts` AES-256-GCM sealing + HMAC blind index for phone lookup (`DATA_ENCRYPTION_KEY`).
 - `server/db.ts` schema, migrations, CRUD, `getPublicStats()` (exact counts, all topics incl. zeros), append-only `audit_log` (SQLite triggers), backup/restore. Tables: `problems`, `manifesto_items`, `leader_profile` (id='current'), `site_settings`, `admin_sessions`, `audit_log`.
 - `src/data/statuses.ts` the 6 statuses + labels; `src/App.tsx` state; `src/components/*` (`EmergencySection`, `ManifestoSection` (public pledges), `AdminPledgesPanel`, `StatisticsSection`, `TrackProblemModal`, `SubmitProblemModal`, `PrivacyPolicyModal`, `AdminSectionModal`, `AdminSecurityPanel`); `src/services/api.ts` client API; `phone.ts` BD-phone normaliser; `myReports.ts` remembers name/phone on the device only; `photo.ts` image resize.
-- `public/`: keep tiny (leader.jpg, favicons, `og-image-v6.jpg`). `dev-tools/`: local test runner.
+- `public/`: keep tiny (leader.jpg, favicons, `og-image-v7.jpg`). `dev-tools/`: local test runner.
 
 ## 3. Environment (Vercel → Settings → Environment Variables)
 `ADMIN_PASSWORD` (owner login), `DATA_ENCRYPTION_KEY` (32+ chars; **never change/lose, keep an offline copy** — sealed data becomes unreadable), `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN`. Optional emergency: `RESET_ADMIN_2FA=true` (lets owner in with password only; remove after). `SESSION_SECRET` is no longer used. **Changing any needs a Redeploy.**
@@ -46,7 +46,7 @@ Without Turso on Vercel all writes return 503 (`isDbPersistent`). Without `DATA_
 - Designation: "চেয়ারম্যান পদপ্রার্থী, ১৩ নং ধামতী ইউনিয়ন পরিষদ". Wards `ward-01..09` named "ওয়ার্ড নং ০১..০৯"; villages are entered by admin (site_settings `wardVillages`).
 - **Manifesto not released yet** → "coming soon" state (`ManifestoSection`). Admin adds pledges later; the full layout then appears automatically. Never invent demo numbers/progress.
 - Admin can edit from the "পেজের তথ্য" tab: photo (client-resized JPEG ≤~300KB stored as data URL in DB, served at `/api/profile/photo?v=…`), name, designation, promise, slogans, homepage headline (`heroAnnouncement`), phone, email, address, ward villages.
-- Link-preview image: `public/og-image-v6.jpg` (white background, photo + slogan + name + designation + URL). **Change the filename (v6…) whenever it changes** so Facebook/WhatsApp refetch; update `index.html` (3 refs).
+- Link-preview image: `public/og-image-v7.jpg` (white background, photo + slogan + name + designation + URL). **Change the filename (v6…) whenever it changes** so Facebook/WhatsApp refetch; update `index.html` (3 refs).
 - Election-law compliance (campaign identity, data collection) is the owner's job with his legal adviser. Don't give legal advice.
 
 ## 5. Capacity notes (Turso free: 5GB, 500M row-reads/mo, 10M row-writes/mo)
@@ -84,6 +84,7 @@ Storage/writes are effectively unlimited. **Row reads are the bottleneck**: the 
 Six-month plan toward the public release on **1 April 2027** is in `ROADMAP-bn.md` (phases Dec–Mar, launch checklist, risks). Election day per owner: **27 May 2027** (an Oct-2026 news item listed 27 May as UP phase 7, not final) — owner must confirm the official schedule with the district election officer. Freeze code 22 Mar; no code changes in the vote week (16–26 May) except critical fixes. When a phase item ships, tick it off there.
 
 ## 10. Log (newest first)
+- 2026-12-30: custom domain: canonical/OG/JSON-LD/share button and link image v7 now use www.anwarfordhampti.com.
 - 2026-12-29: public GETs (stats, settings, profile, manifesto) CDN-cached 30 s (+60 s stale), so admin edits take 1-2 min to show; honeypot `hp_field` on submit (stops only simple bots); Bangla security guide given to the owner as a Claude Doc.
 - 2026-12-29: foreign (expatriate) mobile numbers accepted for submit and tracking.
 - 2026-12-29: added "কেন এই ওয়েবসাইট?" to মূলবার্তা.

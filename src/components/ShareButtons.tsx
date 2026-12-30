@@ -2,7 +2,7 @@ import React from 'react';
 import { Share2 } from 'lucide-react';
 import { Language } from '../types';
 
-export const SITE_URL = 'https://dhamti-jonoseba.vercel.app/';
+export const SITE_URL = 'https://www.anwarfordhampti.com/';
 
 /** সাইট অন্যদের পাঠানোর বাটন: ফোনের নিজস্ব শেয়ার তালিকা, না থাকলে হোয়াটসঅ্যাপ। */
 export const ShareButton: React.FC<{ language: Language; className?: string }> = ({ language, className = '' }) => {
