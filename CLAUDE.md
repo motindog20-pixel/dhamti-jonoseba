@@ -6,7 +6,7 @@ when a decision changes or a feature ships, update the relevant section in the s
 ## 1. What this is
 Political service portal for **মোঃ আনোয়ার হোসেন ভূঁইয়া**, chairman candidate, **১৩ নং ধামতী ইউনিয়ন পরিষদ, দেবিদ্বার, কুমিল্লা**.
 Citizens file complaints/suggestions, track their status, see work and (later) the manifesto.
-Live: https://www.anwarfordhampti.com/ (custom domain since 2026-12-30, spelled "dhampti"; asked the owner to confirm; old https://dhamti-jonoseba.vercel.app/ still works) · Repo: `motindog20-pixel/dhamti-jonoseba` (fork), deploys from `main` on Vercel (team `dhamti-jonosheba`).
+Live: https://www.anwarfordhampti.com/ (custom domain since 2026-12-30, spelled "dhampti", confirmed final by the owner 2026-12-30; old https://dhamti-jonoseba.vercel.app/ still works) · Repo: `motindog20-pixel/dhamti-jonoseba` (fork), deploys from `main` on Vercel (team `dhamti-jonosheba`).
 
 **The owner is not a developer.** Reply in simple Bangla (he also writes Banglish). Mobile-first, rural-user-friendly.
 Give step-by-step instructions; ask him for screenshots instead of assuming. **After every change, give him the live link (https://www.anwarfordhampti.com) so he can check it (owner, 2026-12-28).** Never ask him to paste passwords/tokens in chat.
