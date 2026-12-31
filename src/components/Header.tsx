@@ -11,7 +11,8 @@ import {
   BarChart3, 
   MessageSquareText, 
   Search,
-  Siren
+  Siren,
+  Sprout
 } from 'lucide-react';
 
 interface HeaderProps {
@@ -63,6 +64,7 @@ export const Header: React.FC<HeaderProps> = ({
             <span className="hidden sm:inline">ধামতী জনসেবা মঞ্চ</span>
             <span className="sm:hidden">{language === 'bn' ? 'ধামতী জনসেবা' : 'Jonoseba'}</span>
           </a>
+          <Sprout className="hidden min-[375px]:block w-5 h-5 shrink-0 text-emerald-600" aria-hidden="true" />
         </div>
 
         {/* Center: Desktop Navigation Links */}
@@ -106,7 +108,7 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             type="button"
             onClick={onOpenReportModal}
-            className="flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-semibold text-white bg-emerald-700 hover:bg-emerald-800 active:scale-98 rounded-lg shadow-sm transition-all whitespace-nowrap shrink-0 cursor-pointer"
+            className="flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-semibold text-white bg-gradient-to-b from-emerald-800 to-emerald-950 hover:brightness-110 active:scale-98 rounded-lg shadow-sm transition-all whitespace-nowrap shrink-0 cursor-pointer"
           >
             <PlusCircle className="w-4 h-4 shrink-0" />
             <span className="hidden min-[480px]:inline">{language === 'bn' ? 'অভিযোগ / পরামর্শ / মতামত' : 'Report / Advise'}</span>
@@ -117,10 +119,10 @@ export const Header: React.FC<HeaderProps> = ({
 
       {/* MOBILE INTEGRATED NAV STRIP: Fits the entire navigation into mobile screens with zero clipping */}
       <div className="md:hidden border-t border-neutral-200/80 bg-neutral-50/95 backdrop-blur-md px-1 py-1 shadow-2xs">
-        <div className="grid grid-cols-5 gap-0.5 sm:gap-1 text-center">
+        <div className="grid grid-cols-[1fr_1fr_1fr_1.25fr_1fr] gap-1 min-[390px]:gap-1.5 text-center">
           <a
             href="#hero-banner"
-            className="aria-[current=page]:ring-2 aria-[current=page]:ring-emerald-700 flex flex-col items-center justify-center py-1.5 px-0.5 rounded-lg text-xs sm:text-xs font-semibold text-neutral-700 hover:text-emerald-900 hover:bg-emerald-50/80 transition-colors min-w-0"
+            className="aria-[current=page]:ring-2 aria-[current=page]:ring-emerald-700 flex flex-col items-center justify-center py-1.5 px-0 rounded-lg text-xs sm:text-xs font-semibold text-emerald-950 bg-emerald-50 border border-emerald-200 transition-colors min-w-0"
           >
             <Compass className="w-4 h-4 text-emerald-700 mb-0.5 shrink-0" />
             <span className="truncate w-full leading-tight">{language === 'bn' ? 'মূলবার্তা' : 'Overview'}</span>
@@ -129,7 +131,7 @@ export const Header: React.FC<HeaderProps> = ({
           <a
             href="#emergency"
             aria-current={page === 'emergency' ? 'page' : undefined}
-            className="aria-[current=page]:ring-2 aria-[current=page]:ring-emerald-700 flex flex-col items-center justify-center py-1.5 px-0.5 rounded-lg text-xs sm:text-xs font-bold text-red-800 bg-red-50 border border-red-200 transition-colors min-w-0"
+            className="aria-[current=page]:ring-2 aria-[current=page]:ring-emerald-700 flex flex-col items-center justify-center py-1.5 px-0 rounded-lg text-xs sm:text-xs font-bold text-red-800 bg-red-50 border border-red-200 transition-colors min-w-0"
           >
             <Siren className="w-4 h-4 text-red-600 mb-0.5 shrink-0" />
             <span className="truncate w-full leading-tight">{language === 'bn' ? 'জরুরি' : 'Urgent'}</span>
@@ -138,7 +140,7 @@ export const Header: React.FC<HeaderProps> = ({
           <a
             href="#manifesto"
             aria-current={page === 'manifesto' ? 'page' : undefined}
-            className="aria-[current=page]:ring-2 aria-[current=page]:ring-emerald-700 flex flex-col items-center justify-center py-1.5 px-0.5 rounded-lg text-xs sm:text-xs font-bold text-emerald-950 bg-emerald-100/70 border border-emerald-200/80 transition-colors min-w-0"
+            className="aria-[current=page]:ring-2 aria-[current=page]:ring-emerald-700 flex flex-col items-center justify-center py-1.5 px-0 rounded-lg text-xs sm:text-xs font-bold text-emerald-950 bg-emerald-100/70 border border-emerald-200/80 transition-colors min-w-0"
           >
             <FileCheck2 className="w-4 h-4 text-emerald-800 mb-0.5 shrink-0" />
             <span className="truncate w-full leading-tight">{language === 'bn' ? 'অঙ্গীকার' : 'Pledge'}</span>
@@ -147,7 +149,7 @@ export const Header: React.FC<HeaderProps> = ({
           <a
             href="#statistics"
             aria-current={page === 'statistics' ? 'page' : undefined}
-            className="aria-[current=page]:ring-2 aria-[current=page]:ring-emerald-700 flex flex-col items-center justify-center py-1.5 px-0.5 rounded-lg text-xs sm:text-xs font-semibold text-neutral-700 hover:text-emerald-900 hover:bg-emerald-50/80 transition-colors min-w-0"
+            className="aria-[current=page]:ring-2 aria-[current=page]:ring-emerald-700 flex flex-col items-center justify-center py-1.5 px-0 rounded-lg text-xs sm:text-xs font-semibold text-neutral-800 bg-white border border-neutral-200 shadow-sm transition-colors min-w-0"
           >
             <BarChart3 className="w-4 h-4 text-emerald-700 mb-0.5 shrink-0" />
             <span className="truncate w-full leading-tight">{language === 'bn' ? 'পরিসংখ্যান' : 'Stats'}</span>
@@ -156,7 +158,7 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             type="button"
             onClick={onOpenTrackModal}
-            className="aria-[current=page]:ring-2 aria-[current=page]:ring-emerald-700 flex flex-col items-center justify-center py-1.5 px-0.5 rounded-lg text-xs sm:text-xs font-semibold text-neutral-700 hover:text-emerald-900 hover:bg-emerald-50/80 transition-colors cursor-pointer min-w-0"
+            className="aria-[current=page]:ring-2 aria-[current=page]:ring-emerald-700 flex flex-col items-center justify-center py-1.5 px-0 rounded-lg text-xs sm:text-xs font-semibold text-neutral-800 bg-white border border-neutral-200 shadow-sm transition-colors cursor-pointer min-w-0"
           >
             <Search className="w-4 h-4 text-emerald-700 mb-0.5 shrink-0" />
             <span className="truncate w-full leading-tight">{language === 'bn' ? 'ট্র্যাকিং' : 'Track'}</span>

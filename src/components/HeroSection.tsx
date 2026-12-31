@@ -71,14 +71,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   return (
     <section id="hero-banner" className="bg-neutral-50 border-b border-neutral-200">
       {/* ওপরের অংশ: ছবি, নাম, স্লোগান ও প্রধান দুটি বাটন */}
-      <div className="bg-gradient-to-br from-emerald-950 via-emerald-900 to-emerald-800 text-white">
-        <div className="h-1 bg-gradient-to-r from-emerald-500 via-amber-400 to-rose-600" />
+      <div className="bg-[radial-gradient(ellipse_at_50%_35%,#1d7a50_0%,#0d5a3b_45%,#043122_100%)] text-white">
         <div className="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-10 lg:py-14 grid gap-3 sm:gap-5 md:gap-12 md:grid-cols-[auto_1fr] items-center">
           <div className="flex justify-center">
             <button
               type="button"
               onClick={() => setIsImageExpanded(true)}
-              className="relative w-36 h-44 sm:w-52 sm:h-64 lg:w-72 lg:h-[22rem] rounded-2xl overflow-hidden ring-4 ring-white/90 shadow-2xl cursor-pointer bg-stone-200"
+              className="relative w-36 h-44 sm:w-52 sm:h-64 lg:w-72 lg:h-[22rem] rounded-3xl overflow-hidden ring-4 ring-white/25 shadow-[0_0_40px_rgba(110,231,183,0.35)] cursor-pointer bg-stone-200"
               aria-label={bn ? 'ছবিটি বড় করে দেখুন' : 'Enlarge photo'}
             >
               <img
@@ -99,30 +98,28 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <h1 className="whitespace-nowrap text-[length:min(6.2vw,1.9rem)] md:text-[1.6rem] lg:text-[2.3rem] font-extrabold leading-snug">
               {leaderProfile.name || strings.leaderGreeting}
             </h1>
-            {/* পদবি: কমা ছাড়া দুই লাইনে; ইউনিয়নের নাম সাদা ঘরে, যাতে "১৩" স্পষ্ট পড়া যায় */}
+            {/* পদবি: কমা ছাড়া; "পদপ্রার্থী" সাদা ঘরে, তার নিচে ইউনিয়নের নাম (মালিকের দেওয়া নকশা) */}
             {designation.split(/,\s*/).map((part, i) =>
               i === 0 ? (
-                <p key={part} className="mt-2 text-xl sm:text-2xl font-bold text-amber-300">{part}</p>
-              ) : (
-                <p key={part} className="mt-2">
-                  <span className="inline-block rounded-xl bg-white text-emerald-950 px-3 py-1 text-[length:min(5.6vw,1.35rem)] font-extrabold whitespace-nowrap">
+                <p key={part} className="mt-3">
+                  <span className="inline-block rounded-2xl bg-white text-emerald-950 px-4 py-1 text-[length:min(6.2vw,1.55rem)] font-extrabold whitespace-nowrap shadow-lg">
                     {part}
                   </span>
                 </p>
+              ) : (
+                <p key={part} className="mt-3 whitespace-nowrap text-[length:min(5.6vw,1.4rem)] font-extrabold text-amber-300">{part}</p>
               )
             )}
-            <p className="mt-4 whitespace-nowrap text-[length:min(7.2vw,2.3rem)] font-extrabold leading-snug">
-              <span>{sloganParts.part1}</span> <span className="text-amber-300">{sloganParts.part2}</span>
-            </p>
-            <p className="mt-1 text-[length:min(5.6vw,1.4rem)] font-bold text-white leading-relaxed">
-              {leaderProfile.subSlogan || 'একসাথে গড়ব আগামীর ধামতী'}
+            <p className="mt-3 text-[length:min(8.6vw,2.4rem)] font-extrabold leading-[1.3]">
+              <span className="block md:inline">{sloganParts.part1}</span>{' '}
+              <span className="block md:inline text-amber-300 [text-shadow:0_0_18px_rgba(252,211,77,0.35)]">{sloganParts.part2}</span>
             </p>
 
             <div className="mt-5 flex flex-col sm:flex-row gap-3 md:justify-start justify-center">
               <button
                 type="button"
                 onClick={onOpenReportModal}
-                className="flex items-center justify-center gap-2 px-3 sm:px-6 py-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 text-[length:min(4.6vw,1rem)] font-bold whitespace-nowrap shadow-lg cursor-pointer"
+                className="flex items-center justify-center gap-2 px-3 sm:px-6 py-3.5 rounded-xl bg-gradient-to-b from-amber-300 to-amber-500 hover:brightness-105 text-emerald-950 text-[length:min(4.6vw,1rem)] font-bold whitespace-nowrap shadow-lg cursor-pointer"
               >
                 <MessageSquareText className="w-5 h-5 shrink-0" />
                 <span>{strings.reportButton}</span>
@@ -131,7 +128,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <button
                 type="button"
                 onClick={onOpenTrackModal}
-                className="flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl border border-white/40 hover:bg-white/10 text-base font-semibold cursor-pointer"
+                className="flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl border border-white/30 bg-white/5 hover:bg-white/15 text-base font-semibold cursor-pointer"
               >
                 <Search className="w-4 h-4 shrink-0" />
                 <span>{strings.trackButton}</span>

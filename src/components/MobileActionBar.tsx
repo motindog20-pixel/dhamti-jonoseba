@@ -29,7 +29,7 @@ export const MobileActionBar: React.FC<MobileActionBarProps> = ({
         <button
           type="button"
           onClick={onOpenReportModal}
-          className="min-h-14 rounded-2xl bg-emerald-700 active:bg-emerald-800 text-white font-extrabold text-base flex flex-col items-center justify-center gap-0.5 cursor-pointer"
+          className="min-h-14 rounded-2xl bg-gradient-to-b from-emerald-600 to-emerald-800 shadow-md active:brightness-90 text-white font-extrabold text-base flex flex-col items-center justify-center gap-0.5 cursor-pointer"
         >
           <MessageSquareText className="w-6 h-6" aria-hidden="true" />
           <span>{bn ? 'সমস্যা জানান' : 'Report'}</span>
@@ -37,14 +37,14 @@ export const MobileActionBar: React.FC<MobileActionBarProps> = ({
         <button
           type="button"
           onClick={onOpenTrackModal}
-          className="min-h-14 rounded-2xl bg-neutral-100 active:bg-neutral-200 border border-neutral-300 text-neutral-900 font-bold text-sm flex flex-col items-center justify-center gap-0.5 cursor-pointer"
+          className="min-h-14 rounded-2xl bg-white shadow-md active:bg-neutral-100 border border-neutral-200 text-neutral-900 font-bold text-sm flex flex-col items-center justify-center gap-0.5 cursor-pointer"
         >
           <Search className="w-6 h-6 text-emerald-700" aria-hidden="true" />
           <span>{bn ? 'অবস্থা দেখুন' : 'Track'}</span>
         </button>
         <a
           href={`tel:${phone.replace(/\s+/g, '')}`}
-          className="min-h-14 rounded-2xl bg-amber-400 active:bg-amber-500 text-neutral-950 font-bold text-sm flex flex-col items-center justify-center gap-0.5"
+          className="min-h-14 rounded-2xl bg-gradient-to-b from-amber-300 to-amber-500 shadow-md active:brightness-90 text-neutral-950 font-bold text-sm flex flex-col items-center justify-center gap-0.5"
         >
           <PhoneCall className="w-6 h-6" aria-hidden="true" />
           <span>{bn ? 'ফোন করুন' : 'Call'}</span>
