@@ -331,16 +331,16 @@ async function readWardVillages(): Promise<Record<string, string>> {
   }
 }
 
-// ফেসবুক/টিকটক লিংক (সবার জন্য খোলা)। (ডিফল্ট src/data/socialData.ts-এও আছে)
+// ফেসবুক পেজ ও আইডির লিংক (সবার জন্য খোলা)। (ডিফল্ট src/data/socialData.ts-এও আছে)
 const SOCIAL_KEY = 'socialLinks';
 const SOCIAL_HOSTS = {
   facebook: ['facebook.com', 'www.facebook.com', 'm.facebook.com', 'fb.com', 'fb.me'],
-  tiktok: ['tiktok.com', 'www.tiktok.com', 'vt.tiktok.com', 'vm.tiktok.com'],
+  facebookProfile: ['facebook.com', 'www.facebook.com', 'm.facebook.com', 'fb.com', 'fb.me'],
 };
 type SocialLinks = Record<keyof typeof SOCIAL_HOSTS, string>;
 const DEFAULT_SOCIAL: SocialLinks = {
   facebook: 'https://www.facebook.com/share/1EUFdYH3Ho/',
-  tiktok: 'https://www.tiktok.com/@.anwar.bhuiyan',
+  facebookProfile: 'https://www.facebook.com/share/158JBaZ8YxY/',
 };
 
 // ফাঁকা = বাটন লুকানো; null = গ্রহণযোগ্য লিংক নয় (শুধু https ও ঠিক সাইটের ঠিকানা)

@@ -1,15 +1,15 @@
 import React from 'react';
-import { ThumbsUp, Video } from 'lucide-react';
+import { ThumbsUp, UserRound } from 'lucide-react';
 import { Language } from '../types';
 import { SOCIAL_ITEMS, SocialLinks } from '../data/socialData';
 
-const ICONS = { facebook: ThumbsUp, tiktok: Video };
+const ICONS = { facebook: ThumbsUp, facebookProfile: UserRound };
 const COLORS = {
   facebook: 'bg-blue-700 hover:bg-blue-800',
-  tiktok: 'bg-neutral-900 hover:bg-neutral-700 border border-neutral-700',
+  facebookProfile: 'bg-blue-600 hover:bg-blue-700',
 };
 
-/** ফেসবুক/টিকটক বাটন (নতুন ট্যাবে খোলে)। কোনো লিংক না থাকলে কিছুই দেখায় না। */
+/** ফেসবুক পেজ ও আইডির বাটন (নতুন ট্যাবে খোলে)। কোনো লিংক না থাকলে কিছুই দেখায় না। */
 export const SocialButtons: React.FC<{ language: Language; links: SocialLinks; className?: string }> = ({
   language,
   links,
@@ -27,9 +27,9 @@ export const SocialButtons: React.FC<{ language: Language; links: SocialLinks; c
             href={links[item.id]}
             target="_blank"
             rel="noopener noreferrer"
-            className={`flex-1 min-w-[8rem] flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-white text-sm font-bold transition-colors ${COLORS[item.id]}`}
+            className={`flex-1 min-w-[7rem] flex items-center justify-center gap-1.5 px-1.5 py-3 rounded-xl text-white text-[length:min(4vw,1rem)] font-bold whitespace-nowrap transition-colors ${COLORS[item.id]}`}
           >
-            <Icon className="w-4 h-4" />
+            <Icon className="w-4 h-4 shrink-0" />
             <span>{language === 'bn' ? item.bn : item.en}</span>
           </a>
         );

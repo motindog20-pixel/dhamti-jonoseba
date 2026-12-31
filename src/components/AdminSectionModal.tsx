@@ -1395,10 +1395,10 @@ export const AdminSectionModal: React.FC<AdminSectionModalProps> = ({
                   </div>
                 </div>
 
-                {/* ফেসবুক ও টিকটক লিংক */}
+                {/* ফেসবুক পেজ ও আইডির লিংক */}
                 <div className="bg-white p-5 rounded-2xl border border-neutral-200 shadow-sm space-y-3 max-w-3xl">
                   <h4 className="text-sm font-bold text-neutral-900">
-                    {language === 'bn' ? 'ফেসবুক ও টিকটক লিংক' : 'Social links'}
+                    {language === 'bn' ? 'ফেসবুক পেজ ও আইডির লিংক' : 'Social links'}
                   </h4>
                   <p className="text-xs text-neutral-600">
                     {language === 'bn'

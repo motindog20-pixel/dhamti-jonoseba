@@ -25,7 +25,7 @@ export const ShareButton: React.FC<{ language: Language; className?: string }> =
     <button
       type="button"
       onClick={share}
-      className={`w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold cursor-pointer ${className}`}
+      className={`w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-base font-bold cursor-pointer ${className}`}
     >
       <Share2 className="w-4 h-4" />
       <span>{bn ? 'অন্যদের সাথে শেয়ার করুন' : 'Share with others'}</span>

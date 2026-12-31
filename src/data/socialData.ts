@@ -2,15 +2,15 @@
 // (এই ডিফল্ট server/app.ts-এও আছে; দুই জায়গায় মিলিয়ে রাখুন)
 export interface SocialLinks {
   facebook: string;
-  tiktok: string;
+  facebookProfile: string;
 }
 
 export const DEFAULT_SOCIAL: SocialLinks = {
   facebook: 'https://www.facebook.com/share/1EUFdYH3Ho/',
-  tiktok: 'https://www.tiktok.com/@.anwar.bhuiyan',
+  facebookProfile: 'https://www.facebook.com/share/158JBaZ8YxY/',
 };
 
 export const SOCIAL_ITEMS: { id: keyof SocialLinks; bn: string; en: string }[] = [
   { id: 'facebook', bn: 'ফেসবুক পেজ', en: 'Facebook Page' },
-  { id: 'tiktok', bn: 'টিকটক', en: 'TikTok' },
+  { id: 'facebookProfile', bn: 'ফেসবুক আইডি', en: 'Facebook ID' },
 ];
