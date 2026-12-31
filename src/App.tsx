@@ -1,4 +1,5 @@
-import React, { useState, useEffect, useMemo, lazy, Suspense } from 'react';
+import seoPages from '../seo-pages.json';
+import React, { useState, useEffect, useMemo, lazy, Suspense, useRef } from 'react';
 import { Language, ProblemReport, AreaStat, CategoryStat, LeaderProfile, ManifestoItem, PublicStats } from './types';
 import { INITIAL_AREAS, CATEGORIES, DEFAULT_PROFILE } from './data/mockData';
 import { INITIAL_MANIFESTO_ITEMS } from './data/manifestoData';
@@ -30,22 +31,46 @@ const STORAGE_KEY_VILLAGES = 'dhamti_ward_villages_v1';
 const STORAGE_KEY_MANIFESTO = 'dhamti_electoral_manifesto_v2';
 const STORAGE_KEY_EMERGENCY = 'dhamti_emergency_v1';
 
-// প্রতিটি মেনু আলাদা পাতা: ঠিকানার #অংশ দেখে ঠিক হয় কোনটা দেখাবে (ফোনের ব্যাক বাটনও কাজ করে)
+// প্রতিটি মেনু আলাদা পাতা: ঠিকানা (/emergency ইত্যাদি) দেখে ঠিক হয় কোনটা দেখাবে (ফোনের ব্যাক বাটনও কাজ করে)
+const HOME_TITLE = 'হাজী মোঃ আনোয়ার হোসেন ভূঁইয়া | চেয়ারম্যান পদপ্রার্থী, ১৩ নং ধামতী ইউনিয়ন, দেবিদ্বার';
 export type Page = 'home' | 'emergency' | 'manifesto' | 'statistics';
-const pageFromHash = (): Page => {
-  const h = window.location.hash.slice(1);
-  return h === 'emergency' || h === 'manifesto' || h === 'statistics' ? h : 'home';
+const isSubPage = (s: string): s is Exclude<Page, 'home'> => s in seoPages;
+// পুরোনো #emergency ধরনের লিংকও কাজ করবে
+const pageFromUrl = (): Page => {
+  const path = window.location.pathname.replace(/^\/+|\/+$/g, '');
+  if (isSubPage(path)) return path;
+  const hash = window.location.hash.slice(1);
+  return isSubPage(hash) ? hash : 'home';
 };
 
 export default function App() {
   const [language, setLanguage] = useState<Language>('bn');
 
-  const [page, setPage] = useState<Page>(pageFromHash);
+  const [page, setPage] = useState<Page>(pageFromUrl);
   useEffect(() => {
-    const onHash = () => setPage(pageFromHash());
-    window.addEventListener('hashchange', onHash);
-    return () => window.removeEventListener('hashchange', onHash);
+    const onChange = () => setPage(pageFromUrl());
+    // মেনুর লিংকে চাপ দিলে পুরো সাইট নতুন করে লোড হবে না
+    const onClick = (e: MouseEvent) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const href = (e.target as Element).closest?.('a')?.getAttribute('href');
+      if (!href || !(href === '/' || isSubPage(href.slice(1)) && href.startsWith('/'))) return;
+      e.preventDefault();
+      window.history.pushState(null, '', href);
+      onChange();
+    };
+    window.addEventListener('popstate', onChange);
+    window.addEventListener('hashchange', onChange);
+    document.addEventListener('click', onClick);
+    return () => {
+      window.removeEventListener('popstate', onChange);
+      window.removeEventListener('hashchange', onChange);
+      document.removeEventListener('click', onClick);
+    };
   }, []);
+  const homeTitle = useRef(pageFromUrl() === 'home' ? document.title : '');
+  useEffect(() => {
+    document.title = page === 'home' ? homeTitle.current || HOME_TITLE : seoPages[page].title;
+  }, [page]);
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' });
   }, [page]);

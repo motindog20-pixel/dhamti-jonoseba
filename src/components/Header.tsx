@@ -57,7 +57,7 @@ export const Header: React.FC<HeaderProps> = ({
           </button>
 
           <a 
-            href="#hero-banner" 
+            href="/" 
             aria-current={page === 'home' ? 'page' : undefined} 
             className="text-base sm:text-lg md:text-xl font-bold tracking-tight text-emerald-950 hover:text-emerald-800 transition-colors font-serif-bangla truncate"
           >
@@ -69,16 +69,16 @@ export const Header: React.FC<HeaderProps> = ({
 
         {/* Center: Desktop Navigation Links */}
         <nav className="hidden md:flex items-center gap-3 lg:gap-6 text-sm lg:text-base font-medium text-neutral-600">
-          <a href="#hero-banner" aria-current={page === 'home' ? 'page' : undefined} className="aria-[current=page]:underline underline-offset-8 decoration-2 hover:text-emerald-800 transition-colors whitespace-nowrap shrink-0">
+          <a href="/" aria-current={page === 'home' ? 'page' : undefined} className="aria-[current=page]:underline underline-offset-8 decoration-2 hover:text-emerald-800 transition-colors whitespace-nowrap shrink-0">
             {language === 'bn' ? 'মূলবার্তা' : 'Overview'}
           </a>
-          <a href="#emergency" aria-current={page === 'emergency' ? 'page' : undefined} className="aria-[current=page]:underline underline-offset-8 decoration-2 hover:text-red-700 transition-colors whitespace-nowrap shrink-0 font-semibold text-red-700">
+          <a href="/emergency" aria-current={page === 'emergency' ? 'page' : undefined} className="aria-[current=page]:underline underline-offset-8 decoration-2 hover:text-red-700 transition-colors whitespace-nowrap shrink-0 font-semibold text-red-700">
             {language === 'bn' ? 'জরুরি সেবা' : 'Emergency'}
           </a>
-          <a href="#manifesto" aria-current={page === 'manifesto' ? 'page' : undefined} className="aria-[current=page]:underline underline-offset-8 decoration-2 hover:text-emerald-800 transition-colors whitespace-nowrap shrink-0 font-semibold text-emerald-900">
+          <a href="/manifesto" aria-current={page === 'manifesto' ? 'page' : undefined} className="aria-[current=page]:underline underline-offset-8 decoration-2 hover:text-emerald-800 transition-colors whitespace-nowrap shrink-0 font-semibold text-emerald-900">
             {language === 'bn' ? 'আমাদের অঙ্গীকার' : 'Our Pledge'}
           </a>
-          <a href="#statistics" aria-current={page === 'statistics' ? 'page' : undefined} className="aria-[current=page]:underline underline-offset-8 decoration-2 hover:text-emerald-800 transition-colors whitespace-nowrap shrink-0">
+          <a href="/statistics" aria-current={page === 'statistics' ? 'page' : undefined} className="aria-[current=page]:underline underline-offset-8 decoration-2 hover:text-emerald-800 transition-colors whitespace-nowrap shrink-0">
             {language === 'bn' ? 'পরিসংখ্যান' : 'Statistics'}
           </a>
           <button 
@@ -121,7 +121,7 @@ export const Header: React.FC<HeaderProps> = ({
       <div className="md:hidden border-t border-neutral-200/80 bg-neutral-50/95 backdrop-blur-md px-1 py-1 shadow-2xs">
         <div className="grid grid-cols-[1fr_1fr_1fr_1.25fr_1fr] gap-1 min-[390px]:gap-1.5 text-center">
           <a
-            href="#hero-banner"
+            href="/"
             className="aria-[current=page]:ring-2 aria-[current=page]:ring-emerald-700 flex flex-col items-center justify-center py-1.5 px-0 rounded-lg text-xs sm:text-xs font-semibold text-emerald-950 bg-emerald-50 border border-emerald-200 transition-colors min-w-0"
           >
             <Compass className="w-4 h-4 text-emerald-700 mb-0.5 shrink-0" />
@@ -129,7 +129,7 @@ export const Header: React.FC<HeaderProps> = ({
           </a>
 
           <a
-            href="#emergency"
+            href="/emergency"
             aria-current={page === 'emergency' ? 'page' : undefined}
             className="aria-[current=page]:ring-2 aria-[current=page]:ring-emerald-700 flex flex-col items-center justify-center py-1.5 px-0 rounded-lg text-xs sm:text-xs font-bold text-red-800 bg-red-50 border border-red-200 transition-colors min-w-0"
           >
@@ -138,7 +138,7 @@ export const Header: React.FC<HeaderProps> = ({
           </a>
 
           <a
-            href="#manifesto"
+            href="/manifesto"
             aria-current={page === 'manifesto' ? 'page' : undefined}
             className="aria-[current=page]:ring-2 aria-[current=page]:ring-emerald-700 flex flex-col items-center justify-center py-1.5 px-0 rounded-lg text-xs sm:text-xs font-bold text-emerald-950 bg-emerald-100/70 border border-emerald-200/80 transition-colors min-w-0"
           >
@@ -147,7 +147,7 @@ export const Header: React.FC<HeaderProps> = ({
           </a>
 
           <a
-            href="#statistics"
+            href="/statistics"
             aria-current={page === 'statistics' ? 'page' : undefined}
             className="aria-[current=page]:ring-2 aria-[current=page]:ring-emerald-700 flex flex-col items-center justify-center py-1.5 px-0 rounded-lg text-xs sm:text-xs font-semibold text-neutral-800 bg-white border border-neutral-200 shadow-sm transition-colors min-w-0"
           >
@@ -170,7 +170,7 @@ export const Header: React.FC<HeaderProps> = ({
       {mobileMenuOpen && (
         <div className="md:hidden border-t border-neutral-200 bg-white px-4 py-3 shadow-lg space-y-2 animate-in slide-in-from-top-2 duration-200">
           <a
-            href="#hero-banner"
+            href="/"
             aria-current={page === 'home' ? 'page' : undefined}
             onClick={() => handleMobileNavClick()}
             className="aria-[current=page]:ring-2 aria-[current=page]:ring-emerald-700 flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-neutral-800 hover:bg-neutral-100 hover:text-emerald-800 transition-colors"
@@ -180,7 +180,7 @@ export const Header: React.FC<HeaderProps> = ({
           </a>
 
           <a
-            href="#emergency"
+            href="/emergency"
             aria-current={page === 'emergency' ? 'page' : undefined}
             onClick={() => handleMobileNavClick()}
             className="aria-[current=page]:ring-2 aria-[current=page]:ring-emerald-700 flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold text-red-800 bg-red-50 hover:bg-red-100/70 transition-colors"
@@ -190,7 +190,7 @@ export const Header: React.FC<HeaderProps> = ({
           </a>
 
           <a
-            href="#manifesto"
+            href="/manifesto"
             aria-current={page === 'manifesto' ? 'page' : undefined}
             onClick={() => handleMobileNavClick()}
             className="aria-[current=page]:ring-2 aria-[current=page]:ring-emerald-700 flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold text-emerald-950 bg-emerald-50 hover:bg-emerald-100/70 transition-colors"
@@ -200,7 +200,7 @@ export const Header: React.FC<HeaderProps> = ({
           </a>
 
           <a
-            href="#statistics"
+            href="/statistics"
             aria-current={page === 'statistics' ? 'page' : undefined}
             onClick={() => handleMobileNavClick()}
             className="aria-[current=page]:ring-2 aria-[current=page]:ring-emerald-700 flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-neutral-800 hover:bg-neutral-100 hover:text-emerald-800 transition-colors"

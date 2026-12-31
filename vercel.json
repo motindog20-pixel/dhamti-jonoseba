@@ -4,7 +4,10 @@
     {
       "source": "/api/(.*)",
       "destination": "/api"
-    }
+    },
+    { "source": "/emergency", "destination": "/emergency.html" },
+    { "source": "/manifesto", "destination": "/manifesto.html" },
+    { "source": "/statistics", "destination": "/statistics.html" }
   ],
   "redirects": [
     {
