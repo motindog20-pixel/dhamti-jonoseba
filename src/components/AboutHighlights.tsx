@@ -45,7 +45,7 @@ export const AboutHighlights: React.FC<{ language: Language; name: string }> = (
                     <Icon className="w-5 h-5" aria-hidden={true} />
                   </span>
                   <span className="min-w-0">
-                    <span className="block text-sm font-bold text-emerald-800">{label}</span>
+                    <span className="block text-base font-bold text-emerald-800">{label}</span>
                     <span className="block text-base text-neutral-900 leading-relaxed">{text}</span>
                   </span>
                 </li>

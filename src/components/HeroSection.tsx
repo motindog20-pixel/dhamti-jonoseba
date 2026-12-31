@@ -73,12 +73,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       {/* ওপরের অংশ: ছবি, নাম, স্লোগান ও প্রধান দুটি বাটন */}
       <div className="bg-gradient-to-br from-emerald-950 via-emerald-900 to-emerald-800 text-white">
         <div className="h-1 bg-gradient-to-r from-emerald-500 via-amber-400 to-rose-600" />
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 lg:py-14 grid gap-5 md:gap-12 md:grid-cols-[auto_1fr] items-center">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-10 lg:py-14 grid gap-3 sm:gap-5 md:gap-12 md:grid-cols-[auto_1fr] items-center">
           <div className="flex justify-center">
             <button
               type="button"
               onClick={() => setIsImageExpanded(true)}
-              className="relative w-40 h-48 sm:w-52 sm:h-64 lg:w-72 lg:h-[22rem] rounded-2xl overflow-hidden ring-4 ring-white/90 shadow-2xl cursor-pointer bg-stone-200"
+              className="relative w-36 h-44 sm:w-52 sm:h-64 lg:w-72 lg:h-[22rem] rounded-2xl overflow-hidden ring-4 ring-white/90 shadow-2xl cursor-pointer bg-stone-200"
               aria-label={bn ? 'ছবিটি বড় করে দেখুন' : 'Enlarge photo'}
             >
               <img
@@ -95,15 +95,22 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </div>
 
           <div className="text-center md:text-left">
-            <p className="text-sm sm:text-base font-semibold text-amber-300">{designation}</p>
-            <h1 className="mt-1 text-[1.7rem] sm:text-4xl lg:text-5xl font-bold font-serif-bangla leading-snug text-balance">
+            <h1 className="text-[1.75rem] min-[390px]:text-[1.9rem] sm:text-4xl lg:text-5xl font-bold font-serif-bangla leading-snug text-balance">
               {leaderProfile.name || strings.leaderGreeting}
             </h1>
-            <p className="mt-3 text-2xl sm:text-3xl font-bold font-serif-bangla leading-snug">
+            <p className="mt-1.5 text-lg sm:text-xl font-semibold text-amber-300 leading-relaxed">
+              {/* কমার জায়গায় লাইন ভাঙে, যাতে "১৩ নং" আলাদা না হয়ে যায় */}
+              {designation.split(/,\s*/).map((part, i, all) => (
+                <span key={part} className="block">{i < all.length - 1 ? `${part},` : part}</span>
+              ))}
+            </p>
+            <p className="mt-3 text-[1.45rem] min-[390px]:text-[1.6rem] sm:text-4xl font-bold font-serif-bangla leading-snug">
               <span className="inline-block">{sloganParts.part1}</span>{' '}
               <span className="inline-block text-amber-300">{sloganParts.part2}</span>
             </p>
-            <p className="mt-2 text-base sm:text-lg text-emerald-100">{leaderProfile.promise || strings.leaderPromise}</p>
+            <p className="mt-2 text-xl sm:text-2xl font-semibold text-white leading-relaxed text-balance">
+              {leaderProfile.subSlogan || 'একসাথে গড়ব আগামীর ধামতী'}
+            </p>
 
             <div className="mt-5 flex flex-col sm:flex-row gap-3 md:justify-start justify-center">
               <button
@@ -130,7 +137,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-4">
         {/* তিনটি আশ্বাস */}
-        <div className={`${card} grid grid-cols-3 divide-x divide-neutral-200 py-4 text-center text-sm font-semibold text-neutral-800`}>
+        <div className={`${card} grid grid-cols-3 divide-x divide-neutral-200 py-4 text-center text-base font-semibold text-neutral-800`}>
           {[
             { Icon: CheckCircle2, text: bn ? 'সরাসরি তদারকি' : 'Direct Oversight' },
             { Icon: Clock, text: bn ? 'যাচাই ও সমাধান' : 'Union Action' },
@@ -148,12 +155,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <h2 className="text-xl sm:text-2xl font-bold font-serif-bangla leading-snug text-neutral-900">
               {leaderProfile.heroAnnouncement || strings.heroSlogan}
             </h2>
-            <p className="mt-2 text-base text-neutral-700 leading-relaxed">
+            <p className="mt-2 text-lg text-neutral-800 leading-relaxed">
               {bn
                 ? 'আপনার এলাকার যেকোনো দুর্ভোগ বা উন্নয়ন প্রয়োজনের কথা সরাসরি জানান। প্রতিটি আবেদন পর্যবেক্ষণ করে সর্বোচ্চ গুরুত্বের সাথে সমাধান করা হবে।'
                 : 'Report any infrastructure, water, sanitation, or safety issue in your ward. Every submission is directly inspected and acted upon.'}
             </p>
-            <p className="mt-3 text-sm font-semibold text-emerald-800">{leaderProfile.subSlogan || 'একসাথে গড়ব আগামীর ধামতী'}</p>
           </div>
 
           <div className="grid grid-cols-2 lg:grid-cols-1 gap-4">
@@ -167,7 +173,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             ].map(({ Icon, label, value }) => (
               <div key={label} className={`${card} p-4 flex items-center justify-between gap-2`}>
                 <div>
-                  <span className="block text-sm text-neutral-600">{label}</span>
+                  <span className="block text-base text-neutral-700">{label}</span>
                   <span className="block text-3xl font-bold text-emerald-900 font-mono-num">{value}</span>
                 </div>
                 <Icon className="w-6 h-6 text-emerald-700 shrink-0" />
@@ -189,10 +195,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             >
               {leaderProfile.phone}
             </a>
-            <a href={`mailto:${leaderProfile.email}`} className="text-sm text-neutral-700 hover:underline break-all">
+            <a href={`mailto:${leaderProfile.email}`} className="text-base text-neutral-800 hover:underline break-all">
               {leaderProfile.email}
             </a>
-            <p className="mt-1 text-sm text-neutral-600">{leaderProfile.officeAddress}</p>
+            <p className="mt-1 text-base text-neutral-700">{leaderProfile.officeAddress}</p>
           </div>
           <div className={`${card} p-4 flex flex-col justify-center gap-2`}>
             <SocialButtons language={language} links={socialLinks} />

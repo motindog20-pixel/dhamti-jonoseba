@@ -163,6 +163,11 @@ export default function App() {
           setLeaderProfile((prev) => ({
             ...prev,
             ...dbProfile,
+            // মালিকের সিদ্ধান্ত: নামের আগে "হাজী"। ডাটাবেসে পুরনো নাম থাকলে নতুন নাম দেখানো হয়।
+            name:
+              dbProfile.name.normalize('NFC') === DEFAULT_PROFILE.name.replace(/^\S+\s+/, '').normalize('NFC')
+                ? DEFAULT_PROFILE.name
+                : dbProfile.name,
             phone: dbProfile.phone || DEFAULT_PROFILE.phone,
             email: dbProfile.email || DEFAULT_PROFILE.email,
             profileImage: dbProfile.profileImage || '/leader.jpg',
