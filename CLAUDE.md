@@ -85,6 +85,7 @@ Storage/writes are effectively unlimited. **Row reads are the bottleneck**: the 
 Six-month plan toward the public release on **1 April 2027** is in `ROADMAP-bn.md` (phases Dec–Mar, launch checklist, risks). Election day per owner: **27 May 2027** (an Oct-2026 news item listed 27 May as UP phase 7, not final) — owner must confirm the official schedule with the district election officer. Freeze code 22 Mar; no code changes in the vote week (16–26 May) except critical fixes. When a phase item ships, tick it off there.
 
 ## 10. Log (newest first)
+- 2026-12-31 (d): mobile hero sizes are in vw, measured line by line against the owner's mockup (do not resize without asking). `:lang(bn)` gives every element line-height 1.8, so set leading on the element itself.
 - 2026-12-31 (c): hero now follows the owner's own mockup: radial green gradient, photo file untouched, name, white pill 'চেয়ারম্যান পদপ্রার্থী', amber union line, two-line slogan; sub-slogan not shown (not in his mockup). Header nav boxes, leaf icon, gradient buttons.
 - 2026-12-31 (b): site font is now Noto Sans Bengali (owner found letters and '১৩' unclear in Hind Siliguri). Hero: name on ONE line, no comma in the designation, bolder text; union name in a white box.
 - 2026-12-31: hero order (owner, from his phone screenshot): name (with হাজী), then designation, slogan, then sub-slogan 'একসাথে গড়ব আগামীর ধামতী'; the `promise` line is no longer shown in the hero. Larger text; checked at 360 and 390px. App.tsx shows the হাজী name even if the DB still holds the old one.

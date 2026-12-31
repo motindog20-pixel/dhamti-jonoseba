@@ -72,12 +72,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     <section id="hero-banner" className="bg-neutral-50 border-b border-neutral-200">
       {/* ওপরের অংশ: ছবি, নাম, স্লোগান ও প্রধান দুটি বাটন */}
       <div className="bg-[radial-gradient(ellipse_at_50%_35%,#1d7a50_0%,#0d5a3b_45%,#043122_100%)] text-white">
-        <div className="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-10 lg:py-14 grid gap-3 sm:gap-5 md:gap-12 md:grid-cols-[auto_1fr] items-center">
+        {/* ফোনে সব মাপ পর্দার চওড়ার অনুপাতে (vw), মালিকের দেওয়া নকশার সাথে মিলিয়ে */}
+        <div className="max-w-6xl mx-auto px-[3.1vw] md:px-8 pt-[4.3vw] pb-6 md:py-10 lg:py-14 grid gap-[3.6vw] md:gap-12 md:grid-cols-[auto_1fr] items-center">
           <div className="flex justify-center">
             <button
               type="button"
               onClick={() => setIsImageExpanded(true)}
-              className="relative w-36 h-44 sm:w-52 sm:h-64 lg:w-72 lg:h-[22rem] rounded-3xl overflow-hidden ring-4 ring-white/25 shadow-[0_0_40px_rgba(110,231,183,0.35)] cursor-pointer bg-stone-200"
+              className="relative w-[39.3vw] h-[47.8vw] md:w-52 md:h-64 lg:w-72 lg:h-[22rem] rounded-[3.6vw] md:rounded-3xl overflow-hidden ring-[3px] ring-emerald-200/30 shadow-[0_0_40px_rgba(110,231,183,0.35)] cursor-pointer bg-stone-200"
               aria-label={bn ? 'ছবিটি বড় করে দেখুন' : 'Enlarge photo'}
             >
               <img
@@ -94,32 +95,32 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </div>
 
           <div className="text-center md:text-left">
-            {/* নাম সবসময় এক লাইনে: অক্ষরের মাপ পর্দার চওড়ার সাথে ছোট-বড় হয় */}
-            <h1 className="whitespace-nowrap text-[length:min(6.2vw,1.9rem)] md:text-[1.6rem] lg:text-[2.3rem] font-extrabold leading-snug">
+            {/* নাম সবসময় এক লাইনে */}
+            <h1 data-m="name" className="whitespace-nowrap text-[length:6.3vw] md:text-[1.6rem] lg:text-[2.3rem] font-bold leading-[1.4] [text-shadow:0_2px_4px_rgba(0,0,0,0.3)]">
               {leaderProfile.name || strings.leaderGreeting}
             </h1>
-            {/* পদবি: কমা ছাড়া; "পদপ্রার্থী" সাদা ঘরে, তার নিচে ইউনিয়নের নাম (মালিকের দেওয়া নকশা) */}
+            {/* পদবি: কমা ছাড়া; "পদপ্রার্থী" সাদা ঘরে, তার নিচে ইউনিয়নের নাম */}
             {designation.split(/,\s*/).map((part, i) =>
               i === 0 ? (
-                <p key={part} className="mt-3">
-                  <span className="inline-block rounded-2xl bg-white text-emerald-950 px-4 py-1 text-[length:min(6.2vw,1.55rem)] font-extrabold whitespace-nowrap shadow-lg">
+                <p key={part} className="mt-[1.6vw] md:mt-3">
+                  <span data-m="pill" className="inline-flex items-center justify-center rounded-[3vw] md:rounded-2xl bg-white text-emerald-950 h-[11.9vw] md:h-auto px-[3.3vw] md:px-4 md:py-1 text-[length:5.65vw] md:text-2xl font-bold whitespace-nowrap shadow-lg">
                     {part}
                   </span>
                 </p>
               ) : (
-                <p key={part} className="mt-3 whitespace-nowrap text-[length:min(5.6vw,1.4rem)] font-extrabold text-amber-300">{part}</p>
+                <p key={part} data-m="union" className="mt-[2vw] md:mt-3 whitespace-nowrap text-[length:5.55vw] md:text-2xl font-bold leading-[1.5] text-amber-300 [text-shadow:0_2px_4px_rgba(0,0,0,0.35)]">{part}</p>
               )
             )}
-            <p className="mt-3 text-[length:min(8.6vw,2.4rem)] font-extrabold leading-[1.3]">
-              <span className="block md:inline">{sloganParts.part1}</span>{' '}
-              <span className="block md:inline text-amber-300 [text-shadow:0_0_18px_rgba(252,211,77,0.35)]">{sloganParts.part2}</span>
+            <p className="mt-[6.2vw] md:mt-5 text-[length:8.4vw] md:text-4xl font-bold !leading-[10.1vw] md:!leading-snug">
+              <span data-m="s1" className="block w-fit mx-auto md:inline leading-[inherit] [text-shadow:0_2px_6px_rgba(0,0,0,0.35)]">{sloganParts.part1}</span>{' '}
+              <span data-m="s2" className="block w-fit mx-auto md:inline leading-[inherit] text-amber-300 [text-shadow:0_0_20px_rgba(252,211,77,0.45)]">{sloganParts.part2}</span>
             </p>
 
-            <div className="mt-5 flex flex-col sm:flex-row gap-3 md:justify-start justify-center">
+            <div className="mt-[4.5vw] md:mt-5 flex flex-col sm:flex-row gap-[3.6vw] md:gap-3 md:justify-start justify-center">
               <button
                 type="button"
                 onClick={onOpenReportModal}
-                className="flex items-center justify-center gap-2 px-3 sm:px-6 py-3.5 rounded-xl bg-gradient-to-b from-amber-300 to-amber-500 hover:brightness-105 text-emerald-950 text-[length:min(4.6vw,1rem)] font-bold whitespace-nowrap shadow-lg cursor-pointer"
+                className="flex items-center justify-center gap-2 px-3 sm:px-6 h-[14.9vw] md:h-auto md:py-3.5 rounded-[3.2vw] md:rounded-xl bg-gradient-to-b from-amber-300 to-amber-500 hover:brightness-105 text-emerald-950 text-[length:4.2vw] md:text-base font-bold whitespace-nowrap shadow-lg cursor-pointer"
               >
                 <MessageSquareText className="w-5 h-5 shrink-0" />
                 <span>{strings.reportButton}</span>
@@ -128,7 +129,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <button
                 type="button"
                 onClick={onOpenTrackModal}
-                className="flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl border border-white/30 bg-white/5 hover:bg-white/15 text-base font-semibold cursor-pointer"
+                className="flex items-center justify-center gap-2 px-6 h-[14vw] md:h-auto md:py-3.5 rounded-[3.2vw] md:rounded-xl border border-white/30 bg-white/5 hover:bg-white/15 text-[length:4.3vw] md:text-base font-semibold cursor-pointer"
               >
                 <Search className="w-4 h-4 shrink-0" />
                 <span>{strings.trackButton}</span>
