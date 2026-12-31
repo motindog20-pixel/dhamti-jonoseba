@@ -54,7 +54,7 @@ export const EmergencySection: React.FC<EmergencySectionProps> = ({ language, co
                 <span className="min-w-0 flex-1">
                   <span className="block text-base sm:text-lg font-bold text-neutral-900 leading-snug">{title}</span>
                   {number ? (
-                    <span className="block text-2xl sm:text-3xl font-extrabold text-red-700 font-mono-num tracking-wide leading-tight">
+                    <span className="block whitespace-nowrap text-[length:min(6vw,1.6rem)] sm:text-3xl font-extrabold text-red-700 font-mono-num leading-tight">
                       {shown}
                     </span>
                   ) : (

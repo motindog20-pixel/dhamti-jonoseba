@@ -73,7 +73,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       {/* ওপরের অংশ: ছবি, নাম, স্লোগান ও প্রধান দুটি বাটন */}
       <div className="bg-gradient-to-br from-emerald-950 via-emerald-900 to-emerald-800 text-white">
         <div className="h-1 bg-gradient-to-r from-emerald-500 via-amber-400 to-rose-600" />
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-10 lg:py-14 grid gap-3 sm:gap-5 md:gap-12 md:grid-cols-[auto_1fr] items-center">
+        <div className="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-10 lg:py-14 grid gap-3 sm:gap-5 md:gap-12 md:grid-cols-[auto_1fr] items-center">
           <div className="flex justify-center">
             <button
               type="button"
@@ -95,20 +95,26 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </div>
 
           <div className="text-center md:text-left">
-            <h1 className="text-[1.75rem] min-[390px]:text-[1.9rem] sm:text-4xl lg:text-5xl font-bold font-serif-bangla leading-snug text-balance">
+            {/* নাম সবসময় এক লাইনে: অক্ষরের মাপ পর্দার চওড়ার সাথে ছোট-বড় হয় */}
+            <h1 className="whitespace-nowrap text-[length:min(6.2vw,1.9rem)] md:text-[1.6rem] lg:text-[2.3rem] font-extrabold leading-snug">
               {leaderProfile.name || strings.leaderGreeting}
             </h1>
-            <p className="mt-1.5 text-lg sm:text-xl font-semibold text-amber-300 leading-relaxed">
-              {/* কমার জায়গায় লাইন ভাঙে, যাতে "১৩ নং" আলাদা না হয়ে যায় */}
-              {designation.split(/,\s*/).map((part, i, all) => (
-                <span key={part} className="block">{i < all.length - 1 ? `${part},` : part}</span>
-              ))}
+            {/* পদবি: কমা ছাড়া দুই লাইনে; ইউনিয়নের নাম সাদা ঘরে, যাতে "১৩" স্পষ্ট পড়া যায় */}
+            {designation.split(/,\s*/).map((part, i) =>
+              i === 0 ? (
+                <p key={part} className="mt-2 text-xl sm:text-2xl font-bold text-amber-300">{part}</p>
+              ) : (
+                <p key={part} className="mt-2">
+                  <span className="inline-block rounded-xl bg-white text-emerald-950 px-3 py-1 text-[length:min(5.6vw,1.35rem)] font-extrabold whitespace-nowrap">
+                    {part}
+                  </span>
+                </p>
+              )
+            )}
+            <p className="mt-4 whitespace-nowrap text-[length:min(7.2vw,2.3rem)] font-extrabold leading-snug">
+              <span>{sloganParts.part1}</span> <span className="text-amber-300">{sloganParts.part2}</span>
             </p>
-            <p className="mt-3 text-[1.45rem] min-[390px]:text-[1.6rem] sm:text-4xl font-bold font-serif-bangla leading-snug">
-              <span className="inline-block">{sloganParts.part1}</span>{' '}
-              <span className="inline-block text-amber-300">{sloganParts.part2}</span>
-            </p>
-            <p className="mt-2 text-xl sm:text-2xl font-semibold text-white leading-relaxed text-balance">
+            <p className="mt-1 text-[length:min(5.6vw,1.4rem)] font-bold text-white leading-relaxed">
               {leaderProfile.subSlogan || 'একসাথে গড়ব আগামীর ধামতী'}
             </p>
 
@@ -116,7 +122,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <button
                 type="button"
                 onClick={onOpenReportModal}
-                className="flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 text-base font-bold shadow-lg cursor-pointer"
+                className="flex items-center justify-center gap-2 px-3 sm:px-6 py-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 text-[length:min(4.6vw,1rem)] font-bold whitespace-nowrap shadow-lg cursor-pointer"
               >
                 <MessageSquareText className="w-5 h-5 shrink-0" />
                 <span>{strings.reportButton}</span>
