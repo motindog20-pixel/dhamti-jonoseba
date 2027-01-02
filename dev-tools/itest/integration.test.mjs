@@ -586,7 +586,9 @@ ok('old data kept (nothing lost)', legacy?.citizenName === 'পুরনো ন�
 const vid = (extra = {}) => ({ url: 'https://www.facebook.com/reel/1234567890', title: 'পরীক্ষা ভিডিও', category: 'development', ...extra });
 const png = 'data:image/png;base64,' + Buffer.from([0x89, 0x50, 0x4e, 0x47, 13, 10, 26, 10, 0, 0, 0, 0]).toString('base64');
 r = await call('GET', '/api/videos');
-ok('videos: empty public list', r.status === 200 && Array.isArray(r.json) && r.json.length === 0);
+ok('videos: owner\'s first video shown before any admin change', r.status === 200 && r.json?.length === 1 && r.json[0].id === 'vid-first' && r.json[0].category === 'campaign');
+r = await call('DELETE', '/api/videos/vid-first', { cookie });
+ok('videos: first video can be deleted and stays deleted', r.status === 200 && (await call('GET', '/api/videos')).json?.length === 0);
 r = await call('POST', '/api/videos', { body: vid() });
 ok('videos: add needs admin', r.status === 401);
 r = await call('POST', '/api/videos', { body: vid({ url: 'https://evil.example/reel/1' }), cookie });

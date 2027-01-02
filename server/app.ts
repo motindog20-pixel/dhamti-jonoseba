@@ -441,9 +441,15 @@ const VIDEOS_KEY = 'videos';
 const thumbKey = (id: string) => `videoThumb:${id}`;
 const MAX_VIDEOS = 60;
 
+// অ্যাডমিনে এখনো কিছু যোগ/মোছা না হলে মালিকের দেওয়া প্রথম ভিডিওটি দেখায় (অ্যাডমিন থেকে মোছা যায়)
+const DEFAULT_VIDEOS: SiteVideo[] = [
+  { id: 'vid-first', url: 'https://www.facebook.com/share/v/1AaddYf7ZV/', title: 'প্রচারণা ভিডিও', category: 'campaign', createdAt: '2027-01-02T00:00:00.000Z', hasThumb: false },
+];
+
 async function readVideos(): Promise<SiteVideo[]> {
   try {
-    const parsed = JSON.parse((await getSetting(VIDEOS_KEY)) || '[]');
+    const raw = await getSetting(VIDEOS_KEY);
+    const parsed = raw === null ? DEFAULT_VIDEOS : JSON.parse(raw);
     return Array.isArray(parsed) ? parsed.filter((v) => v && ID_PATTERN.test(v.id) && parseVideoUrl(v.url)) : [];
   } catch {
     return [];
