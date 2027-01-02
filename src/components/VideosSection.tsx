@@ -32,8 +32,11 @@ const VideoCard: React.FC<{ video: SiteVideo; language: Language; playing: boole
   const face = (
     <>
       {thumb && <img src={thumb} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover" />}
-      <span className="relative w-16 h-16 rounded-full bg-white/95 shadow-lg flex items-center justify-center">
-        <Play className="w-7 h-7 text-emerald-800 fill-emerald-800 ml-1" />
+      <span className="relative flex flex-col items-center gap-3">
+        <span className="w-16 h-16 rounded-full bg-white/95 shadow-lg flex items-center justify-center">
+          <Play className="w-7 h-7 text-emerald-800 fill-emerald-800 ml-1" />
+        </span>
+        <span className="rounded-full bg-amber-400 text-emerald-950 font-bold text-base px-5 py-1">{bn ? 'ভিডিও দেখুন' : 'Watch video'}</span>
       </span>
       {!info.embed && (
         <span className="absolute bottom-2 right-2 flex items-center gap-1 rounded-full bg-black/70 text-white text-sm px-3">
@@ -47,6 +50,10 @@ const VideoCard: React.FC<{ video: SiteVideo; language: Language; playing: boole
 
   return (
     <article className="bg-white rounded-2xl border border-neutral-200 shadow-sm overflow-hidden">
+      <div className="p-3">
+        <span className="inline-block text-sm font-semibold text-amber-900 bg-amber-100 rounded-full px-3">{bn ? category?.bn : category?.en}</span>
+        <h2 className="text-lg font-bold text-emerald-950 text-center mt-1 break-words whitespace-pre-line">{video.title}</h2>
+      </div>
       {playing && info.embed ? (
         <div className={info.vertical ? 'aspect-[9/16] max-h-[75vh] mx-auto bg-black' : 'aspect-video bg-black'}>
           <iframe
@@ -66,9 +73,7 @@ const VideoCard: React.FC<{ video: SiteVideo; language: Language; playing: boole
           {face}
         </a>
       )}
-      <div className="p-3">
-        <span className="inline-block text-sm font-semibold text-amber-900 bg-amber-100 rounded-full px-3">{bn ? category?.bn : category?.en}</span>
-        <h2 className="text-lg font-bold text-neutral-900 mt-1 break-words">{video.title}</h2>
+      <div className="px-3 py-2">
         <button type="button" onClick={share} className="flex items-center gap-1.5 text-base text-emerald-800 font-semibold mt-1 py-1 cursor-pointer">
           <Share2 className="w-4 h-4" />
           {shared ? (bn ? 'লিংক কপি হয়েছে' : 'Link copied') : bn ? 'শেয়ার করুন' : 'Share'}

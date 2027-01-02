@@ -443,7 +443,7 @@ const MAX_VIDEOS = 60;
 
 // অ্যাডমিনে এখনো কিছু যোগ/মোছা না হলে মালিকের দেওয়া প্রথম ভিডিওটি দেখায় (অ্যাডমিন থেকে মোছা যায়)
 const DEFAULT_VIDEOS: SiteVideo[] = [
-  { id: 'vid-first', url: 'https://www.facebook.com/share/v/1AaddYf7ZV/', title: 'প্রচারণা ভিডিও', category: 'campaign', createdAt: '2027-01-02T00:00:00.000Z', hasThumb: false },
+  { id: 'vid-first', url: 'https://www.facebook.com/share/v/1AaddYf7ZV/', title: 'আমাদের ধামতী, আমরাই গড়ব\nএকসাথে গড়ব আগামীর ধামতী', category: 'campaign', createdAt: '2027-01-02T00:00:00.000Z', hasThumb: false },
 ];
 
 async function readVideos(): Promise<SiteVideo[]> {
