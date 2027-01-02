@@ -14,7 +14,7 @@ const VideoCard: React.FC<{ video: SiteVideo; language: Language; playing: boole
   if (!info) return null;
   const bn = language === 'bn';
   const category = VIDEO_CATEGORIES.find((c) => c.id === video.category);
-  const thumb = video.hasThumb ? `/api/videos/${video.id}/thumb` : info.thumbnail;
+  const thumb = video.thumbPath ? video.thumbPath : video.hasThumb ? `/api/videos/${video.id}/thumb` : info.thumbnail;
 
   const share = async () => {
     try {
@@ -29,24 +29,25 @@ const VideoCard: React.FC<{ video: SiteVideo; language: Language; playing: boole
     }
   };
 
+  const outside = info.source === 'facebook' ? (bn ? 'ফেসবুকে দেখুন' : 'Watch on Facebook') : bn ? 'ইউটিউবে দেখুন' : 'Watch on YouTube';
+  // ছবি থাকলে লেখা যেন ঢাকা না পড়ে: ছোট প্লে বাটন নিচের দিকে, আর "ভিডিও দেখুন" ছবির নিচে আলাদা পট্টিতে
   const face = (
     <>
-      {thumb && <img src={thumb} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover" />}
-      <span className="relative flex flex-col items-center gap-3">
-        <span className="w-16 h-16 rounded-full bg-white/95 shadow-lg flex items-center justify-center">
-          <Play className="w-7 h-7 text-emerald-800 fill-emerald-800 ml-1" />
+      <span className="relative block w-full aspect-video bg-gradient-to-br from-emerald-700 to-emerald-950">
+        {thumb && <img src={thumb} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover" />}
+        <span
+          className={`absolute -translate-x-1/2 -translate-y-1/2 rounded-full shadow-lg flex items-center justify-center ${thumb ? 'left-1/3 top-[16%] w-10 h-10 bg-red-600 ring-2 ring-white' : 'left-1/2 top-1/2 w-16 h-16 bg-white/95'}`}
+        >
+          <Play className={`ml-0.5 ${thumb ? 'w-5 h-5 text-white fill-white' : 'w-7 h-7 text-emerald-800 fill-emerald-800'}`} />
         </span>
-        <span className="rounded-full bg-amber-400 text-emerald-950 font-bold text-base px-5 py-1">{bn ? 'ভিডিও দেখুন' : 'Watch video'}</span>
       </span>
-      {!info.embed && (
-        <span className="absolute bottom-2 right-2 flex items-center gap-1 rounded-full bg-black/70 text-white text-sm px-3">
-          <ExternalLink className="w-3.5 h-3.5" />
-          {info.source === 'facebook' ? (bn ? 'ফেসবুকে দেখুন' : 'Watch on Facebook') : bn ? 'ইউটিউবে দেখুন' : 'Watch on YouTube'}
-        </span>
-      )}
+      <span className="flex items-center justify-center gap-2 bg-amber-400 text-emerald-950 font-bold text-lg py-2">
+        {info.embed ? <Play className="w-4 h-4 fill-emerald-950" /> : <ExternalLink className="w-4 h-4" />}
+        {info.embed ? (bn ? 'ভিডিও দেখুন' : 'Watch video') : bn ? `ভিডিও দেখুন (${info.source === 'facebook' ? 'ফেসবুকে' : 'ইউটিউবে'})` : outside}
+      </span>
     </>
   );
-  const faceClass = 'relative w-full aspect-video flex items-center justify-center bg-gradient-to-br from-emerald-700 to-emerald-950 cursor-pointer';
+  const faceClass = 'block w-full cursor-pointer';
 
   return (
     <article className="bg-white rounded-2xl border border-neutral-200 shadow-sm overflow-hidden">

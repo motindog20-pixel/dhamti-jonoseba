@@ -8,6 +8,8 @@ export interface SiteVideo {
   category: VideoCategory;
   createdAt: string;
   hasThumb: boolean;
+  /** সাইটের সাথে রাখা ছবি (শুধু ডিফল্ট ভিডিওর জন্য) */
+  thumbPath?: string;
 }
 
 export const VIDEO_CATEGORIES: { id: VideoCategory; bn: string; en: string }[] = [
