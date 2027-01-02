@@ -26,8 +26,8 @@ export const BioSection: React.FC<{ language: Language; name: string }> = ({ lan
             loading="lazy"
             className="mt-4 mx-auto w-full max-w-[16rem] h-auto rounded-2xl"
           />
-          <p className="mt-4 text-center text-lg font-bold text-neutral-900">{name}</p>
-          <p className="text-center text-base text-neutral-700">
+          <p className="mt-4 text-center text-xl font-extrabold text-neutral-900">{name}</p>
+          <p className="text-center text-lg font-semibold text-neutral-800">
             {bn ? 'এলাকায় "আনোয়ার ভূঁইয়া" নামেও পরিচিত' : 'Also known locally as "Anwar Bhuiyan"'}
           </p>
           <dl className="mt-4 divide-y divide-neutral-200">
@@ -35,9 +35,9 @@ export const BioSection: React.FC<{ language: Language; name: string }> = ({ lan
               const [label, ...lines] = bn ? row.bn : row.en;
               return (
                 <div key={label} className="py-3">
-                  <dt className="text-base font-bold text-emerald-800">{label}</dt>
+                  <dt className="text-xl font-extrabold text-emerald-800 leading-snug">{label}</dt>
                   {lines.map((line) => (
-                    <dd key={line} className="text-base text-neutral-900 leading-relaxed">{line}</dd>
+                    <dd key={line} className="mt-0.5 text-lg font-bold text-neutral-900 leading-relaxed">{line}</dd>
                   ))}
                 </div>
               );
