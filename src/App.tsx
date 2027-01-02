@@ -343,10 +343,11 @@ export default function App() {
               resolvedProblemsCount={stats ? stats.reviewDone : null}
               leaderProfile={leaderProfile}
               socialLinks={social}
-            />
-            {/* প্রার্থীর পরিচিতি, একনজরে (মূলবার্তার অংশ) */}
-            <AboutHighlights language={language} name={leaderProfile.name} />
-            <BioSection language={language} name={leaderProfile.name} />
+            >
+              {/* একনজরে ও পরিচিতি: মালিকের কথামতো শুরুর দিকে, সবুজ অংশের ঠিক নিচে */}
+              <AboutHighlights language={language} name={leaderProfile.name} />
+              <BioSection language={language} name={leaderProfile.name} />
+            </HeroSection>
             <WhySection language={language} />
           </>
         )}

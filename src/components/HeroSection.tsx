@@ -26,6 +26,8 @@ interface HeroSectionProps {
   resolvedProblemsCount: number | null;
   leaderProfile: LeaderProfile;
   socialLinks: SocialLinks;
+  /** সবুজ অংশের ঠিক নিচে দেখানোর অংশ (একনজরে ও পরিচিতি) */
+  children?: React.ReactNode;
 }
 
 export const HeroSection: React.FC<HeroSectionProps> = ({
@@ -36,6 +38,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   resolvedProblemsCount,
   leaderProfile,
   socialLinks,
+  children,
 }) => {
   const strings = UI_STRINGS[language];
   const [isImageExpanded, setIsImageExpanded] = useState(false);
@@ -138,6 +141,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </div>
         </div>
       </div>
+
+      {children}
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-4">
         {/* তিনটি আশ্বাস */}

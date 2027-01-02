@@ -6,7 +6,7 @@ const ROWS = [
   { bn: ['জন্ম ও বেড়ে ওঠা', 'ধামতী দক্ষিণপাড়া, ভূঁইয়া বাড়ি'], en: ['Born and raised', 'Bhuiyan Bari, Dhamti Dakshinpara'] },
   { bn: ['পিতা', 'মরহুম সুরুজ মিয়া ভূঁইয়া'], en: ['Father', 'Late Suruj Mia Bhuiyan'] },
   { bn: ['মাতা', 'আনোয়ারা বেগম'], en: ['Mother', 'Anowara Begum'] },
-  { bn: ['পেশা', 'ব্যবসায়ী', 'স্বত্বাধিকারী', 'মেসার্স ভূঁইয়া পেপার হাউস'], en: ['Occupation', 'Businessman', 'Proprietor', 'M/s Bhuiyan Paper House'] },
+  { bn: ['পেশা', 'ব্যবসায়ী', 'স্বত্বাধিকারী - মেসার্স ভূঁইয়া পেপার হাউস'], en: ['Occupation', 'Businessman', 'Proprietor - M/s Bhuiyan Paper House'] },
 ];
 
 export const BioSection: React.FC<{ language: Language; name: string }> = ({ language, name }) => {
@@ -37,7 +37,13 @@ export const BioSection: React.FC<{ language: Language; name: string }> = ({ lan
                 <div key={label} className="py-3">
                   <dt className="text-xl font-extrabold text-emerald-800 leading-snug">{label}</dt>
                   {lines.map((line) => (
-                    <dd key={line} className="mt-0.5 text-lg font-bold text-neutral-900 leading-relaxed">{line}</dd>
+                    <dd
+                      key={line}
+                      className={`mt-0.5 font-bold text-neutral-900 leading-relaxed ${
+                        // প্রতিষ্ঠানের নামের লাইনটি ফোনেও এক লাইনে থাকবে
+                        line.includes(' - ') ? 'whitespace-nowrap text-[length:4.3vw] sm:text-lg' : 'text-lg'
+                      }`}
+                    >{line}</dd>
                   ))}
                 </div>
               );
