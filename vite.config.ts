@@ -28,6 +28,8 @@ function seoPagesPlugin(): Plugin {
         html = set(html, /(<meta name="twitter:title" content=")[^"]*(")/, p.title);
         html = set(html, /(<meta name="twitter:description" content=")[^"]*(")/, p.description);
         html = set(html, /(<h1>)[^<]*(<\/h1>)/, p.heading);
+        // পরিচিতি শুধু মূল পাতার লেখা
+        html = html.replace(/<!--bio-->[\s\S]*?<!--\/bio-->/, '');
         fs.writeFileSync(path.join(dist, `${name}.html`), html);
       }
     },
