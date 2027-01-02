@@ -13,8 +13,8 @@ export const BioSection: React.FC<{ language: Language; name: string }> = ({ lan
   const bn = language === 'bn';
   return (
     <section id="bio" className="pb-8 sm:pb-10 bg-white scroll-mt-28">
-      <div className="max-w-3xl mx-auto px-4 sm:px-6">
-        <div className="rounded-2xl border border-neutral-200 bg-neutral-50 p-5 sm:p-7">
+      <div className="max-w-3xl mx-auto px-3 sm:px-6">
+        <div className="rounded-2xl border border-neutral-200 bg-neutral-50 px-3 py-5 sm:p-7">
           <h2 className="text-2xl sm:text-3xl font-bold text-emerald-900 font-serif-bangla leading-[1.3]">
             {bn ? 'পরিচিতি' : 'About'}
           </h2>
@@ -26,7 +26,7 @@ export const BioSection: React.FC<{ language: Language; name: string }> = ({ lan
             loading="lazy"
             className="mt-4 mx-auto w-full max-w-[16rem] h-auto rounded-2xl"
           />
-          <p className="mt-4 text-center text-xl font-extrabold text-neutral-900">{name}</p>
+          <p className="mt-4 whitespace-nowrap text-center text-[length:5.6vw] sm:text-xl font-extrabold text-neutral-900">{name}</p>
           <p className="text-center text-lg font-semibold text-neutral-800">
             {bn ? 'এলাকায় "আনোয়ার ভূঁইয়া" নামেও পরিচিত' : 'Also known locally as "Anwar Bhuiyan"'}
           </p>
@@ -41,7 +41,7 @@ export const BioSection: React.FC<{ language: Language; name: string }> = ({ lan
                       key={line}
                       className={`mt-0.5 font-bold text-neutral-900 leading-relaxed ${
                         // প্রতিষ্ঠানের নামের লাইনটি ফোনেও এক লাইনে থাকবে
-                        line.includes(' - ') ? 'whitespace-nowrap text-[length:4.3vw] sm:text-lg' : 'text-lg'
+                        line.includes(' - ') ? 'whitespace-nowrap text-[length:4.6vw] sm:text-lg' : 'text-lg'
                       }`}
                     >{line}</dd>
                   ))}
