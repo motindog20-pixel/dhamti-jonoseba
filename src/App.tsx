@@ -15,6 +15,8 @@ import { StatisticsSection } from './components/StatisticsSection';
 import { SubmitProblemModal } from './components/SubmitProblemModal';
 import { TrackProblemModal } from './components/TrackProblemModal';
 import { PrivacyPolicyModal } from './components/PrivacyPolicyModal';
+import { VideosSection } from './components/VideosSection';
+import type { SiteVideo } from './services/video';
 import { MobileActionBar } from './components/MobileActionBar';
 
 // অ্যাডমিন প্যানেল ভারী (১২০ KB+); সাধারণ ভিজিটরের ফোনে লোড না করে শুধু খুললে আনা হয়
@@ -33,7 +35,7 @@ const STORAGE_KEY_EMERGENCY = 'dhamti_emergency_v1';
 
 // প্রতিটি মেনু আলাদা পাতা: ঠিকানা (/emergency ইত্যাদি) দেখে ঠিক হয় কোনটা দেখাবে (ফোনের ব্যাক বাটনও কাজ করে)
 const HOME_TITLE = 'হাজী মোঃ আনোয়ার হোসেন ভূঁইয়া | চেয়ারম্যান পদপ্রার্থী, ১৩ নং ধামতী ইউনিয়ন, দেবিদ্বার';
-export type Page = 'home' | 'emergency' | 'manifesto' | 'statistics';
+export type Page = 'home' | 'emergency' | 'manifesto' | 'statistics' | 'videos';
 const isSubPage = (s: string): s is Exclude<Page, 'home'> => s in seoPages;
 // পুরোনো #emergency ধরনের লিংকও কাজ করবে
 const pageFromUrl = (): Page => {
@@ -108,6 +110,11 @@ export default function App() {
     }
     return {};
   });
+
+  const [videos, setVideos] = useState<SiteVideo[]>([]);
+  useEffect(() => {
+    api.getVideos().then(setVideos).catch(() => undefined);
+  }, []);
 
   // জরুরি সেবার নম্বর (সবার জন্য খোলা তথ্য; ব্রাউজারে ক্যাশ রাখা নিরাপদ)
   const [social, setSocial] = useState<SocialLinks>(DEFAULT_SOCIAL);
@@ -342,6 +349,7 @@ export default function App() {
           </>
         )}
 
+        {page === 'videos' && <VideosSection language={language} videos={videos} />}
         {page === 'emergency' && <EmergencySection language={language} contacts={emergency} />}
 
         {page === 'manifesto' && (
@@ -395,6 +403,8 @@ export default function App() {
             onSaveEmergency={handleSaveEmergency}
             socialLinks={social}
             onSaveSocial={handleSaveSocial}
+            videos={videos}
+            onVideosChange={setVideos}
             onStatsChanged={loadStats}
             onUpdateManifestoItem={handleUpdateManifestoItem}
             onAddManifestoItem={handleAddManifestoItem}

@@ -9,6 +9,8 @@ import {
   ManifestoItem
 } from '../types';
 import { AdminPledgesPanel } from './AdminPledgesPanel';
+import { AdminVideosPanel } from './AdminVideosPanel';
+import type { SiteVideo } from '../services/video';
 import { LEADER_PERMANENT_PHOTO_URL, INITIAL_AREAS } from '../data/mockData';
 import { EMERGENCY_ITEMS, EmergencyContacts } from '../data/emergencyData';
 import { SOCIAL_ITEMS, SocialLinks } from '../data/socialData';
@@ -67,6 +69,8 @@ interface AdminSectionModalProps {
   onSaveEmergency: (contacts: EmergencyContacts) => Promise<void>;
   socialLinks: SocialLinks;
   onSaveSocial: (links: SocialLinks) => Promise<void>;
+  videos: SiteVideo[];
+  onVideosChange: (videos: SiteVideo[]) => void;
   onStatsChanged?: () => void;
   onUpdateManifestoItem: (updatedItem: ManifestoItem) => Promise<void>;
   onAddManifestoItem: (newItem: ManifestoItem) => Promise<void>;
@@ -89,6 +93,8 @@ export const AdminSectionModal: React.FC<AdminSectionModalProps> = ({
   onSaveEmergency,
   socialLinks,
   onSaveSocial,
+  videos,
+  onVideosChange,
   onStatsChanged,
   onUpdateManifestoItem,
   onAddManifestoItem,
@@ -123,7 +129,7 @@ export const AdminSectionModal: React.FC<AdminSectionModalProps> = ({
   }, [isOpen]);
 
   // Active Tab: 'complaints' | 'manifesto' | 'profile_settings'
-  const [activeTab, setActiveTab] = useState<'complaints' | 'manifesto' | 'profile_settings' | 'security'>('complaints');
+  const [activeTab, setActiveTab] = useState<'complaints' | 'manifesto' | 'profile_settings' | 'security' | 'videos'>('complaints');
   const [mobileComplaintView, setMobileComplaintView] = useState<'list' | 'details'>('list');
 
   // Complaints / Advice Management State
@@ -658,6 +664,18 @@ export const AdminSectionModal: React.FC<AdminSectionModalProps> = ({
                   </span>
                 </button>
 
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('videos')}
+                  className={`flex items-center gap-1.5 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl font-bold transition-all cursor-pointer whitespace-nowrap text-xs ${
+                    activeTab === 'videos'
+                      ? 'bg-white text-emerald-800 shadow-xs border border-neutral-200'
+                      : 'text-neutral-600 hover:text-neutral-900'
+                  }`}
+                >
+                  <span>{language === 'bn' ? 'ভিডিও' : 'Videos'}</span>
+                </button>
+
                 {/* Tab 3: Profile & Security */}
                 <button
                   type="button"
@@ -1100,6 +1118,8 @@ export const AdminSectionModal: React.FC<AdminSectionModalProps> = ({
                 onDelete={onDeleteManifestoItem}
               />
             )}
+
+            {activeTab === 'videos' && <AdminVideosPanel videos={videos} onChange={onVideosChange} />}
 
             {activeTab === 'profile_settings' && (
               <div className="flex-1 overflow-y-auto p-3.5 sm:p-6 md:p-8 space-y-6 pb-16 sm:pb-8">

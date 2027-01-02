@@ -65,6 +65,7 @@ import {
 import { seal, unseal, isEncryptionEnabled } from './crypto.js';
 import { STATUS_ORDER, NOTE_REQUIRED_STATUSES } from '../src/data/statuses.js';
 import { INITIAL_MANIFESTO_ITEMS, MANIFESTO_CATEGORIES_CONFIG } from '../src/data/manifestoData.js';
+import { parseVideoUrl, VIDEO_CATEGORIES, type SiteVideo } from '../src/services/video.js';
 import { normalizeMobile } from '../src/services/phone.js';
 import { INITIAL_AREAS, CATEGORIES } from '../src/data/mockData.js';
 import type {
@@ -435,6 +436,20 @@ async function readEmergency(): Promise<EmergencyContacts> {
   }
 }
 
+// ভিডিও (আমাদের ভাবনা): তালিকা site_settings-এ, প্রতিটি ছবি আলাদা চাবিতে (ব্যাকআপে দুটোই যায়)
+const VIDEOS_KEY = 'videos';
+const thumbKey = (id: string) => `videoThumb:${id}`;
+const MAX_VIDEOS = 60;
+
+async function readVideos(): Promise<SiteVideo[]> {
+  try {
+    const parsed = JSON.parse((await getSetting(VIDEOS_KEY)) || '[]');
+    return Array.isArray(parsed) ? parsed.filter((v) => v && ID_PATTERN.test(v.id) && parseVideoUrl(v.url)) : [];
+  } catch {
+    return [];
+  }
+}
+
 export function createApp() {
   const app = express();
   app.set('trust proxy', 1);
@@ -444,7 +459,8 @@ export function createApp() {
   const smallJson = express.json({ limit: '100kb' });
   const photoJson = express.json({ limit: '700kb' });
   app.use((req: Request, res: Response, next: NextFunction) => {
-    if (req.path === '/api/profile/photo' && req.method === 'PUT' && readSessionCookie(req)) return photoJson(req, res, next);
+    const bigUpload = (req.path === '/api/profile/photo' && req.method === 'PUT') || (req.path === '/api/videos' && req.method === 'POST');
+    if (bigUpload && readSessionCookie(req)) return photoJson(req, res, next);
     return smallJson(req, res, next);
   });
   app.use('/api', sameOriginOnly);
@@ -1024,6 +1040,74 @@ export function createApp() {
     } catch (err) {
       console.error('Failed to save settings:', err);
       res.status(500).json({ error: 'সংরক্ষণ করা যায়নি।' });
+    }
+  });
+
+  // --- ভিডিও ---
+  app.get('/api/videos', async (_req: Request, res: Response) => {
+    try {
+      const videos = await readVideos();
+      publicCache(res);
+      res.json(videos);
+    } catch (err) {
+      console.error('Failed to get videos:', err);
+      res.status(500).json({ error: 'ভিডিও আনা যায়নি।' });
+    }
+  });
+
+  app.get('/api/videos/:id/thumb', async (req: Request, res: Response) => {
+    try {
+      const { id } = req.params;
+      const dataUrl = ID_PATTERN.test(id) ? await getSetting(thumbKey(id)) : null;
+      const m = dataUrl ? PHOTO_DATA_URL.exec(dataUrl) : null;
+      if (!m) return res.status(404).json({ error: 'ছবি নেই।' });
+      res.setHeader('Content-Type', `image/${m[1]}`);
+      res.setHeader('Cache-Control', 'public, max-age=86400');
+      res.end(Buffer.from(m[2], 'base64'));
+    } catch (err) {
+      console.error('Failed to serve video thumbnail:', err);
+      res.status(500).json({ error: 'ছবি আনা যায়নি।' });
+    }
+  });
+
+  app.post('/api/videos', requireOwner, needsPersistentDb, async (req: Request, res: Response) => {
+    try {
+      const info = parseVideoUrl(req.body?.url);
+      if (!info) return res.status(400).json({ error: 'লিংকটি সঠিক নয়। ফেসবুক বা ইউটিউব ভিডিওর পুরো লিংক (https://...) দিন।' });
+      const title = cleanText(req.body?.title, 120);
+      if (!title) return res.status(400).json({ error: 'ভিডিওর শিরোনাম লিখুন।' });
+      const category = VIDEO_CATEGORIES.find((c) => c.id === req.body?.category)?.id;
+      if (!category) return res.status(400).json({ error: 'ভিডিওর ভাগ বেছে নিন।' });
+      const thumb = req.body?.thumb ? parsePhotoDataUrl(req.body.thumb) : null;
+      if (req.body?.thumb && !thumb) return res.status(400).json({ error: 'ছবিটি সঠিক নয়।' });
+      const videos = await readVideos();
+      if (videos.length >= MAX_VIDEOS) return res.status(400).json({ error: `সর্বোচ্চ ${MAX_VIDEOS}টি ভিডিও রাখা যায়। পুরোনো একটি মুছুন।` });
+
+      const id = `vid-${Date.now()}-${crypto.randomBytes(3).toString('hex')}`;
+      if (thumb) await setSetting(thumbKey(id), thumb);
+      const next: SiteVideo[] = [{ id, url: info.url, title, category, createdAt: new Date().toISOString(), hasThumb: Boolean(thumb) }, ...videos];
+      await setSetting(VIDEOS_KEY, JSON.stringify(next));
+      await audit(res, 'video_add', id);
+      res.status(201).json(next);
+    } catch (err) {
+      console.error('Failed to add video:', err);
+      res.status(500).json({ error: 'ভিডিও যোগ করা যায়নি।' });
+    }
+  });
+
+  app.delete('/api/videos/:id', requireOwner, needsPersistentDb, async (req: Request, res: Response) => {
+    try {
+      const { id } = req.params;
+      const videos = await readVideos();
+      const next = videos.filter((v) => v.id !== id);
+      if (next.length === videos.length) return res.status(404).json({ error: 'ভিডিওটি পাওয়া যায়নি।' });
+      await setSetting(VIDEOS_KEY, JSON.stringify(next));
+      await setSetting(thumbKey(id), '');
+      await audit(res, 'video_delete', id);
+      res.json(next);
+    } catch (err) {
+      console.error('Failed to delete video:', err);
+      res.status(500).json({ error: 'মোছা যায়নি।' });
     }
   });
 

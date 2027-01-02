@@ -35,12 +35,12 @@ function loadImage(file: File): Promise<HTMLImageElement> {
 // data URL-এর base64 অংশ থেকে আনুমানিক বাইট সংখ্যা
 const dataUrlBytes = (u: string) => Math.floor(((u.length - u.indexOf(',') - 1) * 3) / 4);
 
-export async function prepareProfilePhoto(file: File): Promise<string> {
+export async function prepareProfilePhoto(file: File, maxSide = MAX_SIDE, targetBytes = TARGET_BYTES): Promise<string> {
   if (!ALLOWED.includes(file.type)) throw new PhotoPrepError('invalid_type');
   if (file.size > 15 * 1024 * 1024) throw new PhotoPrepError('too_large');
 
   const img = await loadImage(file);
-  const scale = Math.min(1, MAX_SIDE / Math.max(img.naturalWidth, img.naturalHeight));
+  const scale = Math.min(1, maxSide / Math.max(img.naturalWidth, img.naturalHeight));
   const w = Math.max(1, Math.round(img.naturalWidth * scale));
   const h = Math.max(1, Math.round(img.naturalHeight * scale));
 
@@ -56,7 +56,7 @@ export async function prepareProfilePhoto(file: File): Promise<string> {
 
   let quality = 0.88;
   let out = canvas.toDataURL('image/jpeg', quality);
-  while (dataUrlBytes(out) > TARGET_BYTES && quality > 0.4) {
+  while (dataUrlBytes(out) > targetBytes && quality > 0.4) {
     quality -= 0.1;
     out = canvas.toDataURL('image/jpeg', quality);
   }

@@ -1,5 +1,6 @@
 import { ProblemReport, ManifestoItem, LeaderProfile, ProblemStatus, PublicStats } from '../types';
 import type { SocialLinks } from '../data/socialData';
+import type { SiteVideo } from './video';
 import type { EmergencyContacts } from '../data/emergencyData';
 
 export interface DbStatusInfo {
@@ -286,6 +287,25 @@ export const api = {
       credentials: 'same-origin',
     });
     await ensureOk(res, 'ছবি বদলানো যায়নি। আবার চেষ্টা করুন।');
+    return await res.json();
+  },
+
+  // ভিডিও (আমাদের ভাবনা)
+  async getVideos(): Promise<SiteVideo[]> {
+    const res = await fetch('/api/videos');
+    await ensureOk(res, 'ভিডিও আনা যায়নি।');
+    return await res.json();
+  },
+
+  async addVideo(video: { url: string; title: string; category: string; thumb?: string }): Promise<SiteVideo[]> {
+    const res = await fetch('/api/videos', { method: 'POST', credentials: 'same-origin', headers: jsonHeaders, body: JSON.stringify(video) });
+    await ensureOk(res, 'ভিডিও যোগ করা যায়নি।');
+    return await res.json();
+  },
+
+  async deleteVideo(id: string): Promise<SiteVideo[]> {
+    const res = await fetch(`/api/videos/${encodeURIComponent(id)}`, { method: 'DELETE', credentials: 'same-origin' });
+    await ensureOk(res, 'মোছা যায়নি।');
     return await res.json();
   },
 

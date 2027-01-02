@@ -582,5 +582,37 @@ const legacy = (await call('GET', '/api/admin/problems', { cookie })).json.find(
 ok('T16 old status "resolved" migrated to "review_done"; timeline statuses mapped', legacy?.status === 'review_done' && legacy.timeline[0].status === 'submitted' && legacy.timeline[1].status === 'under_review', JSON.stringify(legacy?.timeline?.map((t) => t.status)));
 ok('old data kept (nothing lost)', legacy?.citizenName === 'পুরনো নাগরিক' && legacy?.phone === '01600000000');
 
+// ---- ভিডিও (আমাদের ভাবনা) ----
+const vid = (extra = {}) => ({ url: 'https://www.facebook.com/reel/1234567890', title: 'পরীক্ষা ভিডিও', category: 'development', ...extra });
+const png = 'data:image/png;base64,' + Buffer.from([0x89, 0x50, 0x4e, 0x47, 13, 10, 26, 10, 0, 0, 0, 0]).toString('base64');
+r = await call('GET', '/api/videos');
+ok('videos: empty public list', r.status === 200 && Array.isArray(r.json) && r.json.length === 0);
+r = await call('POST', '/api/videos', { body: vid() });
+ok('videos: add needs admin', r.status === 401);
+r = await call('POST', '/api/videos', { body: vid({ url: 'https://evil.example/reel/1' }), cookie });
+ok('videos: foreign host rejected', r.status === 400);
+r = await call('POST', '/api/videos', { body: vid({ url: 'javascript:alert(1)' }), cookie });
+ok('videos: non-https rejected', r.status === 400);
+r = await call('POST', '/api/videos', { body: vid({ category: 'x' }), cookie });
+ok('videos: unknown category rejected', r.status === 400);
+r = await call('POST', '/api/videos', { body: vid({ title: '' }), cookie });
+ok('videos: title required', r.status === 400);
+r = await call('POST', '/api/videos', { body: vid({ thumb: 'data:image/png;base64,AAAA' }), cookie });
+ok('videos: bad thumbnail rejected', r.status === 400);
+r = await call('POST', '/api/videos', { body: vid({ thumb: png }), cookie });
+ok('videos: added with thumbnail', r.status === 201 && r.json?.length === 1 && r.json[0].hasThumb === true, JSON.stringify(r.json));
+const vidId = r.json?.[0]?.id;
+r = await call('GET', `/api/videos/${vidId}/thumb`);
+ok('videos: thumbnail served', r.status === 200 && r.headers['Content-Type'] === 'image/png');
+r = await call('DELETE', `/api/videos/${vidId}`);
+ok('videos: delete needs admin', r.status === 401);
+r = await call('DELETE', `/api/videos/${vidId}`, { cookie });
+ok('videos: deleted', r.status === 200 && r.json?.length === 0);
+r = await call('GET', `/api/videos/${vidId}/thumb`);
+ok('videos: thumbnail gone after delete', r.status === 404);
+const { parseVideoUrl } = await import('./src/services/video.ts');
+ok('videos: full reel plays inside, share link opens outside', parseVideoUrl('https://www.facebook.com/reel/99')?.embed && parseVideoUrl('https://www.facebook.com/share/v/abc/')?.embed === null);
+ok('videos: youtube short link understood', parseVideoUrl('https://youtu.be/dQw4w9WgXcQ')?.thumbnail?.includes('dQw4w9WgXcQ'));
+
 console.log(failures ? `\n${failures} FAILED` : '\nALL PASSED');
 process.exit(failures ? 1 : 0);

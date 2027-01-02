@@ -12,7 +12,8 @@ import {
   MessageSquareText, 
   Search,
   Siren,
-  Sprout
+  Sprout,
+  Clapperboard
 } from 'lucide-react';
 
 interface HeaderProps {
@@ -45,12 +46,12 @@ export const Header: React.FC<HeaderProps> = ({
       <div className="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-1.5 sm:gap-4 lg:gap-6">
         
         {/* Left: Hamburger & Brand */}
-        <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
+        <div className="flex items-center gap-1.5 sm:gap-2 min-w-0 xl:shrink-0">
           {/* Mobile Menu Toggle Button */}
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-1.5 text-neutral-600 hover:text-emerald-800 hover:bg-neutral-100 rounded-lg transition-colors cursor-pointer shrink-0"
+            className="xl:hidden p-1.5 text-neutral-600 hover:text-emerald-800 hover:bg-neutral-100 rounded-lg transition-colors cursor-pointer shrink-0"
             aria-label="Toggle Navigation Menu"
           >
             {mobileMenuOpen ? <X className="w-5 h-5 text-neutral-800" /> : <Menu className="w-5 h-5" />}
@@ -68,7 +69,7 @@ export const Header: React.FC<HeaderProps> = ({
         </div>
 
         {/* Center: Desktop Navigation Links */}
-        <nav className="hidden md:flex items-center gap-3 lg:gap-6 text-sm lg:text-base font-medium text-neutral-600">
+        <nav className="hidden xl:flex items-center gap-4 text-sm font-medium text-neutral-600">
           <a href="/" aria-current={page === 'home' ? 'page' : undefined} className="aria-[current=page]:underline underline-offset-8 decoration-2 hover:text-emerald-800 transition-colors whitespace-nowrap shrink-0">
             {language === 'bn' ? 'মূলবার্তা' : 'Overview'}
           </a>
@@ -77,6 +78,9 @@ export const Header: React.FC<HeaderProps> = ({
           </a>
           <a href="/manifesto" aria-current={page === 'manifesto' ? 'page' : undefined} className="aria-[current=page]:underline underline-offset-8 decoration-2 hover:text-emerald-800 transition-colors whitespace-nowrap shrink-0 font-semibold text-emerald-900">
             {language === 'bn' ? 'আমাদের অঙ্গীকার' : 'Our Pledge'}
+          </a>
+          <a href="/videos" aria-current={page === 'videos' ? 'page' : undefined} className="aria-[current=page]:underline underline-offset-8 decoration-2 hover:text-emerald-800 transition-colors whitespace-nowrap shrink-0">
+            {language === 'bn' ? 'আমাদের ভাবনা' : 'Videos'}
           </a>
           <a href="/statistics" aria-current={page === 'statistics' ? 'page' : undefined} className="aria-[current=page]:underline underline-offset-8 decoration-2 hover:text-emerald-800 transition-colors whitespace-nowrap shrink-0">
             {language === 'bn' ? 'পরিসংখ্যান' : 'Statistics'}
@@ -118,57 +122,66 @@ export const Header: React.FC<HeaderProps> = ({
       </div>
 
       {/* MOBILE INTEGRATED NAV STRIP: Fits the entire navigation into mobile screens with zero clipping */}
-      <div className="md:hidden border-t border-neutral-200/80 bg-neutral-50/95 backdrop-blur-md px-1 py-1 shadow-2xs">
-        <div className="grid grid-cols-[1fr_1fr_1fr_1.25fr_1fr] gap-1 min-[390px]:gap-1.5 text-center">
+      <div className="xl:hidden border-t border-neutral-200/80 bg-neutral-50/95 backdrop-blur-md px-1 py-1 shadow-2xs">
+        <div className="grid grid-cols-3 gap-1.5 text-center">
           <a
             href="/"
-            className="aria-[current=page]:ring-2 aria-[current=page]:ring-emerald-700 flex flex-col items-center justify-center py-1.5 px-0 rounded-lg text-xs sm:text-xs font-semibold text-emerald-950 bg-emerald-50 border border-emerald-200 transition-colors min-w-0"
+            className="aria-[current=page]:ring-2 aria-[current=page]:ring-emerald-700 flex items-center justify-center gap-1 py-2 px-0 rounded-lg text-[length:min(3.5vw,0.95rem)] font-semibold text-emerald-950 bg-emerald-50 border border-emerald-200 transition-colors min-w-0"
           >
-            <Compass className="w-4 h-4 text-emerald-700 mb-0.5 shrink-0" />
-            <span className="truncate w-full leading-tight">{language === 'bn' ? 'মূলবার্তা' : 'Overview'}</span>
+            <Compass className="w-4 h-4 text-emerald-700 shrink-0" />
+            <span className="whitespace-nowrap leading-tight">{language === 'bn' ? 'মূলবার্তা' : 'Overview'}</span>
           </a>
 
           <a
             href="/emergency"
             aria-current={page === 'emergency' ? 'page' : undefined}
-            className="aria-[current=page]:ring-2 aria-[current=page]:ring-emerald-700 flex flex-col items-center justify-center py-1.5 px-0 rounded-lg text-xs sm:text-xs font-bold text-red-800 bg-red-50 border border-red-200 transition-colors min-w-0"
+            className="aria-[current=page]:ring-2 aria-[current=page]:ring-emerald-700 flex items-center justify-center gap-1 py-2 px-0 rounded-lg text-[length:min(3.5vw,0.95rem)] font-bold text-red-800 bg-red-50 border border-red-200 transition-colors min-w-0"
           >
-            <Siren className="w-4 h-4 text-red-600 mb-0.5 shrink-0" />
-            <span className="truncate w-full leading-tight">{language === 'bn' ? 'জরুরি' : 'Urgent'}</span>
+            <Siren className="w-4 h-4 text-red-600 shrink-0" />
+            <span className="whitespace-nowrap leading-tight">{language === 'bn' ? 'জরুরি' : 'Urgent'}</span>
           </a>
 
           <a
             href="/manifesto"
             aria-current={page === 'manifesto' ? 'page' : undefined}
-            className="aria-[current=page]:ring-2 aria-[current=page]:ring-emerald-700 flex flex-col items-center justify-center py-1.5 px-0 rounded-lg text-xs sm:text-xs font-bold text-emerald-950 bg-emerald-100/70 border border-emerald-200/80 transition-colors min-w-0"
+            className="aria-[current=page]:ring-2 aria-[current=page]:ring-emerald-700 flex items-center justify-center gap-1 py-2 px-0 rounded-lg text-[length:min(3.5vw,0.95rem)] font-bold text-emerald-950 bg-emerald-100/70 border border-emerald-200/80 transition-colors min-w-0"
           >
-            <FileCheck2 className="w-4 h-4 text-emerald-800 mb-0.5 shrink-0" />
-            <span className="truncate w-full leading-tight">{language === 'bn' ? 'অঙ্গীকার' : 'Pledge'}</span>
+            <FileCheck2 className="w-4 h-4 text-emerald-800 shrink-0" />
+            <span className="whitespace-nowrap leading-tight">{language === 'bn' ? 'অঙ্গীকার' : 'Pledge'}</span>
           </a>
 
           <a
             href="/statistics"
             aria-current={page === 'statistics' ? 'page' : undefined}
-            className="aria-[current=page]:ring-2 aria-[current=page]:ring-emerald-700 flex flex-col items-center justify-center py-1.5 px-0 rounded-lg text-xs sm:text-xs font-semibold text-neutral-800 bg-white border border-neutral-200 shadow-sm transition-colors min-w-0"
+            className="aria-[current=page]:ring-2 aria-[current=page]:ring-emerald-700 flex items-center justify-center gap-1 py-2 px-0 rounded-lg text-[length:min(3.5vw,0.95rem)] font-semibold text-neutral-800 bg-white border border-neutral-200 shadow-sm transition-colors min-w-0"
           >
-            <BarChart3 className="w-4 h-4 text-emerald-700 mb-0.5 shrink-0" />
-            <span className="truncate w-full leading-tight">{language === 'bn' ? 'পরিসংখ্যান' : 'Stats'}</span>
+            <BarChart3 className="w-4 h-4 text-emerald-700 shrink-0" />
+            <span className="whitespace-nowrap leading-tight">{language === 'bn' ? 'পরিসংখ্যান' : 'Stats'}</span>
+          </a>
+
+          <a
+            href="/videos"
+            aria-current={page === 'videos' ? 'page' : undefined}
+            className="aria-[current=page]:ring-2 aria-[current=page]:ring-emerald-700 flex items-center justify-center gap-1 py-2 px-0 rounded-lg text-[length:min(3.5vw,0.95rem)] font-bold text-amber-900 bg-amber-50 border border-amber-200 transition-colors min-w-0"
+          >
+            <Clapperboard className="w-4 h-4 text-amber-600 shrink-0" />
+            <span className="whitespace-nowrap leading-tight">{language === 'bn' ? 'আমাদের ভাবনা' : 'Videos'}</span>
           </a>
 
           <button
             type="button"
             onClick={onOpenTrackModal}
-            className="aria-[current=page]:ring-2 aria-[current=page]:ring-emerald-700 flex flex-col items-center justify-center py-1.5 px-0 rounded-lg text-xs sm:text-xs font-semibold text-neutral-800 bg-white border border-neutral-200 shadow-sm transition-colors cursor-pointer min-w-0"
+            className="aria-[current=page]:ring-2 aria-[current=page]:ring-emerald-700 flex items-center justify-center gap-1 py-2 px-0 rounded-lg text-[length:min(3.5vw,0.95rem)] font-semibold text-neutral-800 bg-white border border-neutral-200 shadow-sm transition-colors cursor-pointer min-w-0"
           >
-            <Search className="w-4 h-4 text-emerald-700 mb-0.5 shrink-0" />
-            <span className="truncate w-full leading-tight">{language === 'bn' ? 'ট্র্যাকিং' : 'Track'}</span>
+            <Search className="w-4 h-4 text-emerald-700 shrink-0" />
+            <span className="whitespace-nowrap leading-tight">{language === 'bn' ? 'ট্র্যাকিং' : 'Track'}</span>
           </button>
         </div>
       </div>
 
       {/* MOBILE EXPANDED MENU DRAWER (When toggled via hamburger) */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-t border-neutral-200 bg-white px-4 py-3 shadow-lg space-y-2 animate-in slide-in-from-top-2 duration-200">
+        <div className="xl:hidden border-t border-neutral-200 bg-white px-4 py-3 shadow-lg space-y-2 animate-in slide-in-from-top-2 duration-200">
           <a
             href="/"
             aria-current={page === 'home' ? 'page' : undefined}
@@ -197,6 +210,16 @@ export const Header: React.FC<HeaderProps> = ({
           >
             <FileCheck2 className="w-4 h-4 text-emerald-700" />
             <span>{language === 'bn' ? 'আমাদের অঙ্গীকার ও রূপকল্প' : 'Our Pledge'}</span>
+          </a>
+
+          <a
+            href="/videos"
+            aria-current={page === 'videos' ? 'page' : undefined}
+            onClick={() => handleMobileNavClick()}
+            className="aria-[current=page]:ring-2 aria-[current=page]:ring-emerald-700 flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-neutral-800 hover:bg-neutral-100 hover:text-emerald-800 transition-colors"
+          >
+            <Clapperboard className="w-4 h-4 text-emerald-700" />
+            <span>{language === 'bn' ? 'আমাদের ভাবনা (ভিডিও)' : 'Videos'}</span>
           </a>
 
           <a
